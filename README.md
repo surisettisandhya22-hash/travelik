@@ -1,70 +1,33 @@
-# Getting Started with Create React App
+# TRAVELIK — Every Window Opens a New Adventure
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, cinematic, responsive travel agency web application built strictly with **HTML5, CSS3, Bootstrap 5, JavaScript (ES6+), and React.js**—featuring custom CSS3 choreography, `IntersectionObserver` scroll reveals, `requestAnimationFrame` motion, SVG animations, and an interactive HTML5 Canvas 3D Earth globe without external animation or UI libraries.
+
+## Key Features
+
+- **4-Page Architecture:** Seamless page transitions between **Home**, **Trips**, **About**, and **Contact** synced with URL hash routing and dynamic browser titles.
+- **Upcoming Trips Countdown Strip:** Compact light-orange card directly below the navbar featuring the **Manali Trip** (`December 20, 2026`) with a live second-by-second countdown and instant WhatsApp booking.
+- **Global WhatsApp Integration:** Fixed bottom-right `#25D366` WhatsApp button across every page plus context-aware pre-filled enquiry summaries (`https://wa.me/919999999999`).
+- **Signature 3D Interactive Earth Globe:** Built from scratch on HTML5 Canvas with 3D spherical rotation, drag momentum, atmospheric rim glow, orbiting particles, glowing destination beacons, elevated great-circle flight arcs, animated airplanes, and interactive quick-popups.
+- **Aircraft & Scenic Train Window Portal:** Toggle between First Class Aircraft and Panoramic Alpine Train views with an interactive blind-shade slider and destination horizon switcher.
+- **Smart Search, Multi-Facet Filters & Currency Switcher:** Hero autocomplete search, Trips page region/duration/budget/sort filters, and live **USD `$` / INR `₹` / EUR `€`** conversion persisted in `localStorage`.
+- **Editorial Motion & Accessibility:** Branded session preloader, word-by-word masked hero reveal, passing jetliner contrail, sticky 3-chapter storytelling, horizontal filmstrip photo gallery with keyboard-accessible lightbox, 3D tilt cards, magnetic CTAs, desktop precision cursor, FAQ accordion, and full `prefers-reduced-motion` support.
+
+## Project Structure
+
+```text
+src/
+├── components/   # Reusable UI, 3D Globe, Window Portal, Gallery, Modals, Navbar, Footer
+├── data/         # Destinations, tour packages, world geography coordinates, FAQs, offers
+├── hooks/        # IntersectionObserver scroll reveals, animated counters, 3D tilt & magnetic hooks
+├── pages/        # HomePage, TripsPage, AboutPage, ContactPage
+├── styles/       # Custom CSS3 design system and keyframe choreography
+└── utils/        # Currency formatting utilities
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm start   # Run development server on http://localhost:3000
+npm test    # Run Jest & React Testing Library test suite
+npm run build # Build optimized production bundle into build/
+```
