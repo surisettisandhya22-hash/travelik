@@ -6,9 +6,101 @@ export const UPCOMING_TRIP = {
   subtitle: 'Snowy Solang Peaks, Cedar Valleys & Boutique Mountain Chalets',
   departureDateLabel: 'December 20, 2026',
   targetIso: '2026-12-20T00:00:00+05:30',
+  endIso: '2026-12-25T23:59:59+05:30',
   duration: '5 Days / 4 Nights',
   price: 690
 };
+
+export const SCHEDULED_TRIPS = [
+  {
+    id: 'trip-manali-dec',
+    name: 'Manali Trip',
+    destination: 'Manali, Himachal Pradesh, India',
+    startDate: '2026-12-20T00:00:00+05:30',
+    endDate: '2026-12-25T23:59:59+05:30',
+    duration: '5 Days / 4 Nights',
+    price: 690,
+    image: '/images/manali.jpg',
+    summary: 'Heated timber chalets, Solang Valley snowfields, Atal Tunnel views, and riverside bonfires.'
+  },
+  {
+    id: 'trip-iceland-jan',
+    name: 'Iceland Aurora Winter Chase',
+    destination: 'Reykjavik & Vik, Iceland',
+    startDate: '2027-01-12T09:00:00+05:30',
+    endDate: '2027-01-18T21:00:00+05:30',
+    duration: '7 Days / 6 Nights',
+    price: 3680,
+    image: '/images/iceland-aurora.jpg',
+    summary: 'Dark-sky glass lodges, glacier ice caves, and geothermal lagoon escapes.'
+  },
+  {
+    id: 'trip-bali-feb',
+    name: 'Bali Emerald Island Retreat',
+    destination: 'Ubud & Nusa Penida, Bali',
+    startDate: '2027-02-05T08:00:00+05:30',
+    endDate: '2027-02-11T20:00:00+05:30',
+    duration: '7 Days / 6 Nights',
+    price: 1490,
+    image: '/images/gallery/bali/img1.jpeg',
+    summary: 'Terraced jungle villas, Nusa Penida cliff coves, and traditional Balinese ceremonies.'
+  },
+  {
+    id: 'trip-swiss-ongoing',
+    name: 'Swiss Alps Glacier Express',
+    destination: 'Zermatt & St. Moritz, Switzerland',
+    startDate: '2026-12-03T08:00:00+05:30',
+    endDate: '2026-12-10T20:00:00+05:30',
+    duration: '8 Days / 7 Nights',
+    price: 3450,
+    image: '/images/swiss-alps.jpg',
+    summary: 'First-class panoramic mountain rail across alpine viaducts and Matterhorn ridge views.'
+  },
+  {
+    id: 'trip-vietnam-ongoing',
+    name: 'Vietnam Heritage & Ha Long Voyage',
+    destination: 'Ha Long Bay & Hoi An, Vietnam',
+    startDate: '2026-12-04T07:00:00+05:30',
+    endDate: '2026-12-11T22:00:00+05:30',
+    duration: '8 Days / 7 Nights',
+    price: 1290,
+    image: '/images/gallery/vietnam/img3.jpeg',
+    summary: 'Emerald bay cruises, Golden Bridge skywalks, and lantern-lit Hoi An river evenings.'
+  },
+  {
+    id: 'trip-kyoto-done',
+    name: 'Kyoto Autumn Pagoda Odyssey',
+    destination: 'Kyoto & Nara, Japan',
+    startDate: '2026-11-10T08:00:00+05:30',
+    endDate: '2026-11-17T20:00:00+05:30',
+    duration: '8 Days / 7 Nights',
+    price: 4120,
+    image: '/images/kyoto.jpg',
+    summary: 'Private dawn temple visits, autumn maple shrines, and authentic ryokan onsen stays.'
+  },
+  {
+    id: 'trip-santorini-done',
+    name: 'Santorini Caldera Autumn Escape',
+    destination: 'Oia & Fira, Greece',
+    startDate: '2026-10-14T09:00:00+05:30',
+    endDate: '2026-10-19T20:00:00+05:30',
+    duration: '6 Days / 5 Nights',
+    price: 2980,
+    image: '/images/santorini.jpg',
+    summary: 'Volcanic cliffside suites, Aegean sunset catamaran cruises, and island vineyard tastings.'
+  },
+  {
+    id: 'trip-thailand-done',
+    name: 'Thailand Golden Temple & Bay Tour',
+    destination: 'Bangkok & Pattaya, Thailand',
+    startDate: '2026-09-18T08:00:00+05:30',
+    endDate: '2026-09-23T21:00:00+05:30',
+    duration: '6 Days / 5 Nights',
+    price: 1150,
+    image: '/images/gallery/thailand/img1.jpeg',
+    summary: 'Chao Phraya temple twilight cruises, coastal skyline stays, and culinary street tours.'
+  }
+];
 
 export const DESTINATIONS = [
   {
@@ -540,15 +632,116 @@ export const TRUST_BADGES = [
 ];
 
 export const GALLERY_ITEMS = [
-  { id: 'g1', title: 'Manali Sunrise Peaks', location: 'Himachal Pradesh, India', category: 'Himalayas & Alps', image: '/images/manali.jpg', caption: 'Golden morning light spilling across snow-draped pine ridges and cedar chalets.' },
-  { id: 'g2', title: 'Glacier Express Viaduct', location: 'Zermatt, Switzerland', category: 'Himalayas & Alps', image: '/images/swiss-alps.jpg', caption: 'Panoramic alpine carriages gliding above emerald Swiss valleys at dawn.' },
-  { id: 'g3', title: 'Oia Caldera Twilight', location: 'Santorini, Greece', category: 'Islands & Coasts', image: '/images/santorini.jpg', caption: 'Whitewashed cave suites glowing softly above the deep Aegean caldera.' },
-  { id: 'g4', title: 'Baa Atoll Overwater Jetty', location: 'Maldives', category: 'Islands & Coasts', image: '/images/maldives.jpg', caption: 'Private coral lagoon villas reached by low-altitude scenic seaplane.' },
-  { id: 'g5', title: 'Positano Coastal Yacht', location: 'Amalfi Coast, Italy', category: 'Islands & Coasts', image: '/images/amalfi-coast.jpg', caption: 'Classic wooden yacht cruising beneath terraced lemon cliffs.' },
-  { id: 'g6', title: 'Higashiyama Dawn Mist', location: 'Kyoto, Japan', category: 'Culture & Aurora', image: '/images/kyoto.jpg', caption: 'Five-story wooden pagoda rising quietly through morning sakura mist.' },
-  { id: 'g7', title: 'Glacial Aurora Ribbons', location: 'Vik, Iceland', category: 'Culture & Aurora', image: '/images/iceland-aurora.jpg', caption: 'Emerald and violet northern lights dancing over basalt sea cliffs.' },
-  { id: 'g8', title: 'Atlas & Sahara Pavilions', location: 'Marrakech, Morocco', category: 'Culture & Aurora', image: '/images/marrakech.jpg', caption: 'Lantern-lit desert camps nestled beneath sculpted amber sand dunes.' },
-  { id: 'g9', title: 'Torres Granite Spires', location: 'Patagonia, Chile', category: 'Himalayas & Alps', image: '/images/patagonia.jpg', caption: 'Alpenglow granite horns mirrored across a turquoise glacial tarn.' }
+  {
+    id: 'vn-1',
+    title: 'Ha Long Bay Limestone Karsts',
+    location: 'Quang Ninh, Vietnam',
+    category: 'Vietnam',
+    image: '/images/gallery/vietnam/img1.jpeg',
+    width: 737,
+    height: 1063,
+    caption: 'Emerald bay waters weaving between towering limestone cliffs and traditional floating villages.'
+  },
+  {
+    id: 'vn-2',
+    title: 'Golden Bridge Above the Clouds',
+    location: 'Ba Na Hills, Vietnam',
+    category: 'Vietnam',
+    image: '/images/gallery/vietnam/img2.jpeg',
+    width: 1536,
+    height: 1552,
+    caption: 'Iconic golden walkway cradled by monumental stone hands overlooking lush forested ridges.'
+  },
+  {
+    id: 'vn-3',
+    title: 'Hoi An Lantern Boats at Twilight',
+    location: 'Thu Bon River, Vietnam',
+    category: 'Vietnam',
+    image: '/images/gallery/vietnam/img3.jpeg',
+    width: 1260,
+    height: 800,
+    caption: 'Colorful silk-lantern wooden sampans drifting past historic yellow-walled shophouses.'
+  },
+  {
+    id: 'vn-4',
+    title: 'Hoi An Waterfront Reflections',
+    location: 'Ancient Town, Vietnam',
+    category: 'Vietnam',
+    image: '/images/gallery/vietnam/img4.jpeg',
+    width: 1280,
+    height: 720,
+    caption: 'Calm river reflections of illuminated heritage facades and moored wooden tour boats.'
+  },
+  {
+    id: 'vn-5',
+    title: 'Evening Glow Along Hoi An Pier',
+    location: 'Hoi An, Vietnam',
+    category: 'Vietnam',
+    image: '/images/gallery/vietnam/img5.jpeg',
+    width: 752,
+    height: 1000,
+    caption: 'Warm amber riverside lanterns mirroring onto glassy twilight water beside moored boats.'
+  },
+  {
+    id: 'ba-1',
+    title: 'Kelingking Cliff & Turquoise Cove',
+    location: 'Nusa Penida, Bali',
+    category: 'Bali',
+    image: '/images/gallery/bali/img1.jpeg',
+    width: 1150,
+    height: 1150,
+    caption: 'Dramatic coastal headland plunging into crystal turquoise waves along Bali’s southern reef.'
+  },
+  {
+    id: 'ba-2',
+    title: 'Tegallalang Emerald Rice Terraces',
+    location: 'Ubud, Bali',
+    category: 'Bali',
+    image: '/images/gallery/bali/img2.jpeg',
+    width: 1200,
+    height: 1200,
+    caption: 'Stepped emerald paddies framed by towering coconut palms beneath bright island skies.'
+  },
+  {
+    id: 'ba-3',
+    title: 'Morning Sun Over Ubud Paddies',
+    location: 'Gianyar, Bali',
+    category: 'Bali',
+    image: '/images/gallery/bali/img3.jpeg',
+    width: 1600,
+    height: 900,
+    caption: 'Golden morning light filtering through jungle palms onto mirror-still terraced rice fields.'
+  },
+  {
+    id: 'ba-4',
+    title: 'Penglipuran Ceremonial Bamboo Street',
+    location: 'Bangli, Bali',
+    category: 'Bali',
+    image: '/images/gallery/bali/img4.jpeg',
+    width: 1400,
+    height: 999,
+    caption: 'Traditional stone-paved Balinese heritage village lined with ornate penjor bamboo arches.'
+  },
+  {
+    id: 'th-1',
+    title: 'Wat Arun & Chao Phraya Sunset',
+    location: 'Bangkok, Thailand',
+    category: 'Thailand',
+    image: '/images/gallery/thailand/img1.jpeg',
+    width: 849,
+    height: 360,
+    caption: 'The gilded spires of the Temple of Dawn glowing against an amber Bangkok river sunset.'
+  },
+  {
+    id: 'th-2',
+    title: 'Pattaya Crescent Bay Skyline',
+    location: 'Chonburi, Thailand',
+    category: 'Thailand',
+    image: '/images/gallery/thailand/img2.jpeg',
+    width: 399,
+    height: 501,
+    caption: 'Illuminated coastal promenade and waterfront towers curving along the Gulf of Thailand.'
+  }
 ];
 
 export const FAQ_ITEMS = [

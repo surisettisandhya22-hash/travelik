@@ -4,18 +4,25 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import SmartImage from './SmartImage';
 import { Icon } from './Icons';
 
-const CATEGORIES = ['All', 'Himalayas & Alps', 'Islands & Coasts', 'Culture & Aurora'];
+const CATEGORIES = ['All', 'Vietnam', 'Bali', 'Thailand'];
 
 export default function GallerySection() {
   const [sectionRef, isVisible] = useScrollReveal();
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIdx, setLightboxIdx] = useState(null);
-  const trackRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const touchStartXRef = useRef(null);
 
   const visibleItems = GALLERY_ITEMS.filter(
     (item) => activeCategory === 'All' || item.category === activeCategory
   );
+
+  const categoryCounts = {
+    All: GALLERY_ITEMS.length,
+    Vietnam: GALLERY_ITEMS.filter((i) => i.category === 'Vietnam').length,
+    Bali: GALLERY_ITEMS.filter((i) => i.category === 'Bali').length,
+    Thailand: GALLERY_ITEMS.filter((i) => i.category === 'Thailand').length
+  };
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -42,9 +49,30 @@ export default function GallerySection() {
     };
   }, [lightboxIdx, visibleItems.length]);
 
-  const scrollFilmstrip = (dir) => {
-    if (!trackRef.current) return;
-    trackRef.current.scrollBy({ left: dir * 340, behavior: 'smooth' });
+  const goPrev = () => {
+    setLightboxIdx((i) => (i - 1 + visibleItems.length) % visibleItems.length);
+  };
+
+  const goNext = () => {
+    setLightboxIdx((i) => (i + 1) % visibleItems.length);
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartXRef.current = e.touches?.[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartXRef.current === null) return;
+    const endX = e.changedTouches?.[0]?.clientX;
+    if (typeof endX !== 'number') return;
+    const delta = endX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(delta) < 45) return;
+    if (delta < 0) {
+      goNext();
+    } else {
+      goPrev();
+    }
   };
 
   const activePhoto = lightboxIdx !== null ? visibleItems[lightboxIdx] : null;
@@ -58,14 +86,14 @@ export default function GallerySection() {
         >
           <div className="col-lg-6">
             <span className="eyebrow-pill mb-2">
-              <Icon name="sun" size={13} /> Horizontal Horizon Filmstrip
+              <Icon name="sun" size={13} /> Real Traveler Photography
             </span>
             <h2 className="section-heading mb-2">
               Travel <em>Photo Gallery</em>
             </h2>
             <p className="text-body-muted mb-0">
-              Glide horizontally through curated moments captured from alpine rail windows,
-              Himalayan ridges, and twilight coastlines.
+              Explore curated moments captured across Vietnam, Bali, and Thailand. Click any
+              photograph to open the full-screen lightbox.
             </p>
           </div>
           <div className="col-lg-6 d-flex flex-wrap justify-content-lg-end align-items-center gap-2 mt-3 mt-lg-0">
@@ -79,37 +107,19 @@ export default function GallerySection() {
                   setLightboxIdx(null);
                 }}
               >
-                {cat}
+                {cat} ({categoryCounts[cat]})
               </button>
             ))}
-            <div className="d-none d-md-inline-flex gap-1 ms-1">
-              <button
-                type="button"
-                className="btn-outline-navy py-1 px-2 small"
-                onClick={() => scrollFilmstrip(-1)}
-                aria-label="Scroll gallery left"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                className="btn-outline-navy py-1 px-2 small"
-                onClick={() => scrollFilmstrip(1)}
-                aria-label="Scroll gallery right"
-              >
-                →
-              </button>
-            </div>
           </div>
         </div>
 
-        {/* Horizontal Scrolling Filmstrip */}
-        <div ref={trackRef} className="horizontal-filmstrip">
+        {/* Responsive Masonry Grid preserving natural image aspect ratios */}
+        <div className="gallery-masonry">
           {visibleItems.map((item, idx) => (
-            <div
+            <figure
               key={item.id}
-              className={`filmstrip-card clip-reveal-frame ${isVisible ? 'is-visible' : ''}`}
-              style={{ transitionDelay: `${Math.min(idx * 55, 300)}ms` }}
+              className={`gallery-masonry-item clip-reveal-frame ${isVisible ? 'is-visible' : ''}`}
+              style={{ transitionDelay: `${Math.min(idx * 45, 280)}ms` }}
               data-cursor="VIEW"
               role="button"
               tabIndex={0}
@@ -121,22 +131,25 @@ export default function GallerySection() {
             >
               <SmartImage
                 src={item.image}
-                alt={item.title}
-                className="gallery-tile-img img-shimmer"
+                alt={`${item.title} — ${item.location}`}
+                width={item.width}
+                height={item.height}
+                className="gallery-masonry-img img-shimmer"
               />
-              <div className="gallery-tile-caption">
-                <div className="small text-warning fw-semibold">{item.location}</div>
-                <div className="h5 font-display fw-bold text-white mb-0">{item.title}</div>
-                <div className="small text-white text-opacity-75 text-truncate">
-                  {item.caption}
-                </div>
+              <div className="gallery-masonry-badge">
+                <span className="badge-light-pill">{item.category}</span>
               </div>
-            </div>
+              <figcaption className="gallery-masonry-caption">
+                <div className="small text-warning fw-semibold">{item.location}</div>
+                <div className="h5 font-display fw-bold text-white mb-1">{item.title}</div>
+                <div className="small text-white text-opacity-85">{item.caption}</div>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
 
-      {/* Light Editorial Lightbox */}
+      {/* Fullscreen Lightbox with Keyboard + Touch Swipe Navigation */}
       {activePhoto && (
         <div
           className="travelik-modal-backdrop"
@@ -147,8 +160,10 @@ export default function GallerySection() {
         >
           <div
             className="travelik-modal-panel p-3 p-md-4"
-            style={{ maxWidth: '900px' }}
+            style={{ maxWidth: '920px' }}
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
             <button
               ref={closeBtnRef}
@@ -160,20 +175,22 @@ export default function GallerySection() {
               <Icon name="close" size={18} />
             </button>
 
-            <div className="rounded-3 overflow-hidden mb-3" style={{ maxHeight: '60vh' }}>
+            <div className="gallery-lightbox-stage rounded-3 overflow-hidden mb-3">
               <SmartImage
                 src={activePhoto.image}
-                alt={activePhoto.title}
+                alt={`${activePhoto.title} — ${activePhoto.location}`}
                 priority
-                className="w-100 h-100 object-fit-cover"
-                style={{ maxHeight: '60vh' }}
+                className="gallery-lightbox-img"
               />
             </div>
 
             <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 px-1">
               <div>
-                <div className="small text-teal-accent fw-bold">
-                  {activePhoto.location} • {lightboxIdx + 1} / {visibleItems.length}
+                <div className="d-flex align-items-center gap-2 mb-1">
+                  <span className="badge-coral-pill">{activePhoto.category}</span>
+                  <span className="small text-teal-accent fw-bold">
+                    {activePhoto.location} • {lightboxIdx + 1} / {visibleItems.length}
+                  </span>
                 </div>
                 <h3 className="h4 font-display fw-bold text-ink mb-1">{activePhoto.title}</h3>
                 <p className="small text-body-muted mb-0">{activePhoto.caption}</p>
@@ -182,16 +199,16 @@ export default function GallerySection() {
                 <button
                   type="button"
                   className="btn-outline-navy py-2 px-3"
-                  onClick={() =>
-                    setLightboxIdx((i) => (i - 1 + visibleItems.length) % visibleItems.length)
-                  }
+                  onClick={goPrev}
+                  aria-label="Previous photo"
                 >
                   ← Prev
                 </button>
                 <button
                   type="button"
                   className="btn-brand py-2 px-3"
-                  onClick={() => setLightboxIdx((i) => (i + 1) % visibleItems.length)}
+                  onClick={goNext}
+                  aria-label="Next photo"
                 >
                   Next →
                 </button>

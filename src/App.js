@@ -10,12 +10,20 @@ import HomePage from './pages/HomePage';
 import { DESTINATIONS } from './data/travelData';
 
 const TripsPage = lazy(() => import('./pages/TripsPage'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
-const VALID_PAGES = ['home', 'trips', 'about', 'contact'];
+const VALID_PAGES = ['home', 'trips', 'gallery', 'about', 'contact'];
+const GALLERY_DEST_MAP = {
+  vietnam: 'Vietnam',
+  bali: 'Bali',
+  thailand: 'Thailand'
+};
+
 const PAGE_TITLES = {
   home: 'TRAVELIK — Every Window Opens a New Adventure',
+  gallery: 'TRAVELIK — Travel Gallery',
   trips: 'TRAVELIK — Curated Trips & Expeditions',
   about: 'TRAVELIK — About Our Vision & Services',
   contact: 'TRAVELIK — Contact Concierge'
@@ -30,13 +38,23 @@ function readStoredValue(key, fallback) {
   }
 }
 
-function getPageFromHash() {
+function getHashTarget() {
   const hash = (window.location.hash || '').replace('#', '').toLowerCase();
-  return VALID_PAGES.includes(hash) ? hash : 'home';
+  if (hash.startsWith('gallery/')) {
+    const sub = hash.split('/')[1];
+    return {
+      page: 'gallery',
+      galleryCategory: GALLERY_DEST_MAP[sub] || 'All'
+    };
+  }
+  const page = VALID_PAGES.includes(hash) ? hash : 'home';
+  return { page, galleryCategory: 'All' };
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState(getPageFromHash);
+  const initialTarget = getHashTarget();
+  const [currentPage, setCurrentPage] = useState(initialTarget.page);
+  const [galleryCategory, setGalleryCategory] = useState(initialTarget.galleryCategory);
   const [pageVeil, setPageVeil] = useState(false);
   const [currency, setCurrency] = useState(() => readStoredValue('travelik_currency', 'USD'));
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -58,8 +76,12 @@ export default function App() {
   });
 
   useEffect(() => {
-    document.title = PAGE_TITLES[currentPage] || PAGE_TITLES.home;
-  }, [currentPage]);
+    if (currentPage === 'gallery' && galleryCategory !== 'All') {
+      document.title = `TRAVELIK — ${galleryCategory} Travel Gallery`;
+    } else {
+      document.title = PAGE_TITLES[currentPage] || PAGE_TITLES.home;
+    }
+  }, [currentPage, galleryCategory]);
 
   useEffect(() => {
     try {
@@ -79,7 +101,9 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setCurrentPage(getPageFromHash());
+      const target = getHashTarget();
+      setCurrentPage(target.page);
+      setGalleryCategory(target.galleryCategory);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -122,10 +146,12 @@ export default function App() {
     }, 2600);
   }, []);
 
-  const handleNavigate = useCallback(
-    (pageId) => {
-      const next = VALID_PAGES.includes(pageId) ? pageId : 'home';
-      if (next === currentPage) {
+  const transitionToPage = useCallback(
+    (nextPage, nextHash) => {
+      if (nextPage === currentPage) {
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, '', nextHash);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
@@ -134,9 +160,9 @@ export default function App() {
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (reducedMotion) {
-        setCurrentPage(next);
-        if (window.location.hash !== `#${next}`) {
-          window.history.pushState(null, '', `#${next}`);
+        setCurrentPage(nextPage);
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, '', nextHash);
         }
         window.scrollTo({ top: 0, behavior: 'auto' });
         return;
@@ -145,15 +171,36 @@ export default function App() {
       if (navTimerRef.current) clearTimeout(navTimerRef.current);
       setPageVeil(true);
       navTimerRef.current = setTimeout(() => {
-        setCurrentPage(next);
-        if (window.location.hash !== `#${next}`) {
-          window.history.pushState(null, '', `#${next}`);
+        setCurrentPage(nextPage);
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, '', nextHash);
         }
         window.scrollTo({ top: 0, behavior: 'auto' });
         setTimeout(() => setPageVeil(false), 160);
       }, 170);
     },
     [currentPage]
+  );
+
+  const handleNavigate = useCallback(
+    (pageId) => {
+      const next = VALID_PAGES.includes(pageId) ? pageId : 'home';
+      if (next === 'gallery') {
+        setGalleryCategory('All');
+      }
+      transitionToPage(next, `#${next}`);
+    },
+    [transitionToPage]
+  );
+
+  const handleSelectGalleryDestination = useCallback(
+    (destName) => {
+      const cat = ['Vietnam', 'Bali', 'Thailand'].includes(destName) ? destName : 'All';
+      setGalleryCategory(cat);
+      const nextHash = cat === 'All' ? '#gallery' : `#gallery/${cat.toLowerCase()}`;
+      transitionToPage('gallery', nextHash);
+    },
+    [transitionToPage]
   );
 
   const handleToggleSave = useCallback(
@@ -223,8 +270,9 @@ export default function App() {
       />
 
       <Navbar
-        currentPage={currentPage}
+        activeNav={currentPage}
         onNavigate={handleNavigate}
+        onSelectGalleryDestination={handleSelectGalleryDestination}
         currency={currency}
         onChangeCurrency={setCurrency}
         savedCount={savedIds.length}
@@ -271,6 +319,13 @@ export default function App() {
               onToggleSave={handleToggleSave}
               onOpenDestination={setModalDestination}
               onBookTrip={handleOpenBooking}
+            />
+          )}
+
+          {currentPage === 'gallery' && (
+            <GalleryPage
+              selectedCategory={galleryCategory}
+              onSelectCategory={handleSelectGalleryDestination}
             />
           )}
 

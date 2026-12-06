@@ -131,6 +131,7 @@ export default function Footer({ onNavigate, onOpenBooking }) {
             <ul className="list-unstyled d-flex flex-column gap-2">
               <li><a href="#home" onClick={(e) => goPage(e, 'home')} className="footer-link">Home</a></li>
               <li><a href="#trips" onClick={(e) => goPage(e, 'trips')} className="footer-link">Trips</a></li>
+              <li><a href="#gallery" onClick={(e) => goPage(e, 'gallery')} className="footer-link">Gallery</a></li>
               <li><a href="#about" onClick={(e) => goPage(e, 'about')} className="footer-link">About</a></li>
               <li><a href="#contact" onClick={(e) => goPage(e, 'contact')} className="footer-link">Contact</a></li>
             </ul>

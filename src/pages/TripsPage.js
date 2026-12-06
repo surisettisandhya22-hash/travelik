@@ -3,6 +3,7 @@ import { DESTINATIONS, WHATSAPP_URL } from '../data/travelData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { formatPrice } from '../utils/currency';
 import PackagesSection from '../components/PackagesSection';
+import TripsStatusBoard from '../components/TripsStatusBoard';
 import SmartImage from '../components/SmartImage';
 import { Icon } from '../components/Icons';
 
@@ -201,6 +202,9 @@ export default function TripsPage({
           </div>
         </div>
       </section>
+
+      {/* Upcoming, Ongoing & Completed Trips Status Board */}
+      <TripsStatusBoard currency={currency} onBookTrip={onBookTrip} />
 
       {/* Available Destination Trips */}
       <section className="section-band bg-surface-white">

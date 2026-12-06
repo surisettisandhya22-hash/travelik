@@ -1,36 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { UPCOMING_TRIP, WHATSAPP_URL } from '../data/travelData';
+import { getCountdownParts, getTripStatus } from '../utils/tripStatus';
 import { Icon } from './Icons';
 
-function getRemainingTime(targetIso) {
-  const targetMs = new Date(targetIso).getTime();
-  const nowMs = Date.now();
-  const diff = targetMs - nowMs;
-
-  if (diff <= 0) {
-    return { expired: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
-  }
-
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-
-  return { expired: false, days, hours, minutes, seconds };
-}
-
 export default function UpcomingTripsStrip() {
-  const [timeLeft, setTimeLeft] = useState(() =>
-    getRemainingTime(UPCOMING_TRIP.targetIso)
-  );
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(getRemainingTime(UPCOMING_TRIP.targetIso));
+      setNowMs(Date.now());
     }, 1000);
     return () => clearInterval(timer);
   }, []);
 
+  const status = getTripStatus(
+    { startDate: UPCOMING_TRIP.targetIso, endDate: UPCOMING_TRIP.endIso },
+    nowMs
+  );
+  const timeLeft = getCountdownParts(UPCOMING_TRIP.targetIso, nowMs);
   const pad = (n) => String(n).padStart(2, '0');
 
   return (
@@ -51,18 +38,24 @@ export default function UpcomingTripsStrip() {
               </div>
             </div>
 
-            {/* Live Countdown */}
+            {/* Live Countdown / Status Message */}
             <div className="col-12 col-md-8 col-lg-5 d-flex align-items-center justify-content-lg-center">
-              {timeLeft.expired ? (
+              {status === 'upcoming' && (
+                <div className="d-flex align-items-center flex-wrap gap-2">
+                  <span className="upcoming-countdown-summary">
+                    {timeLeft.days} {timeLeft.days === 1 ? 'Day' : 'Days'}, {pad(timeLeft.hours)}{' '}
+                    Hrs, {pad(timeLeft.minutes)} Min, {pad(timeLeft.seconds)} Sec Left
+                  </span>
+                </div>
+              )}
+              {status === 'ongoing' && (
                 <div className="upcoming-expired-msg">
                   Departing Now — Manali Winter Trip Departure Is Live!
                 </div>
-              ) : (
-                <div className="d-flex align-items-center flex-wrap gap-2">
-                  <span className="upcoming-countdown-summary">
-                    {timeLeft.days} {timeLeft.days === 1 ? 'Day' : 'Days'}, {pad(timeLeft.hours)} Hrs,{' '}
-                    {pad(timeLeft.minutes)} Min, {pad(timeLeft.seconds)} Sec Left
-                  </span>
+              )}
+              {status === 'completed' && (
+                <div className="upcoming-expired-msg">
+                  Manali Winter Trip Completed — New Departures Opening Soon!
                 </div>
               )}
             </div>
