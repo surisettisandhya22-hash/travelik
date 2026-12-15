@@ -242,9 +242,7 @@ export default function DestinationModal({
                 {isSaved ? 'Saved' : 'Save'}
               </button>
               <a
-                href={`${WHATSAPP_URL}?text=${encodeURIComponent(
-                  `Hi TRAVELIK, I am interested in ${destination.name} for ${guests} travelers.`
-                )}`}
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-whatsapp"

@@ -114,7 +114,7 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
         to: customTo,
         duration: 'Live Custom Arc',
         distance: 'Great-Circle Flight',
-        aircraft: 'TRAVELIK Charter',
+        aircraft: 'SUVVIHAR Global Charter',
         price: 'Concierge Quote'
       }
     : FLIGHT_ROUTES.find((r) => r.id === selectedRouteId) || FLIGHT_ROUTES[0];

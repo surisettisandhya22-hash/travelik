@@ -1,13 +1,35 @@
-export const WHATSAPP_URL = 'https://wa.me/919999999999';
+export const WHATSAPP_BASE_URL = 'https://wa.me/917013392123';
+
+export const WHATSAPP_ENQUIRY_MESSAGE = [
+  'Hello SUVVIHAR GLOBAL TOURS!',
+  '',
+  "I'm interested in your travel packages. Please share more details about your destinations, available packages and pricing.",
+  '',
+  'Thank you!'
+].join('\n');
+
+export const WHATSAPP_URL = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
+  WHATSAPP_ENQUIRY_MESSAGE
+)}`;
 
 export const UPCOMING_TRIP = {
   id: 'manali',
+  badge: 'UPCOMING TRIP',
+  name: 'Manali Trip',
   title: 'Manali Trip',
+  destination: 'Manali',
   subtitle: 'Snowy Solang Peaks, Cedar Valleys & Boutique Mountain Chalets',
   departureDateLabel: 'December 20, 2026',
-  targetIso: '2026-12-20T00:00:00+05:30',
-  endIso: '2026-12-25T23:59:59+05:30',
+  startDate: '2026-12-20T00:00:00+05:30',
+  endDate: '2026-12-25T23:59:59+05:30',
+  // CONFIGURABLE PLACEHOLDER FOR ADMIN PANEL: Replace with exact client booking closing date & time
+  bookingClosingDate: '2026-12-18',
+  bookingClosingTime: '23:59:59+05:30',
+  isPlaceholderClosingDate: true,
+  whatsappUrl: WHATSAPP_URL,
+  tripStatus: 'upcoming',
   duration: '5 Days / 4 Nights',
+  bookingsClosedMessage: 'Booking Closed — Bookings for this trip are now closed.',
   price: 690
 };
 
@@ -35,15 +57,16 @@ export const SCHEDULED_TRIPS = [
     summary: 'Dark-sky glass lodges, glacier ice caves, and geothermal lagoon escapes.'
   },
   {
-    id: 'trip-bali-feb',
-    name: 'Bali Emerald Island Retreat',
-    destination: 'Ubud & Nusa Penida, Bali',
+    id: 'trip-dubai-feb',
+    name: 'Make Your Dubai Holiday Special',
+    destination: 'Dubai, UAE',
     startDate: '2027-02-05T08:00:00+05:30',
     endDate: '2027-02-11T20:00:00+05:30',
     duration: '7 Days / 6 Nights',
     price: 1490,
-    image: '/images/gallery/bali/img1.jpeg',
-    summary: 'Terraced jungle villas, Nusa Penida cliff coves, and traditional Balinese ceremonies.'
+    image: '/images/gallery/dubai/img1.jpeg',
+    summary:
+      'Make your Dubai holiday special with stunning city views, beautiful beaches, desert experiences and unforgettable attractions.'
   },
   {
     id: 'trip-swiss-ongoing',
@@ -57,15 +80,16 @@ export const SCHEDULED_TRIPS = [
     summary: 'First-class panoramic mountain rail across alpine viaducts and Matterhorn ridge views.'
   },
   {
-    id: 'trip-vietnam-ongoing',
-    name: 'Vietnam Heritage & Ha Long Voyage',
-    destination: 'Ha Long Bay & Hoi An, Vietnam',
+    id: 'trip-srilanka-ongoing',
+    name: 'Discover the Beauty of Sri Lanka',
+    destination: 'Sri Lanka',
     startDate: '2026-12-04T07:00:00+05:30',
     endDate: '2026-12-11T22:00:00+05:30',
     duration: '8 Days / 7 Nights',
     price: 1290,
-    image: '/images/gallery/vietnam/img3.jpeg',
-    summary: 'Emerald bay cruises, Golden Bridge skywalks, and lantern-lit Hoi An river evenings.'
+    image: '/images/gallery/srilanka/img1.jpeg',
+    summary:
+      'Discover the beauty of Sri Lanka with its beautiful beaches, green tea gardens, scenic hills and rich culture.'
   },
   {
     id: 'trip-kyoto-done',
@@ -98,7 +122,8 @@ export const SCHEDULED_TRIPS = [
     duration: '6 Days / 5 Nights',
     price: 1150,
     image: '/images/gallery/thailand/img1.jpeg',
-    summary: 'Chao Phraya temple twilight cruises, coastal skyline stays, and culinary street tours.'
+    summary:
+      'Experience the vibrant beauty of Thailand, a destination filled with tropical beaches, crystal-clear waters, golden temples and lively city experiences.'
   }
 ];
 
@@ -113,7 +138,7 @@ export const DESTINATIONS = [
     image: '/images/manali.jpg',
     tagline: 'Snow-draped Himalayan ridges, pine valleys & cozy timber chalets',
     windowCaption: 'Solang Valley Panorama • Elevation 2,560 m • Himalayan Winter Dawn',
-    flightTime: '1h 20m from Delhi',
+    flightTime: 'Global Hub Connect (KUU)',
     temperature: '2°C / 36°F',
     bestSeason: 'Dec – Feb & Apr – Jun',
     currency: 'INR',
@@ -426,11 +451,11 @@ export const TOUR_PACKAGES = [
     title: 'Manali Himalayan Winter Retreat',
     duration: '5 Days / 4 Nights',
     style: 'Alpine Rail',
-    route: ['Delhi / Chandigarh', 'Kullu', 'Old Manali', 'Solang Valley', 'Atal Tunnel'],
+    route: ['International Arrival', 'Kullu', 'Old Manali', 'Solang Valley', 'Atal Tunnel'],
     price: 690,
     badge: 'Dec 20 Departure',
     image: '/images/manali.jpg',
-    summary: 'Join our signature December 20 Himalayan departure featuring heated cedar chalets, Solang snow excursions, and private mountain SUVs.',
+    summary: 'Join our signature December 20 international Himalayan departure featuring heated cedar chalets, Solang snow excursions, and private mountain SUVs.',
     inclusions: ['Boutique Heated Chalet', 'Private Mountain SUV', 'Solang & Atal Tunnel Tour', 'Bonfire & Curated Dining']
   },
   {
@@ -574,18 +599,29 @@ export const WHY_CHOOSE_US = [
   },
   {
     id: 'w4',
-    title: 'Global & Himalayan Network',
-    description: 'Seamless routes spanning domestic Himalayan escapes like Manali to 48+ international countries.',
+    title: 'Worldwide Expedition Network',
+    description: 'Seamless international itineraries spanning iconic Himalayan peaks, European capitals, and 48+ countries worldwide.',
     icon: 'globe'
   }
 ];
 
 export const CONTACT_INFO = {
-  phone: '+91 99999 99999',
-  email: 'concierge@travelik.com',
-  whatsappUrl: 'https://wa.me/919999999999',
-  studioAddress: 'Level 8, Horizon Atelier, Connaught Place, New Delhi • Geneva • Tokyo',
-  hours: 'Mon – Sun: 24/7 Live Flight & Trip Desk'
+  phone: '+91 70133 92123',
+  phoneHref: 'tel:+917013392123',
+  whatsappNumber: '+91 70133 92123',
+  whatsappUrl: WHATSAPP_URL,
+  email: 'info@smarkitechglobal.com',
+  emailHref: 'mailto:info@smarkitechglobal.com',
+  studioAddress:
+    'D.No. 5-261/12, SS Naidu Green City, Near SP Office, Mukteswaram Road, Amalapuram, Dr. B.R. Ambedkar Konaseema District, Andhra Pradesh – 533221.',
+  mapsUrl: 'https://maps.app.goo.gl/v1JvjsNUzmNi16cP6',
+  mapsEmbedUrl:
+    'https://www.google.com/maps?q=' +
+    encodeURIComponent(
+      'SS Naidu Green City, Near SP Office, Mukteswaram Road, Amalapuram, Dr. B.R. Ambedkar Konaseema District, Andhra Pradesh 533221'
+    ) +
+    '&t=&z=15&ie=UTF8&iwloc=&output=embed',
+  hours: 'Mon – Sun: 24/7 International Travel Desk'
 };
 
 export const SPECIAL_OFFERS = [
@@ -628,147 +664,139 @@ export const TRUST_BADGES = [
   { id: 'tb1', title: '100% Verified Stays', detail: 'Hand-inspected boutique chalets, riads & resorts', icon: 'shield' },
   { id: 'tb2', title: 'Instant WhatsApp Desk', detail: 'Real travel architects reachable in minutes', icon: 'whatsapp' },
   { id: 'tb3', title: 'Flexible Date Changes', detail: 'Zero-fee rescheduling up to 14 days prior', icon: 'calendar' },
-  { id: 'tb4', title: '4.9★ Rated Experiences', detail: '2,400+ verified global & Himalayan travelers', icon: 'star' }
+  { id: 'tb4', title: '4.9★ Rated Experiences', detail: '2,400+ verified international travelers across 6 continents', icon: 'star' }
 ];
 
-export const GALLERY_ITEMS = [
-  {
-    id: 'vn-1',
-    title: 'Ha Long Bay Limestone Karsts',
-    location: 'Quang Ninh, Vietnam',
-    category: 'Vietnam',
-    image: '/images/gallery/vietnam/img1.jpeg',
-    width: 737,
-    height: 1063,
-    caption: 'Emerald bay waters weaving between towering limestone cliffs and traditional floating villages.'
+export const DESTINATION_GALLERY_CONTENT = {
+  Bali: {
+    name: 'Bali',
+    heading: 'Experience the Beauty of Bali',
+    paragraphs: [
+      'Wake up in Bali with no alarm, no emails, just beautiful rice fields and a delicious breakfast.',
+      'At SUVVIHAR GLOBAL TOURS, we take care of your hotels, transfers, and travel arrangements so you can relax, explore, and enjoy your Bali holiday without the hassle.'
+    ]
   },
-  {
-    id: 'vn-2',
-    title: 'Golden Bridge Above the Clouds',
-    location: 'Ba Na Hills, Vietnam',
-    category: 'Vietnam',
-    image: '/images/gallery/vietnam/img2.jpeg',
-    width: 1536,
-    height: 1552,
-    caption: 'Iconic golden walkway cradled by monumental stone hands overlooking lush forested ridges.'
+  Dubai: {
+    name: 'Dubai',
+    heading: 'Make Your Dubai Holiday Special',
+    paragraphs: [
+      'Make your Dubai holiday special with stunning city views, beautiful beaches, desert experiences and unforgettable attractions.',
+      'At Suvihar Global Tours, we take care of your accommodation, transfers and travel arrangements, so you can travel comfortably and enjoy every moment without worries.'
+    ]
   },
-  {
-    id: 'vn-3',
-    title: 'Hoi An Lantern Boats at Twilight',
-    location: 'Thu Bon River, Vietnam',
-    category: 'Vietnam',
-    image: '/images/gallery/vietnam/img3.jpeg',
-    width: 1260,
-    height: 800,
-    caption: 'Colorful silk-lantern wooden sampans drifting past historic yellow-walled shophouses.'
+  'Sri Lanka': {
+    name: 'Sri Lanka',
+    heading: 'Discover the Beauty of Sri Lanka',
+    paragraphs: [
+      'Discover the beauty of Sri Lanka with its beautiful beaches, green tea gardens, scenic hills and rich culture.',
+      'At Suvihar Global Tours, we take care of your hotels, transfers and travel arrangements, so you can simply relax, explore and enjoy every moment of your Sri Lanka journey.'
+    ]
   },
-  {
-    id: 'vn-4',
-    title: 'Hoi An Waterfront Reflections',
-    location: 'Ancient Town, Vietnam',
-    category: 'Vietnam',
-    image: '/images/gallery/vietnam/img4.jpeg',
-    width: 1280,
-    height: 720,
-    caption: 'Calm river reflections of illuminated heritage facades and moored wooden tour boats.'
+  Thailand: {
+    name: 'Thailand',
+    heading: 'THAILAND – WHERE EVERY MOMENT FEELS EXTRAORDINARY',
+    paragraphs: [
+      'Experience the vibrant beauty of Thailand, a destination filled with tropical beaches, crystal-clear waters, golden temples and lively city experiences.'
+    ],
+    mustVisitHeading: 'Must-Visit Destinations:',
+    mustVisitPlaces: ['Bangkok', 'Pattaya']
   },
-  {
-    id: 'vn-5',
-    title: 'Evening Glow Along Hoi An Pier',
-    location: 'Hoi An, Vietnam',
-    category: 'Vietnam',
-    image: '/images/gallery/vietnam/img5.jpeg',
-    width: 752,
-    height: 1000,
-    caption: 'Warm amber riverside lanterns mirroring onto glassy twilight water beside moored boats.'
+  Vietnam: {
+    name: 'Vietnam',
+    heading: 'Discover the Beauty of Vietnam',
+    paragraphs: [
+      'Discover the beauty of Vietnam with its stunning islands, green mountains, peaceful rice fields and vibrant local markets. Experience its rich culture, beautiful landscapes and delicious food.',
+      'At Suvihar Global Tours, we take care of your 4-star hotel accommodation, transfers and travel arrangements, so you can relax, explore and enjoy every moment of your Vietnam journey.'
+    ]
   },
-  {
-    id: 'ba-1',
-    title: 'Kelingking Cliff & Turquoise Cove',
-    location: 'Nusa Penida, Bali',
-    category: 'Bali',
-    image: '/images/gallery/bali/img1.jpeg',
-    width: 1150,
-    height: 1150,
-    caption: 'Dramatic coastal headland plunging into crystal turquoise waves along Bali’s southern reef.'
-  },
-  {
-    id: 'ba-2',
-    title: 'Tegallalang Emerald Rice Terraces',
-    location: 'Ubud, Bali',
-    category: 'Bali',
-    image: '/images/gallery/bali/img2.jpeg',
-    width: 1200,
-    height: 1200,
-    caption: 'Stepped emerald paddies framed by towering coconut palms beneath bright island skies.'
-  },
-  {
-    id: 'ba-3',
-    title: 'Morning Sun Over Ubud Paddies',
-    location: 'Gianyar, Bali',
-    category: 'Bali',
-    image: '/images/gallery/bali/img3.jpeg',
-    width: 1600,
-    height: 900,
-    caption: 'Golden morning light filtering through jungle palms onto mirror-still terraced rice fields.'
-  },
-  {
-    id: 'ba-4',
-    title: 'Penglipuran Ceremonial Bamboo Street',
-    location: 'Bangli, Bali',
-    category: 'Bali',
-    image: '/images/gallery/bali/img4.jpeg',
-    width: 1400,
-    height: 999,
-    caption: 'Traditional stone-paved Balinese heritage village lined with ornate penjor bamboo arches.'
-  },
-  {
-    id: 'th-1',
-    title: 'Wat Arun & Chao Phraya Sunset',
-    location: 'Bangkok, Thailand',
-    category: 'Thailand',
-    image: '/images/gallery/thailand/img1.jpeg',
-    width: 849,
-    height: 360,
-    caption: 'The gilded spires of the Temple of Dawn glowing against an amber Bangkok river sunset.'
-  },
-  {
-    id: 'th-2',
-    title: 'Pattaya Crescent Bay Skyline',
-    location: 'Chonburi, Thailand',
-    category: 'Thailand',
-    image: '/images/gallery/thailand/img2.jpeg',
-    width: 399,
-    height: 501,
-    caption: 'Illuminated coastal promenade and waterfront towers curving along the Gulf of Thailand.'
+  Nepal: {
+    name: 'Nepal',
+    heading: 'Discover Nepal – Where Nature Meets Culture',
+    paragraphs: [
+      'Nepal is a destination where majestic Himalayan mountains, peaceful lakes, ancient temples and rich traditions come together.'
+    ],
+    secondaryBlocks: [
+      {
+        heading: 'NEPAL – EXPERIENCE THE MAGIC OF THE HIMALAYAS',
+        description:
+          'Discover the charm of Nepal, a land of towering mountains, peaceful landscapes and timeless traditions.'
+      }
+    ]
   }
+};
+
+export const GALLERY_ITEMS = [
+  { id: 'du-1', title: 'Dubai Gallery Photo 1', category: 'Dubai', image: '/images/gallery/dubai/img1.jpeg', width: 612, height: 402 },
+  { id: 'du-2', title: 'Dubai Gallery Photo 2', category: 'Dubai', image: '/images/gallery/dubai/img2.jpeg', width: 800, height: 600 },
+  { id: 'du-3', title: 'Dubai Gallery Photo 3', category: 'Dubai', image: '/images/gallery/dubai/img3.jpeg', width: 588, height: 441 },
+  { id: 'du-4', title: 'Dubai Gallery Photo 4', category: 'Dubai', image: '/images/gallery/dubai/img4.jpeg', width: 640, height: 800 },
+  { id: 'du-5', title: 'Dubai Gallery Photo 5', category: 'Dubai', image: '/images/gallery/dubai/img5.jpeg', width: 420, height: 746 },
+  { id: 'du-6', title: 'Dubai Gallery Photo 6', category: 'Dubai', image: '/images/gallery/dubai/img6.jpeg', width: 740, height: 493 },
+  { id: 'du-7', title: 'Dubai Gallery Photo 7', category: 'Dubai', image: '/images/gallery/dubai/img7.jpeg', width: 415, height: 738 },
+  { id: 'du-8', title: 'Dubai Gallery Photo 8', category: 'Dubai', image: '/images/gallery/dubai/img8.jpeg', width: 1500, height: 1000 },
+  { id: 'sl-1', title: 'Sri Lanka Gallery Photo 1', category: 'Sri Lanka', image: '/images/gallery/srilanka/img1.jpeg', width: 780, height: 520 },
+  { id: 'sl-2', title: 'Sri Lanka Gallery Photo 2', category: 'Sri Lanka', image: '/images/gallery/srilanka/img2.jpeg', width: 495, height: 619 },
+  { id: 'sl-3', title: 'Sri Lanka Gallery Photo 3', category: 'Sri Lanka', image: '/images/gallery/srilanka/img3.jpeg', width: 678, height: 452 },
+  { id: 'sl-4', title: 'Sri Lanka Gallery Photo 4', category: 'Sri Lanka', image: '/images/gallery/srilanka/img4.jpeg', width: 736, height: 920 },
+  { id: 'sl-5', title: 'Sri Lanka Gallery Photo 5', category: 'Sri Lanka', image: '/images/gallery/srilanka/img5.jpeg', width: 609, height: 360 },
+  { id: 'sl-6', title: 'Sri Lanka Gallery Photo 6', category: 'Sri Lanka', image: '/images/gallery/srilanka/img6.jpeg', width: 541, height: 360 },
+  { id: 'sl-7', title: 'Sri Lanka Gallery Photo 7', category: 'Sri Lanka', image: '/images/gallery/srilanka/img7.jpeg', width: 609, height: 360 },
+  { id: 'th-1', title: 'Thailand Gallery Photo 1', category: 'Thailand', image: '/images/gallery/thailand/img1.jpeg', width: 595, height: 335 },
+  { id: 'th-2', title: 'Thailand Gallery Photo 2', category: 'Thailand', image: '/images/gallery/thailand/img2.jpeg', width: 750, height: 946 },
+  { id: 'th-3', title: 'Thailand Gallery Photo 3', category: 'Thailand', image: '/images/gallery/thailand/img3.jpeg', width: 612, height: 412 },
+  { id: 'th-4', title: 'Thailand Gallery Photo 4', category: 'Thailand', image: '/images/gallery/thailand/img4.jpeg', width: 612, height: 407 },
+  { id: 'th-5', title: 'Thailand Gallery Photo 5', category: 'Thailand', image: '/images/gallery/thailand/img5.jpeg', width: 540, height: 360 },
+  { id: 'th-6', title: 'Thailand Gallery Photo 6', category: 'Thailand', image: '/images/gallery/thailand/img6.jpeg', width: 500, height: 834 },
+  { id: 'ba-1', title: 'Bali Gallery Photo 1', category: 'Bali', image: '/images/gallery/bali/img1.jpeg', width: 1066, height: 1600 },
+  { id: 'ba-2', title: 'Bali Gallery Photo 2', category: 'Bali', image: '/images/gallery/bali/img2.jpeg', width: 740, height: 493 },
+  { id: 'ba-3', title: 'Bali Gallery Photo 3', category: 'Bali', image: '/images/gallery/bali/img3.jpeg', width: 800, height: 544 },
+  { id: 'ba-4', title: 'Bali Gallery Photo 4', category: 'Bali', image: '/images/gallery/bali/img4.jpeg', width: 541, height: 360 },
+  { id: 'ba-5', title: 'Bali Gallery Photo 5', category: 'Bali', image: '/images/gallery/bali/img5.jpeg', width: 804, height: 1428 },
+  { id: 'ba-6', title: 'Bali Gallery Photo 6', category: 'Bali', image: '/images/gallery/bali/img6.jpeg', width: 625, height: 350 },
+  { id: 'ba-7', title: 'Bali Gallery Photo 7', category: 'Bali', image: '/images/gallery/bali/img7.jpeg', width: 500, height: 375 },
+  { id: 'ba-8', title: 'Bali Gallery Photo 8', category: 'Bali', image: '/images/gallery/bali/img8.jpeg', width: 541, height: 360 },
+  { id: 'ba-9', title: 'Bali Gallery Photo 9', category: 'Bali', image: '/images/gallery/bali/img9.jpeg', width: 736, height: 1104 },
+  { id: 'ba-10', title: 'Bali Gallery Photo 10', category: 'Bali', image: '/images/gallery/bali/img10.jpeg', width: 612, height: 407 },
+  { id: 'vn-1', title: 'Vietnam Gallery Photo 1', category: 'Vietnam', image: '/images/gallery/vietnam/img1.jpeg', width: 1600, height: 979 },
+  { id: 'vn-2', title: 'Vietnam Gallery Photo 2', category: 'Vietnam', image: '/images/gallery/vietnam/img2.jpeg', width: 678, height: 453 },
+  { id: 'vn-3', title: 'Vietnam Gallery Photo 3', category: 'Vietnam', image: '/images/gallery/vietnam/img3.jpeg', width: 640, height: 479 },
+  { id: 'vn-4', title: 'Vietnam Gallery Photo 4', category: 'Vietnam', image: '/images/gallery/vietnam/img4.jpeg', width: 1280, height: 720 },
+  { id: 'vn-5', title: 'Vietnam Gallery Photo 5', category: 'Vietnam', image: '/images/gallery/vietnam/img5.jpeg', width: 612, height: 408 },
+  { id: 'vn-6', title: 'Vietnam Gallery Photo 6', category: 'Vietnam', image: '/images/gallery/vietnam/img6.jpeg', width: 1500, height: 876 },
+  { id: 'vn-7', title: 'Vietnam Gallery Photo 7', category: 'Vietnam', image: '/images/gallery/vietnam/img7.jpeg', width: 800, height: 544 },
+  { id: 'np-1', title: 'Nepal Gallery Photo 1', category: 'Nepal', image: '/images/gallery/nepal/img1.jpeg', width: 588, height: 366 },
+  { id: 'np-2', title: 'Nepal Gallery Photo 2', category: 'Nepal', image: '/images/gallery/nepal/img2.jpeg', width: 479, height: 640 },
+  { id: 'np-3', title: 'Nepal Gallery Photo 3', category: 'Nepal', image: '/images/gallery/nepal/img3.jpeg', width: 588, height: 366 },
+  { id: 'np-4', title: 'Nepal Gallery Photo 4', category: 'Nepal', image: '/images/gallery/nepal/img4.jpeg', width: 479, height: 640 },
+  { id: 'np-5', title: 'Nepal Gallery Photo 5', category: 'Nepal', image: '/images/gallery/nepal/img5.jpeg', width: 300, height: 450 },
+  { id: 'np-6', title: 'Nepal Gallery Photo 6', category: 'Nepal', image: '/images/gallery/nepal/img6.jpeg', width: 387, height: 516 }
 ];
 
 export const FAQ_ITEMS = [
   {
     id: 'faq1',
     question: 'How do I book the upcoming December 20 Manali Trip?',
-    answer: 'Click the Book Now button on the Upcoming Trips strip or message us directly on WhatsApp (+91 99999 99999). Our coordinator locks in your heated chalet, Solang Valley SUV transfers, and confirms your itinerary within minutes.'
+    answer: 'Click Book Now on the Upcoming Trips bar or message our international desk on WhatsApp (+91 70133 92123). Our travel curators arrange your heated chalet, airport transfers, and Solang Valley excursions within minutes.'
   },
   {
     id: 'faq2',
     question: 'Can I customize multi-destination packages or departure dates?',
-    answer: 'Yes. Every TRAVELIK trip and multi-stop package can be tailored around your preferred dates, cabin class, hotel tier, and group size—whether solo, couple, family, or corporate retreat.'
+    answer: 'Yes. Every SUVVIHAR GLOBAL TOURS trip and multi-country package can be tailored around your preferred countries, cabin class, hotel tier, and group size—whether solo, couple, family, or corporate retreat.'
   },
   {
     id: 'faq3',
-    question: 'What is included in TRAVELIK trip prices?',
-    answer: 'All listed starting prices cover handpicked boutique accommodation, private airport/station transfers, curated signature excursions, and 24/7 live WhatsApp & concierge support. Flights can be bundled on request.'
+    question: 'What is included in SUVVIHAR GLOBAL TOURS trip prices?',
+    answer: 'All listed starting prices cover handpicked boutique accommodation, private airport/station transfers, curated cultural excursions, and 24/7 live WhatsApp & concierge support. International flights can be bundled on request.'
   },
   {
     id: 'faq4',
     question: 'What is your rescheduling and cancellation flexibility?',
-    answer: 'We offer zero-fee date rescheduling up to 14 days before departure on most Himalayan and curated land packages, along with transparent airline fare rules for international aviation charters.'
+    answer: 'We offer zero-fee date rescheduling up to 14 days before departure on most international land and rail packages, along with transparent airline fare rules for global flight itineraries.'
   },
   {
     id: 'faq5',
     question: 'Do you assist with visas, travel insurance, and local guides?',
-    answer: 'Yes. Our travel architects provide end-to-end visa documentation guidance, tailored travel protection options, and vetted local curators across all 48+ destinations.'
+    answer: 'Yes. Our international travel architects provide end-to-end visa documentation guidance, global travel protection options, and vetted local curators across 48+ destinations worldwide.'
   }
 ];
 
@@ -776,7 +804,7 @@ export const TESTIMONIALS = [
   {
     id: 't1',
     quote:
-      'Watching sunrise hit the Matterhorn from our Glacier Express dome, then stepping onto a private Positano Riva boat three days later—TRAVELIK choreographed every window seamlessly.',
+      'Watching sunrise hit the Matterhorn from our Glacier Express dome, then stepping onto a private Positano Riva boat three days later—SUVVIHAR GLOBAL TOURS choreographed every window seamlessly.',
     author: 'Elena & Marcus Vance',
     trip: 'Grand Alpine Rail & Amalfi Riviera',
     origin: 'New York, USA'
@@ -792,7 +820,7 @@ export const TESTIMONIALS = [
   {
     id: 't3',
     quote:
-      'From our seaplane descent into Baa Atoll to the private aurora alert in Reykjavik on our next trip, TRAVELIK makes the entire planet feel wonderfully close and effortless.',
+      'From our seaplane descent into Baa Atoll to the private aurora alert in Reykjavik on our next trip, SUVVIHAR GLOBAL TOURS makes the entire planet feel wonderfully close and effortless.',
     author: 'Claire Laurent',
     trip: 'Baa Atoll & Arctic Aurora',
     origin: 'Paris, France'

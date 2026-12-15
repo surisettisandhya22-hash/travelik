@@ -69,16 +69,17 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
 
               <div className="col-lg-6">
                 <span className="eyebrow-pill mb-2">
-                  <Icon name="compass" size={13} /> About TRAVELIK
+                  <Icon name="compass" size={13} /> About SUVVIHAR GLOBAL TOURS
                 </span>
                 <h2 className="section-heading mb-3">
                   Where Transit Becomes <em>Pure Theatre.</em>
                 </h2>
                 <p className="text-body-muted mb-3">
                   Most agencies treat the flight or train ride as dead time between hotels. At
-                  TRAVELIK, we design the entire arc of travel around perspective—the curve of an
-                  Arctic coastline from seat 1A, the quiet clatter of an alpine rail viaduct at
-                  dawn, and the lantern glow of an ancient harbor welcoming you ashore.
+                  SUVVIHAR GLOBAL TOURS, we design the entire arc of global travel around
+                  perspective—the curve of an Arctic coastline from seat 1A, the quiet clatter of an
+                  alpine rail viaduct at dawn, and the lantern glow of an ancient harbor welcoming
+                  you ashore.
                 </p>
 
                 <div className="row g-3 mb-4">
@@ -115,14 +116,14 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
           >
             <div className="col-lg-7">
               <span className="eyebrow-pill mb-2">
-                <Icon name="sparkles" size={13} /> Travel Experiences
+                <Icon name="sparkles" size={13} /> Global Travel Experiences
               </span>
               <h2 className="section-heading mb-2">
                 Choose Your <em>Perspective</em>
               </h2>
               <p className="text-body-muted mb-0">
-                Explore how TRAVELIK transforms aviation, scenic rail, coastal yachting, and local
-                culture into seamless signature adventures.
+                Explore how SUVVIHAR GLOBAL TOURS transforms aviation, scenic rail, coastal yachting,
+                and cultural discovery into seamless global travel experiences.
               </p>
             </div>
           </div>

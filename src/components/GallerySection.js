@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { GALLERY_ITEMS } from '../data/travelData';
+import { DESTINATION_GALLERY_CONTENT, GALLERY_ITEMS } from '../data/travelData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SmartImage from './SmartImage';
 import { Icon } from './Icons';
 
-const CATEGORIES = ['All', 'Vietnam', 'Bali', 'Thailand'];
+const CATEGORIES = ['All', 'Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
 
 export default function GallerySection() {
   const [sectionRef, isVisible] = useScrollReveal();
@@ -19,10 +19,16 @@ export default function GallerySection() {
 
   const categoryCounts = {
     All: GALLERY_ITEMS.length,
-    Vietnam: GALLERY_ITEMS.filter((i) => i.category === 'Vietnam').length,
     Bali: GALLERY_ITEMS.filter((i) => i.category === 'Bali').length,
-    Thailand: GALLERY_ITEMS.filter((i) => i.category === 'Thailand').length
+    Dubai: GALLERY_ITEMS.filter((i) => i.category === 'Dubai').length,
+    'Sri Lanka': GALLERY_ITEMS.filter((i) => i.category === 'Sri Lanka').length,
+    Thailand: GALLERY_ITEMS.filter((i) => i.category === 'Thailand').length,
+    Vietnam: GALLERY_ITEMS.filter((i) => i.category === 'Vietnam').length,
+    Nepal: GALLERY_ITEMS.filter((i) => i.category === 'Nepal').length
   };
+
+  const activeDestContent =
+    activeCategory !== 'All' ? DESTINATION_GALLERY_CONTENT[activeCategory] : null;
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -92,8 +98,8 @@ export default function GallerySection() {
               Travel <em>Photo Gallery</em>
             </h2>
             <p className="text-body-muted mb-0">
-              Explore curated moments captured across Vietnam, Bali, and Thailand. Click any
-              photograph to open the full-screen lightbox.
+              Explore curated photography across Bali, Dubai, Sri Lanka, Thailand, Vietnam, and
+              Nepal. Click any photograph to open the full-screen lightbox.
             </p>
           </div>
           <div className="col-lg-6 d-flex flex-wrap justify-content-lg-end align-items-center gap-2 mt-3 mt-lg-0">
@@ -113,38 +119,62 @@ export default function GallerySection() {
           </div>
         </div>
 
-        {/* Responsive Masonry Grid preserving natural image aspect ratios */}
-        <div className="gallery-masonry">
-          {visibleItems.map((item, idx) => (
-            <figure
-              key={item.id}
-              className={`gallery-masonry-item clip-reveal-frame ${isVisible ? 'is-visible' : ''}`}
-              style={{ transitionDelay: `${Math.min(idx * 45, 280)}ms` }}
-              data-cursor="VIEW"
-              role="button"
-              tabIndex={0}
-              onClick={() => setLightboxIdx(idx)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') setLightboxIdx(idx);
-              }}
-              aria-label={`Open ${item.title} in lightbox`}
-            >
-              <SmartImage
-                src={item.image}
-                alt={`${item.title} — ${item.location}`}
-                width={item.width}
-                height={item.height}
-                className="gallery-masonry-img img-shimmer"
-              />
-              <div className="gallery-masonry-badge">
-                <span className="badge-light-pill">{item.category}</span>
+        {activeDestContent && (
+          <div className="mb-4 p-4 rounded-4 bg-light border" style={{ maxWidth: '860px' }}>
+            <h3 className="h4 font-display fw-bold text-ink mb-2">{activeDestContent.heading}</h3>
+            {activeDestContent.paragraphs.map((para, idx) => (
+              <p key={idx} className="small text-body-muted mb-2">
+                {para}
+              </p>
+            ))}
+            {activeDestContent.secondaryBlocks?.map((block, bIdx) => (
+              <div key={bIdx} className="mt-3">
+                <h4 className="h5 font-display fw-bold text-ink mb-1">{block.heading}</h4>
+                <p className="small text-body-muted mb-2">{block.description}</p>
               </div>
-              <figcaption className="gallery-masonry-caption">
-                <div className="small text-warning fw-semibold">{item.location}</div>
-                <div className="h5 font-display fw-bold text-white mb-1">{item.title}</div>
-                <div className="small text-white text-opacity-85">{item.caption}</div>
-              </figcaption>
-            </figure>
+            ))}
+            {activeDestContent.mustVisitPlaces && (
+              <div className="mt-2">
+                <span className="small fw-bold text-ink me-2">
+                  {activeDestContent.mustVisitHeading}
+                </span>
+                {activeDestContent.mustVisitPlaces.map((place) => (
+                  <span key={place} className="route-stop-chip me-2">
+                    {place}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Responsive Uniform 4:3 Grid */}
+        <div className="row g-4">
+          {visibleItems.map((item, idx) => (
+            <div key={item.id} className="col-12 col-md-6 col-lg-4">
+              <figure
+                className="gallery-wide-card m-0"
+                data-cursor="VIEW"
+                role="button"
+                tabIndex={0}
+                onClick={() => setLightboxIdx(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') setLightboxIdx(idx);
+                }}
+                aria-label={`Open ${item.title} in lightbox`}
+              >
+                <div className="gallery-wide-media">
+                  <SmartImage
+                    src={item.image}
+                    alt={`${item.title} — ${item.category}`}
+                    className="gallery-wide-img img-shimmer"
+                  />
+                  <div className="gallery-wide-badge">
+                    <span className="badge-light-pill">{item.category}</span>
+                  </div>
+                </div>
+              </figure>
+            </div>
           ))}
         </div>
       </div>
@@ -178,7 +208,7 @@ export default function GallerySection() {
             <div className="gallery-lightbox-stage rounded-3 overflow-hidden mb-3">
               <SmartImage
                 src={activePhoto.image}
-                alt={`${activePhoto.title} — ${activePhoto.location}`}
+                alt={`${activePhoto.title} — ${activePhoto.category}`}
                 priority
                 className="gallery-lightbox-img"
               />
@@ -189,11 +219,10 @@ export default function GallerySection() {
                 <div className="d-flex align-items-center gap-2 mb-1">
                   <span className="badge-coral-pill">{activePhoto.category}</span>
                   <span className="small text-teal-accent fw-bold">
-                    {activePhoto.location} • {lightboxIdx + 1} / {visibleItems.length}
+                    {lightboxIdx + 1} / {visibleItems.length}
                   </span>
                 </div>
-                <h3 className="h4 font-display fw-bold text-ink mb-1">{activePhoto.title}</h3>
-                <p className="small text-body-muted mb-0">{activePhoto.caption}</p>
+                <h3 className="h4 font-display fw-bold text-ink mb-0">{activePhoto.title}</h3>
               </div>
               <div className="d-flex gap-2">
                 <button

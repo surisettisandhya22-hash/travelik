@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icons';
 
-const GALLERY_DROPDOWN_ITEMS = ['Vietnam', 'Bali', 'Thailand'];
+const GALLERY_DROPDOWN_ITEMS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
 
 export default function Navbar({
   activeNav,
@@ -17,6 +17,35 @@ export default function Navbar({
   const [menuOpen, setMenuOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const navRef = useRef(null);
+
+  useEffect(() => {
+    const updateNavbarHeight = () => {
+      if (navRef.current && typeof document !== 'undefined') {
+        const height = navRef.current.offsetHeight;
+        if (height > 0) {
+          document.documentElement.style.setProperty(
+            '--travelik-navbar-height',
+            `${height}px`
+          );
+        }
+      }
+    };
+
+    updateNavbarHeight();
+
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== 'undefined' && navRef.current) {
+      resizeObserver = new ResizeObserver(updateNavbarHeight);
+      resizeObserver.observe(navRef.current);
+    }
+    window.addEventListener('resize', updateNavbarHeight);
+
+    return () => {
+      if (resizeObserver) resizeObserver.disconnect();
+      window.removeEventListener('resize', updateNavbarHeight);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -58,7 +87,8 @@ export default function Navbar({
 
   return (
     <nav
-      className={`navbar navbar-expand-lg fixed-top travelik-navbar ${
+      ref={navRef}
+      className={`navbar navbar-expand-lg travelik-navbar ${
         scrolled || menuOpen ? 'is-scrolled' : ''
       }`}
     >
@@ -68,12 +98,16 @@ export default function Navbar({
           href="#home"
           onClick={(e) => handleNavClick(e, 'home')}
         >
-          <div className="brand-mark">
-            <Icon name="compass" size={20} />
-          </div>
+          <span className="brand-logo-wrap">
+            <img
+              src={`${process.env.PUBLIC_URL}/images/logo/logo.jpeg`}
+              alt="SUVVIHAR GLOBAL TOURS logo"
+              className="brand-logo-nav"
+            />
+          </span>
           <div>
-            <div className="brand-wordmark">TRAVELIK</div>
-            <div className="brand-sub">Global Expeditions</div>
+            <div className="brand-wordmark">SUVVIHAR</div>
+            <div className="brand-sub">GLOBAL TOURS</div>
           </div>
         </a>
 
@@ -113,7 +147,7 @@ export default function Navbar({
               </a>
             </li>
 
-            {/* Separate Gallery Menu Item with Dropdown (Vietnam, Bali, Thailand) */}
+            {/* Separate Gallery Menu Item with Dropdown (Dubai, Sri Lanka, Thailand) */}
             <li
               ref={dropdownRef}
               className={`nav-item travelik-dropdown ${galleryOpen ? 'is-open' : ''}`}
@@ -151,7 +185,7 @@ export default function Navbar({
                 {GALLERY_DROPDOWN_ITEMS.map((dest) => (
                   <li key={dest}>
                     <a
-                      href={`#gallery/${dest.toLowerCase()}`}
+                      href={`#gallery/${dest.toLowerCase().replace(/\s+/g, '')}`}
                       className="travelik-dropdown-item"
                       onClick={(e) => handleGalleryDestClick(e, dest)}
                     >

@@ -38,19 +38,22 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
           >
             <div className="col-lg-6">
               <span className="eyebrow-pill mb-2">
-                <Icon name="compass" size={13} /> About TRAVELIK
+                <Icon name="compass" size={13} /> About SUVVIHAR GLOBAL TOURS
               </span>
               <h1 className="section-heading mb-3">
-                Every Window Opens a <em>New Adventure.</em>
+                About <em>Us</em>
               </h1>
               <p className="lead text-ink mb-3">
-                TRAVELIK was founded on a simple belief: the joy of travel begins the moment your
-                curtain or cabin shade lifts onto a new horizon.
+                At <strong>SUVVIHAR GLOBAL TOURS</strong>, we help you explore beautiful destinations
+                such as Bali, Thailand, Dubai, Vietnam, and Nepal with travel plans tailored to
+                your interests and needs.
               </p>
-              <p className="text-body-muted mb-4">
-                Whether organizing an intimate December retreat to snowy Manali valleys or
-                choreographing multi-country Swiss alpine rail and Aegean island voyages, our travel
-                architects blend precision logistics with warm, personal storytelling.
+              <p className="text-body-muted mb-3">
+                Whether you&apos;re planning a solo adventure, a family holiday, or a group tour,
+                we&apos;re here to make your travel planning simple and enjoyable.
+              </p>
+              <p className="fw-bold text-teal-accent mb-4">
+                SUVVIHAR GLOBAL TOURS – Travel More, Explore More!
               </p>
               <div className="d-flex flex-wrap gap-3">
                 <button
@@ -74,7 +77,7 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
               <div className="about-collage-card" style={{ height: '380px' }}>
                 <SmartImage
                   src="/images/amalfi-coast.jpg"
-                  alt="TRAVELIK coastal luxury voyage"
+                  alt="SUVVIHAR GLOBAL TOURS coastal luxury voyage"
                   priority
                   className="w-100 h-100 object-fit-cover"
                 />
@@ -83,7 +86,7 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
                     Our Vision
                   </span>
                   <h2 className="h4 font-display fw-bold text-white mb-0">
-                    Turning Transit Into Cinema Across 48+ Countries & Himalayan Retreats
+                    Turning Global Journeys Into Cinema Across 48+ Countries Worldwide
                   </h2>
                 </div>
               </div>
@@ -120,7 +123,7 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
               <Icon name="sparkles" size={13} /> What We Craft
             </span>
             <h2 className="section-heading mb-2">
-              Signature TRAVELIK <em>Services</em>
+              Signature SUVVIHAR GLOBAL TOURS <em>Services</em>
             </h2>
             <p className="text-body-muted mb-0">
               End-to-end itinerary design tailored around comfort, scenic routes, and cultural depth.
@@ -162,7 +165,7 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
           >
             <div className="col-lg-8">
               <span className="eyebrow-pill mb-2">
-                <Icon name="shield" size={13} /> The TRAVELIK Difference
+                <Icon name="shield" size={13} /> The SUVVIHAR GLOBAL TOURS Difference
               </span>
               <h2 className="section-heading mb-0">
                 Why Travelers <em>Choose Us</em>

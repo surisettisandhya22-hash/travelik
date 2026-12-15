@@ -94,7 +94,7 @@ export default function BookingModal({
             </span>
             <h2 className="font-display h2 fw-bold text-ink mb-2">Your Curated Travel Wishlist</h2>
             <p className="text-body-muted small mb-4">
-              Compare your saved windows or send them straight to a TRAVELIK trip architect.
+              Compare your saved windows or send them straight to a SUVVIHAR GLOBAL TOURS specialist.
             </p>
 
             {savedDestinations.length === 0 ? (
@@ -166,14 +166,12 @@ export default function BookingModal({
               Thank you, <strong className="text-ink">{name || 'Traveler'}</strong>. Reference{' '}
               <strong className="text-coral-accent">{submittedRef}</strong> has been assigned for{' '}
               <strong className="text-ink">{destinationName}</strong> ({travelers} guests,{' '}
-              {cabinClass}). A TRAVELIK specialist will reach out to{' '}
+              {cabinClass}). A SUVVIHAR GLOBAL TOURS specialist will reach out to{' '}
               <span className="text-teal-accent fw-semibold">{email}</span> within 2 hours.
             </p>
             <div className="d-flex flex-wrap justify-content-center gap-2">
               <a
-                href={`${WHATSAPP_URL}?text=${encodeURIComponent(
-                  `Hi TRAVELIK, my booking reference is ${submittedRef} for ${destinationName} (${travelers} guests, ${departureDate}, ${cabinClass}).`
-                )}`}
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-whatsapp py-2 px-4"
@@ -181,7 +179,7 @@ export default function BookingModal({
                 <Icon name="whatsapp" size={16} /> Send Summary on WhatsApp
               </a>
               <button type="button" className="btn-brand" onClick={onClose}>
-                Return to TRAVELIK
+                Return to SUVVIHAR GLOBAL TOURS
               </button>
             </div>
           </div>

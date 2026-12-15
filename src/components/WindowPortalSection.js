@@ -20,7 +20,7 @@ export default function WindowPortalSection({
   const telemetry =
     mode === 'aircraft'
       ? {
-          vehicle: 'TRAVELIK DREAMLINER • SEAT 1A',
+          vehicle: 'SUVVIHAR DREAMLINER • SEAT 1A',
           stats: 'ALT 38,000 FT • MACH 0.84'
         }
       : {
@@ -66,7 +66,7 @@ export default function WindowPortalSection({
                   <SmartImage
                     key={currentDest.id}
                     src={currentDest.image}
-                    alt={`${currentDest.name} seen through TRAVELIK ${mode} window`}
+                    alt={`${currentDest.name} seen through SUVVIHAR GLOBAL TOURS ${mode} window`}
                     className="window-scenery-img"
                   />
 
@@ -87,17 +87,12 @@ export default function WindowPortalSection({
                     <div className="window-shade-handle" />
                   </div>
 
-                  <div className="window-hud-badge d-flex justify-content-between align-items-center">
-                    <div>
-                      <div
-                        className="text-warning fw-bold"
-                        style={{ fontSize: '0.66rem', letterSpacing: '0.08em' }}
-                      >
-                        {telemetry.vehicle}
-                      </div>
-                      <div className="fw-semibold">{currentDest.name}</div>
+                  <div className="window-hud-badge">
+                    <div className="window-hud-left">
+                      <div className="window-hud-vehicle">{telemetry.vehicle}</div>
+                      <div className="window-hud-dest">{currentDest.name}</div>
                     </div>
-                    <div className="text-end text-white text-opacity-75" style={{ fontSize: '0.7rem' }}>
+                    <div className="window-hud-right">
                       <div>{telemetry.stats}</div>
                       <div>{currentDest.temperature}</div>
                     </div>
@@ -156,8 +151,8 @@ export default function WindowPortalSection({
               </h2>
               <p className="text-body-muted mb-4">
                 Whether cruising at 38,000 feet above coral lagoons or winding along brass-trimmed
-                alpine rails, every TRAVELIK journey begins with the thrill of lifting your shade
-                onto an unforgettable horizon.
+                alpine rails, every SUVVIHAR GLOBAL TOURS journey begins with the thrill of lifting
+                your shade onto an unforgettable international horizon.
               </p>
 
               <div className="p-3 rounded-4 border bg-light mb-4">

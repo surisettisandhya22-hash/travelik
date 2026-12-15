@@ -49,7 +49,7 @@ export default function DestinationsSection({
         >
           <div className="col-lg-6">
             <span className="eyebrow-pill mb-2">
-              <Icon name="map-pin" size={13} /> Curated Horizons
+              <Icon name="map-pin" size={13} /> Discover New Destinations
             </span>
             <h2 className="section-heading mb-2">
               Signature <em>Destinations</em>
@@ -173,18 +173,19 @@ export default function DestinationsSection({
                             {formatPrice(dest.startingPrice, currency)}
                           </span>
                         </div>
-                        <div className="d-flex gap-2">
+                        <div className="d-flex align-items-center gap-2">
                           <button
                             type="button"
-                            className="btn-outline-navy py-1 px-2"
-                            title="Preview in Window Portal"
-                            aria-label={`Preview ${dest.name} in Window Portal`}
+                            className="btn-outline-navy btn-preview-window py-1 px-2"
+                            title="Preview in Aircraft & Train Window"
+                            data-tooltip="Preview in Window"
+                            aria-label={`Preview ${dest.name} in Aircraft & Train Window`}
                             onClick={(e) => {
                               e.stopPropagation();
                               onPreviewInWindow(dest.id);
                             }}
                           >
-                            <Icon name="window" size={14} />
+                            <Icon name="eye" size={15} />
                           </button>
                           <span className="btn-teal py-1 px-3 small">Explore</span>
                         </div>

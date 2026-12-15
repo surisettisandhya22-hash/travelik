@@ -28,7 +28,7 @@ export default function HomePage({
 }) {
   return (
     <div className="page-transition-enter">
-      {/* Compact Upcoming Trips Strip immediately below Navbar */}
+      {/* Full-Width Upcoming Trips Countdown Banner immediately below Navbar */}
       <UpcomingTripsStrip />
 
       {/* Premium Hero & Smart Travel Search Area */}

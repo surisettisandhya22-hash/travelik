@@ -16,17 +16,21 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 const VALID_PAGES = ['home', 'trips', 'gallery', 'about', 'contact'];
 const GALLERY_DEST_MAP = {
-  vietnam: 'Vietnam',
   bali: 'Bali',
-  thailand: 'Thailand'
+  dubai: 'Dubai',
+  srilanka: 'Sri Lanka',
+  'sri-lanka': 'Sri Lanka',
+  thailand: 'Thailand',
+  vietnam: 'Vietnam',
+  nepal: 'Nepal'
 };
 
 const PAGE_TITLES = {
-  home: 'TRAVELIK — Every Window Opens a New Adventure',
-  gallery: 'TRAVELIK — Travel Gallery',
-  trips: 'TRAVELIK — Curated Trips & Expeditions',
-  about: 'TRAVELIK — About Our Vision & Services',
-  contact: 'TRAVELIK — Contact Concierge'
+  home: 'SUVVIHAR GLOBAL TOURS — Explore the World',
+  gallery: 'SUVVIHAR GLOBAL TOURS — Travel Gallery',
+  trips: 'SUVVIHAR GLOBAL TOURS — International Holiday Packages',
+  about: 'SUVVIHAR GLOBAL TOURS — About Our Global Expertise',
+  contact: 'SUVVIHAR GLOBAL TOURS — Contact Global Concierge'
 };
 
 function readStoredValue(key, fallback) {
@@ -77,7 +81,7 @@ export default function App() {
 
   useEffect(() => {
     if (currentPage === 'gallery' && galleryCategory !== 'All') {
-      document.title = `TRAVELIK — ${galleryCategory} Travel Gallery`;
+      document.title = `SUVVIHAR GLOBAL TOURS — ${galleryCategory} Travel Gallery`;
     } else {
       document.title = PAGE_TITLES[currentPage] || PAGE_TITLES.home;
     }
@@ -195,9 +199,12 @@ export default function App() {
 
   const handleSelectGalleryDestination = useCallback(
     (destName) => {
-      const cat = ['Vietnam', 'Bali', 'Thailand'].includes(destName) ? destName : 'All';
+      const cat = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'].includes(destName)
+        ? destName
+        : 'All';
+      const slug = cat.toLowerCase().replace(/\s+/g, '');
       setGalleryCategory(cat);
-      const nextHash = cat === 'All' ? '#gallery' : `#gallery/${cat.toLowerCase()}`;
+      const nextHash = cat === 'All' ? '#gallery' : `#gallery/${slug}`;
       transitionToPage('gallery', nextHash);
     },
     [transitionToPage]
@@ -306,7 +313,7 @@ export default function App() {
         <Suspense
           fallback={
             <div className="section-band text-center py-5 text-body-muted">
-              Loading TRAVELIK experience...
+              Loading SUVVIHAR GLOBAL TOURS...
             </div>
           }
         >

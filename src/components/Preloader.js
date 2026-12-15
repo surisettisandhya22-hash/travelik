@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Icon } from './Icons';
 
 const SESSION_KEY = 'travelik_preloader_seen';
 
@@ -46,25 +45,15 @@ export default function Preloader() {
       aria-hidden="true"
     >
       <div className="preloader-inner text-center">
-        <div className="preloader-arc-wrap mb-3">
-          <svg viewBox="0 0 180 60" className="preloader-arc-svg">
-            <path
-              d="M 12 46 Q 90 -8 168 46"
-              fill="none"
-              stroke="rgba(229,185,110,0.9)"
-              strokeWidth="2"
-              strokeDasharray="220"
-              className="preloader-arc-path"
-            />
-          </svg>
-          <div className="preloader-compass">
-            <Icon name="compass" size={26} />
-          </div>
-        </div>
+        <img
+          src={`${process.env.PUBLIC_URL}/images/logo/logo.jpeg`}
+          alt="SUVVIHAR GLOBAL TOURS"
+          className="brand-logo-preloader"
+        />
         <div className="preloader-wordmark-mask">
-          <span className="preloader-wordmark">TRAVELIK</span>
+          <span className="preloader-wordmark">SUVVIHAR GLOBAL TOURS</span>
         </div>
-        <div className="preloader-tagline">Every Window Opens a New Adventure</div>
+        <div className="preloader-tagline">Explore the World • Your Journey, Our Expertise</div>
       </div>
     </div>
   );

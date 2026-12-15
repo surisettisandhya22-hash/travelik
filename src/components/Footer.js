@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { WHATSAPP_URL } from '../data/travelData';
+import { CONTACT_INFO, WHATSAPP_URL } from '../data/travelData';
 import { Icon } from './Icons';
 
 const HUB_CLOCKS = [
-  { city: 'New Delhi', tz: 'Asia/Kolkata' },
+  { city: 'New York', tz: 'America/New_York' },
   { city: 'London', tz: 'Europe/London' },
   { city: 'Dubai', tz: 'Asia/Dubai' },
   { city: 'Tokyo', tz: 'Asia/Tokyo' }
@@ -69,7 +69,8 @@ export default function Footer({ onNavigate, onOpenBooking }) {
                 <div className="p-3 rounded-3 border border-success bg-success bg-opacity-10 text-ink d-flex align-items-center gap-2">
                   <Icon name="check" size={18} className="text-success" />
                   <span className="small fw-medium">
-                    Welcome aboard TRAVELIK Dispatch. Your first horizon briefing is on the way.
+                    Welcome aboard SUVVIHAR GLOBAL TOURS Dispatch. Your first horizon briefing is on
+                  the way.
                   </span>
                 </div>
               ) : (
@@ -95,18 +96,52 @@ export default function Footer({ onNavigate, onOpenBooking }) {
         <div className="row g-4 pb-4 border-bottom">
           <div className="col-lg-4">
             <div className="d-flex align-items-center gap-3 mb-3">
-              <div className="brand-mark">
-                <Icon name="compass" size={20} />
-              </div>
+              <span className="brand-logo-wrap">
+                <img
+                  src={`${process.env.PUBLIC_URL}/images/logo/logo.jpeg`}
+                  alt="SUVVIHAR GLOBAL TOURS logo"
+                  className="brand-logo-footer"
+                />
+              </span>
               <div>
-                <div className="brand-wordmark">TRAVELIK</div>
-                <div className="brand-sub">Every Window Opens a New Adventure</div>
+                <div className="brand-wordmark">SUVVIHAR</div>
+                <div className="brand-sub">GLOBAL TOURS</div>
               </div>
             </div>
             <p className="small text-body-muted mb-3" style={{ maxWidth: '340px' }}>
-              A modern international travel agency crafting Himalayan escapes, scenic alpine rail
-              passages, and curated luxury journeys.
+              An international travel company crafting bespoke global holidays, cultural
+              exploration, scenic alpine rail passages, and seamless worldwide experiences.
             </p>
+            <div className="d-flex flex-column gap-1 small text-body-muted mb-3">
+              <div>
+                <Icon name="phone" size={13} className="text-teal-accent me-1" />
+                <a href={CONTACT_INFO.phoneHref} className="footer-link fw-semibold">
+                  {CONTACT_INFO.phone}
+                </a>
+              </div>
+              <div>
+                <Icon name="mail" size={13} className="text-teal-accent me-1" />
+                <a href={CONTACT_INFO.emailHref} className="footer-link fw-semibold text-break">
+                  {CONTACT_INFO.email}
+                </a>
+              </div>
+              <div>
+                <div className="d-flex align-items-start gap-1">
+                  <Icon name="map-pin" size={13} className="text-teal-accent mt-1 flex-shrink-0" />
+                  <span>{CONTACT_INFO.studioAddress}</span>
+                </div>
+                <div className="mt-1">
+                  <a
+                    href={CONTACT_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-link fw-semibold text-teal-accent d-inline-flex align-items-center gap-1"
+                  >
+                    <span aria-hidden="true">📍</span> View on Google Maps
+                  </a>
+                </div>
+              </div>
+            </div>
             <div className="d-flex flex-wrap gap-2">
               <button
                 type="button"
@@ -167,9 +202,9 @@ export default function Footer({ onNavigate, onOpenBooking }) {
         </div>
 
         <div className="pt-4 d-flex flex-wrap justify-content-between align-items-center gap-2 small text-body-muted">
-          <span>© {new Date().getFullYear()} TRAVELIK Travel Agency. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} SUVVIHAR GLOBAL TOURS. All rights reserved.</span>
           <span className="text-teal-accent fst-italic font-display fs-6 fw-semibold">
-            Every Window Opens a New Adventure.
+            Your Journey, Our Expertise.
           </span>
         </div>
       </div>

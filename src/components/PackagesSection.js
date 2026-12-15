@@ -30,7 +30,7 @@ export default function PackagesSection({
         >
           <div className={showStyleFilters ? 'col-lg-6' : 'col-lg-8'}>
             <span className="eyebrow-pill mb-2">
-              <Icon name="award" size={13} /> Complete Packages
+              <Icon name="award" size={13} /> International Holiday Packages
             </span>
             <h2 className="section-heading mb-1">
               Multi-Stop <em>Tour Packages</em>

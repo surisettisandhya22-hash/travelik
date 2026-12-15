@@ -1,25 +1,25 @@
 /* ==========================================================================
-   TRAVELIK — WHITE-BASED PREMIUM DESIGN SYSTEM & MOTION ARCHITECTURE
+   SUVVIHAR GLOBAL TOURS — LOGO-INSPIRED WHITE, ROYAL BLUE, ORANGE & GOLD THEME
    ========================================================================== */
 :root {
   --bg-white: #ffffff;
-  --bg-soft: #f8fafc;
-  --bg-aqua: #f0f9ff;
-  --bg-warm: #fff7ed;
-  --ink-primary: #102a43;
-  --ink-secondary: #486581;
-  --ink-muted: #627d98;
-  --teal: #0e7490;
+  --bg-soft: #f5f8fc;
+  --bg-aqua: #eef6ff;
+  --bg-warm: #fff8ed;
+  --ink-primary: #0b2447;
+  --ink-secondary: #334e6f;
+  --ink-muted: #556e8f;
+  --teal: #0a4da3;
   --ocean: #0284c7;
-  --coral: #ea580c;
-  --coral-dark: #c2410c;
-  --gold-accent: #d97706;
+  --coral: #f97316;
+  --coral-dark: #ea580c;
+  --gold-accent: #f59e0b;
   --whatsapp: #25d366;
-  --border-subtle: #e2e8f0;
-  --border-aqua: #bae6fd;
-  --shadow-sm: 0 4px 14px rgba(16, 42, 67, 0.05);
-  --shadow-md: 0 12px 30px rgba(16, 42, 67, 0.08);
-  --shadow-lg: 0 22px 48px rgba(16, 42, 67, 0.12);
+  --border-subtle: #dbe5f1;
+  --border-aqua: #bfdbfe;
+  --shadow-sm: 0 4px 14px rgba(11, 36, 71, 0.06);
+  --shadow-md: 0 12px 30px rgba(11, 36, 71, 0.09);
+  --shadow-lg: 0 22px 48px rgba(11, 36, 71, 0.13);
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
@@ -41,7 +41,7 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-white);
   color: var(--ink-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
 }
@@ -120,9 +120,9 @@ body {
 }
 
 .bg-surface-aqua {
-  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
-  border-top: 1px solid #e0f2fe;
-  border-bottom: 1px solid #e0f2fe;
+  background: linear-gradient(180deg, #eef6ff 0%, #ffffff 100%);
+  border-top: 1px solid #dbeafe;
+  border-bottom: 1px solid #dbeafe;
 }
 
 @media (max-width: 991.98px) {
@@ -144,7 +144,7 @@ body {
   left: 0;
   height: 3px;
   z-index: 1080;
-  background: linear-gradient(90deg, var(--teal), var(--ocean), var(--coral));
+  background: linear-gradient(90deg, var(--teal), var(--ocean), var(--coral), var(--gold-accent));
   transition: width 80ms linear;
 }
 
@@ -230,7 +230,7 @@ body {
 
 .btn-teal:hover {
   color: #ffffff;
-  background: #0b5e75;
+  background: #073b80;
   transform: translateY(-2px);
 }
 
@@ -256,6 +256,41 @@ body {
   color: var(--teal);
   background: var(--bg-aqua);
   transform: translateY(-1px);
+}
+
+.btn-preview-window {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 0 !important;
+}
+
+.btn-preview-window::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  transform: translateY(4px);
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: var(--shadow-md);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 20;
+}
+
+.btn-preview-window:hover::after,
+.btn-preview-window:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .btn-hero-ghost {
@@ -307,6 +342,9 @@ body {
    NAVBAR (CLEAN WHITE EDITORIAL HEADER)
    ========================================================================== */
 .travelik-navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
   padding: 0.85rem 0;
   z-index: 1055;
   background: rgba(255, 255, 255, 0.96);
@@ -336,21 +374,82 @@ body {
   transform: rotate(10deg);
 }
 
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 2px 6px;
+  box-shadow: 0 2px 8px rgba(11, 36, 71, 0.06);
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-cinematic), border-color 0.25s ease;
+}
+
+.navbar-brand:hover .brand-logo-wrap {
+  transform: translateY(-1px);
+  border-color: var(--ocean);
+}
+
+.brand-logo-nav {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.brand-logo-footer {
+  display: block;
+  height: 52px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.brand-logo-preloader {
+  display: block;
+  height: 92px;
+  width: auto;
+  max-width: min(260px, 80vw);
+  object-fit: contain;
+  margin: 0 auto 0.85rem;
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+}
+
 .brand-wordmark {
   font-family: var(--font-display);
-  font-size: 1.48rem;
+  font-size: 1.32rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: var(--ink-primary);
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .brand-sub {
   font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--teal);
-  font-weight: 600;
+  font-weight: 700;
+}
+
+@media (max-width: 575.98px) {
+  .brand-logo-nav {
+    height: 32px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.08rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-sub {
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+  }
 }
 
 .travelik-nav-link {
@@ -485,12 +584,20 @@ body {
 }
 
 @media (max-width: 991.98px) {
+  .travelik-navbar .container {
+    position: relative;
+  }
+
   .travelik-navbar .navbar-collapse {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0.75rem;
+    right: 0.75rem;
+    z-index: 1060;
     background: var(--bg-white);
     border: 1px solid var(--border-subtle);
     border-radius: 16px;
     padding: 1rem 1.15rem;
-    margin-top: 0.75rem;
     box-shadow: var(--shadow-lg);
   }
 
@@ -505,91 +612,463 @@ body {
 }
 
 /* ==========================================================================
-   UPCOMING TRIPS COMPACT STRIP (HOME PAGE)
+   FULL-WIDTH UPCOMING TRIPS COUNTDOWN BANNER (HOME PAGE)
    ========================================================================== */
-.upcoming-strip-wrapper {
-  padding-top: 78px;
-  padding-bottom: 0.75rem;
-  background: var(--bg-white);
+.upcoming-banner-wrapper {
+  position: sticky;
+  top: var(--travelik-navbar-height, 74px);
+  width: 100%;
+  margin: 0;
+  padding-top: 1.35rem;
+  padding-bottom: 1.45rem;
+  background: linear-gradient(122deg, #061838 0%, #0b2b5e 52%, #0a4da3 100%);
+  color: #ffffff;
+  overflow: hidden;
+  border-bottom: 2px solid rgba(249, 115, 22, 0.5);
+  box-shadow: 0 14px 36px rgba(6, 24, 56, 0.24);
+  z-index: 1045;
+}
+
+.upcoming-banner-inner {
+  max-width: 1360px;
+}
+
+.upcoming-banner-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(54px);
+}
+
+.upcoming-banner-glow-left {
+  width: 340px;
+  height: 220px;
+  left: -60px;
+  top: 25px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.32) 0%, transparent 72%);
+}
+
+.upcoming-banner-glow-right {
+  width: 380px;
+  height: 240px;
+  right: -70px;
+  bottom: -40px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, rgba(2, 132, 199, 0.2) 55%, transparent 78%);
+}
+
+.upcoming-banner-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: radial-gradient(circle at 80% 35%, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Lightweight Aviation Globe-Orbit & Airplane Flight Layer (strictly behind foreground) */
+.upcoming-orbit-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.upcoming-orbit-stage {
   position: relative;
-  z-index: 10;
+  width: 1440px;
+  height: 160px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 
-.upcoming-strip-card {
-  background: linear-gradient(135deg, #fff5e8 0%, #ffebd6 100%);
-  border: 1px solid #fdba74;
-  border-radius: 14px;
-  padding: 0.65rem 1.15rem;
-  color: var(--ink-primary);
-  box-shadow: var(--shadow-sm);
+.upcoming-orbit-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.upcoming-tag {
+.upcoming-orbit-contrail {
+  stroke-dasharray: 175 1000;
+  stroke-dashoffset: 175;
+  filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.55));
+  animation: orbitContrailSweep 18s linear infinite;
+}
+
+@keyframes orbitContrailSweep {
+  0% {
+    stroke-dashoffset: 175;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  86% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: -1000;
+    opacity: 0;
+  }
+}
+
+.upcoming-orbit-plane-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: #f8fafc;
+  offset-path: path('M -40,136 Q 720,-8 1480,132');
+  offset-rotate: auto 0deg;
+  will-change: offset-distance, opacity;
+  animation: orbitPlaneFlight 18s linear infinite;
+}
+
+.upcoming-orbit-plane-halo {
+  position: absolute;
+  left: -26px;
+  width: 34px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0) 0%, rgba(56, 189, 248, 0.45) 45%, rgba(251, 146, 60, 0.78) 100%);
+  filter: blur(4px);
+}
+
+.upcoming-orbit-plane-svg {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.7)) drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+  opacity: 0.9;
+}
+
+@keyframes orbitPlaneFlight {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  86% {
+    opacity: 0.92;
+  }
+  96%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@supports not (offset-path: path('M 0 0')) {
+  .upcoming-orbit-plane-wrap {
+    display: none;
+  }
+}
+
+.upcoming-banner-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.65rem;
+  gap: 0.4rem;
+  padding: 0.28rem 0.78rem;
   border-radius: 999px;
-  background: var(--coral-dark);
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border: 1px solid rgba(251, 191, 36, 0.65);
   color: #ffffff;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.45), 0 4px 14px rgba(249, 115, 22, 0.35);
+}
+
+.upcoming-banner-dest {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fde68a;
+  letter-spacing: 0.04em;
+}
+
+/* Horizontal marquee animation applied ONLY to "Manali Trip" heading */
+.upcoming-title-marquee {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0.12rem 0;
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.upcoming-title-marquee-track {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  will-change: transform;
+  animation: tripTitleMarquee 11s linear infinite;
+}
+
+.upcoming-title-marquee:hover .upcoming-title-marquee-track {
+  animation-play-state: paused;
+}
+
+.upcoming-banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.upcoming-title-marquee-item {
+  flex-shrink: 0;
+  padding-right: 3.5rem;
+  white-space: nowrap;
+  text-shadow: 0 0 18px rgba(251, 146, 60, 0.42), 0 2px 12px rgba(56, 189, 248, 0.28);
+}
+
+@keyframes tripTitleMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.upcoming-banner-meta {
+  font-size: 0.9rem;
+  color: #dbeafe;
+}
+
+.upcoming-meta-icon {
+  color: #fb923c;
+}
+
+.upcoming-meta-dot {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+.upcoming-duration-text {
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.upcoming-countdown-heading {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fb923c;
+}
+
+.upcoming-countdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  max-width: 100%;
+}
+
+.upcoming-countdown-box {
+  min-width: 88px;
+  padding: 0.65rem 0.85rem 0.55rem;
+  border-radius: 14px;
+  background: rgba(5, 16, 40, 0.66);
+  border: 1px solid rgba(249, 115, 22, 0.46);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(3, 12, 32, 0.35),
+    0 0 18px rgba(249, 115, 22, 0.14);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  transition: transform 0.25s var(--ease-cinematic), border-color 0.25s ease;
+}
+
+.upcoming-countdown-box:hover {
+  transform: translateY(-2px);
+  border-color: #fb923c;
+}
+
+.upcoming-countdown-value {
+  display: block;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
+}
+
+.upcoming-countdown-label {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #fb923c;
+}
+
+.upcoming-countdown-colon {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #f59e0b;
+  line-height: 1;
+  padding-bottom: 0.65rem;
+  user-select: none;
+}
+
+.upcoming-closed-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.78rem 1.45rem;
+  border-radius: 14px;
+  background: rgba(5, 16, 40, 0.72);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  box-shadow: 0 8px 22px rgba(3, 12, 32, 0.35);
+}
+
+.upcoming-closed-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(234, 88, 12, 0.25);
+  border: 1px solid rgba(251, 146, 60, 0.6);
+  color: #fed7aa;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.upcoming-trip-name {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--ink-primary);
+.upcoming-closed-msg {
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 600;
 }
 
-.upcoming-trip-meta {
-  font-size: 0.82rem;
-  color: #7c2d12;
-  font-weight: 500;
-}
-
-.upcoming-countdown-summary {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.28rem 0.85rem;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid #fdba74;
-  font-size: 0.83rem;
-  font-weight: 700;
-  color: #9a3412;
-  font-variant-numeric: tabular-nums;
-}
-
-.upcoming-expired-msg {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #15803d;
-}
-
-.upcoming-book-btn {
+.upcoming-banner-book-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.42rem 0.95rem;
+  gap: 0.5rem;
+  padding: 0.85rem 1.55rem;
   border-radius: 999px;
-  background: var(--whatsapp);
+  border: 1px solid #fb923c;
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%);
   color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.94rem;
+  font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
-  transition: transform 0.2s ease, filter 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(249, 115, 22, 0.42);
+  transition: transform 0.25s var(--ease-cinematic), box-shadow 0.25s ease, filter 0.25s ease;
 }
 
-.upcoming-book-btn:hover {
+.upcoming-banner-book-btn:hover {
   color: #ffffff;
-  filter: brightness(0.95);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(249, 115, 22, 0.55);
+  filter: brightness(1.06);
+}
+
+.upcoming-banner-book-btn.is-disabled,
+.upcoming-banner-book-btn:disabled {
+  background: rgba(148, 163, 184, 0.22);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #cbd5e1;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.72;
+  transform: none;
+  filter: none;
+}
+
+@media (max-width: 1199.98px) {
+  .upcoming-countdown-box {
+    min-width: 68px;
+    padding: 0.55rem 0.5rem 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upcoming-title-marquee-track,
+  .upcoming-orbit-contrail,
+  .upcoming-orbit-plane-wrap {
+    animation: none;
+  }
+
+  .upcoming-title-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  span.upcoming-title-marquee-item {
+    display: none;
+  }
+
+  .upcoming-title-marquee-item {
+    padding-right: 0;
+  }
+
+  .upcoming-orbit-plane-wrap {
+    offset-distance: 50%;
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .upcoming-banner-wrapper {
+    padding-top: 1.1rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .upcoming-orbit-backdrop {
+    top: 0;
+  }
+
+  .upcoming-countdown-row {
+    gap: 0.25rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .upcoming-countdown-box {
+    min-width: 0;
+    flex: 1 1 0;
+    max-width: 80px;
+    padding: 0.52rem 0.3rem 0.44rem;
+    border-radius: 10px;
+  }
+
+  .upcoming-countdown-value {
+    font-size: 1.15rem;
+  }
+
+  .upcoming-countdown-label {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+  }
+
+  .upcoming-countdown-colon {
+    font-size: 0.95rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .upcoming-banner-book-btn {
+    width: 100%;
+    max-width: 280px;
+  }
 }
 
 /* ==========================================================================
@@ -1236,7 +1715,7 @@ body {
 }
 
 .cabin-wall-bezel.mode-aircraft {
-  border-radius: 160px;
+  border-radius: 132px;
 }
 
 .cabin-wall-bezel.mode-train {
@@ -1255,12 +1734,12 @@ body {
 }
 
 .mode-aircraft .window-aperture {
-  height: 380px;
-  border-radius: 136px;
+  height: 390px;
+  border-radius: 108px;
 }
 
 .mode-train .window-aperture {
-  height: 320px;
+  height: 325px;
   border-radius: 14px;
   border-color: #291509;
 }
@@ -1362,16 +1841,105 @@ body {
 
 .window-hud-badge {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
-  right: 12px;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
   z-index: 5;
-  background: rgba(16, 42, 67, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 12px;
-  padding: 0.5rem 0.85rem;
-  font-size: 0.74rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.35rem 0.65rem;
+  background: rgba(11, 36, 71, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  padding: 0.58rem 0.85rem;
   color: #ffffff;
+  box-shadow: 0 8px 20px rgba(6, 17, 36, 0.35);
+}
+
+.mode-aircraft .window-hud-badge {
+  bottom: 36px;
+  left: 36px;
+  right: 36px;
+  padding: 0.58rem 0.82rem;
+}
+
+.window-hud-left {
+  flex: 1 1 135px;
+  min-width: 0;
+}
+
+.window-hud-vehicle {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  color: #fbbf24;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.window-hud-dest {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-top: 0.1rem;
+  overflow-wrap: break-word;
+}
+
+.window-hud-right {
+  flex: 0 1 auto;
+  text-align: right;
+  font-size: 0.66rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: normal;
+}
+
+@media (max-width: 575.98px) {
+  .window-stage {
+    padding: 1.15rem;
+  }
+
+  .cabin-wall-bezel {
+    padding: 0.85rem;
+  }
+
+  .cabin-wall-bezel.mode-aircraft {
+    border-radius: 96px;
+  }
+
+  .mode-aircraft .window-aperture {
+    height: 345px;
+    border-radius: 82px;
+  }
+
+  .mode-train .window-aperture {
+    height: 300px;
+  }
+
+  .mode-aircraft .window-hud-badge {
+    bottom: 28px;
+    left: 28px;
+    right: 28px;
+    padding: 0.5rem 0.68rem;
+  }
+
+  .window-hud-right {
+    text-align: left;
+    font-size: 0.62rem;
+  }
+
+  .window-hud-vehicle {
+    font-size: 0.58rem;
+  }
+
+  .window-hud-dest {
+    font-size: 0.8rem;
+  }
 }
 
 .window-dest-btn {
@@ -1559,9 +2127,10 @@ body {
   opacity: 1;
 }
 
-/* Uniform Wide 16:9 Grid for Gallery Page */
+/* Uniform 4:3 Grid for Gallery Images */
 .gallery-wide-card {
   position: relative;
+  width: 100%;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
@@ -1580,7 +2149,7 @@ body {
 .gallery-wide-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--bg-soft);
 }
@@ -1588,6 +2157,7 @@ body {
 .gallery-wide-img {
   width: 100%;
   height: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center;
   display: block;
@@ -1598,12 +2168,26 @@ body {
   transform: scale(1.05);
 }
 
+.gallery-wide-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+}
+
 .gallery-wide-caption {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 2.5rem 1.25rem 1rem;
-  background: linear-gradient(180deg, transparent 0%, rgba(16, 42, 67, 0.9) 100%);
+  padding: 2rem 1rem 0.85rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(11, 36, 71, 0.92) 100%);
   transition: opacity 0.25s ease;
+}
+
+.gallery-wide-caption .small:last-child {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .gallery-lightbox-stage {
@@ -1723,7 +2307,7 @@ body {
    INNER PAGE HERO, MODALS, FOOTER & FLOATING WHATSAPP
    ========================================================================== */
 .inner-page-hero {
-  padding-top: 6.25rem;
+  padding-top: 2.5rem;
   padding-bottom: 2.5rem;
   background: linear-gradient(180deg, var(--bg-aqua) 0%, var(--bg-white) 100%);
   border-bottom: 1px solid var(--border-subtle);
@@ -1736,11 +2320,9 @@ body {
 @keyframes pageFadeSlide {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -1924,7 +2506,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: radial-gradient(circle at 50% 42%, #f0f9ff 0%, #ffffff 72%);
+  background: radial-gradient(circle at 50% 42%, #eef6ff 0%, #ffffff 72%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1988,9 +2570,9 @@ body {
 .preloader-wordmark {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: 2.5rem;
+  font-size: clamp(1.45rem, 4.2vw, 2.35rem);
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
   color: var(--ink-primary);
   animation: wordRise 0.6s var(--ease-cinematic) forwards;
 }
@@ -2092,6 +2674,24 @@ body {
     padding: 0.72rem;
     border-radius: 50%;
   }
+  .contact-map-iframe {
+    height: 290px;
+  }
+}
+
+.contact-map-wrapper {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+}
+
+.contact-map-iframe {
+  width: 100%;
+  height: 380px;
+  border: 0;
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {

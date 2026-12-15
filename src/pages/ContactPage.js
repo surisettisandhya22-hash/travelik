@@ -46,8 +46,9 @@ export default function ContactPage() {
                 Let’s Design Your Next <em>Window View.</em>
               </h1>
               <p className="text-body-muted mb-0" style={{ maxWidth: '610px' }}>
-                Reach our team directly via WhatsApp for rapid trip bookings—including the December
-                20 Manali departure—or submit a tailored enquiry below.
+                Reach our international travel desk directly via WhatsApp for rapid holiday bookings—
+                from scheduled December departures to multi-country itineraries—or submit a tailored
+                enquiry below.
               </p>
             </div>
           </div>
@@ -76,8 +77,8 @@ export default function ContactPage() {
                   </div>
                 </div>
                 <p className="small text-body-muted mb-3">
-                  Need immediate pricing for the Manali Trip or custom flight & hotel quotes?
-                  Message our specialists directly on WhatsApp.
+                  Need immediate pricing for upcoming international departures or custom flight &amp;
+                  hotel quotes? Message our global specialists directly on WhatsApp.
                 </p>
                 <a
                   href={WHATSAPP_URL}
@@ -91,15 +92,37 @@ export default function ContactPage() {
 
               <div className="globe-control-card flex-grow-1 d-flex flex-column justify-content-between gap-3">
                 <div>
-                  <h3 className="h4 font-display fw-bold text-ink mb-3">TRAVELIK Studios</h3>
+                  <h3 className="h4 font-display fw-bold text-ink mb-3">SUVVIHAR GLOBAL TOURS</h3>
                   <div className="d-flex flex-column gap-3">
                     <div className="d-flex gap-3 align-items-start">
                       <span className="text-teal-accent mt-1">
                         <Icon name="phone" size={18} />
                       </span>
                       <div>
-                        <div className="small text-body-muted">Concierge Phone</div>
-                        <div className="fw-bold text-ink">{CONTACT_INFO.phone}</div>
+                        <div className="small text-body-muted">Phone Number</div>
+                        <a
+                          href={CONTACT_INFO.phoneHref}
+                          className="fw-bold text-ink text-decoration-none"
+                        >
+                          {CONTACT_INFO.phone}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="d-flex gap-3 align-items-start">
+                      <span className="text-teal-accent mt-1">
+                        <Icon name="whatsapp" size={18} />
+                      </span>
+                      <div>
+                        <div className="small text-body-muted">WhatsApp Number</div>
+                        <a
+                          href={CONTACT_INFO.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="fw-bold text-ink text-decoration-none"
+                        >
+                          {CONTACT_INFO.whatsappNumber}
+                        </a>
                       </div>
                     </div>
 
@@ -107,9 +130,14 @@ export default function ContactPage() {
                       <span className="text-teal-accent mt-1">
                         <Icon name="mail" size={18} />
                       </span>
-                      <div>
-                        <div className="small text-body-muted">Email Enquiries</div>
-                        <div className="fw-bold text-ink">{CONTACT_INFO.email}</div>
+                      <div className="min-w-0">
+                        <div className="small text-body-muted">Email Address</div>
+                        <a
+                          href={CONTACT_INFO.emailHref}
+                          className="fw-bold text-ink text-decoration-none text-break"
+                        >
+                          {CONTACT_INFO.email}
+                        </a>
                       </div>
                     </div>
 
@@ -118,8 +146,18 @@ export default function ContactPage() {
                         <Icon name="map-pin" size={18} />
                       </span>
                       <div>
-                        <div className="small text-body-muted">Global Offices</div>
-                        <div className="small text-ink fw-medium">{CONTACT_INFO.studioAddress}</div>
+                        <div className="small text-body-muted">Office Address</div>
+                        <div className="small text-ink fw-medium mb-1">
+                          {CONTACT_INFO.studioAddress}
+                        </div>
+                        <a
+                          href={CONTACT_INFO.mapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="small fw-semibold text-teal-accent text-decoration-none d-inline-flex align-items-center gap-1"
+                        >
+                          View on Google Maps <Icon name="arrow-right" size={13} />
+                        </a>
                       </div>
                     </div>
 
@@ -158,9 +196,7 @@ export default function ContactPage() {
                     </p>
                     <div className="d-flex flex-wrap justify-content-center gap-2">
                       <a
-                        href={`${WHATSAPP_URL}?text=${encodeURIComponent(
-                          `Hi TRAVELIK, my enquiry ref is ${submittedCode} (${formState.tripType}) for ${formState.destination}. Name: ${formState.fullName}`
-                        )}`}
+                        href={WHATSAPP_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-whatsapp py-2 px-4"
@@ -261,7 +297,7 @@ export default function ContactPage() {
                           type="tel"
                           required
                           className="form-control"
-                          placeholder="+91 99999 99999"
+                          placeholder="+91 70133 92123"
                           value={formState.phone}
                           onChange={handleChange}
                         />
@@ -305,7 +341,7 @@ export default function ContactPage() {
                           rows="4"
                           required
                           className="form-control"
-                          placeholder="Tell us about number of travelers, dates, hotel preferences, or Manali Trip seat requests..."
+                          placeholder="Tell us about number of travelers, dates, hotel preferences, or customized multi-country itinerary requests..."
                           value={formState.message}
                           onChange={handleChange}
                         />
@@ -322,6 +358,43 @@ export default function ContactPage() {
                     </div>
                   </form>
                 )}
+              </div>
+            </div>
+          </div>
+
+          {/* Interactive Google Map & Get Directions */}
+          <div className="mt-4">
+            <div className="globe-control-card p-3 p-md-4">
+              <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                <div>
+                  <span className="eyebrow-pill mb-2">
+                    <Icon name="map-pin" size={13} /> Office Location Map
+                  </span>
+                  <h2 className="h4 font-display fw-bold text-ink mb-1">
+                    Visit SUVVIHAR GLOBAL TOURS
+                  </h2>
+                  <p className="small text-body-muted mb-0" style={{ maxWidth: '680px' }}>
+                    {CONTACT_INFO.studioAddress}
+                  </p>
+                </div>
+                <a
+                  href={CONTACT_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-brand flex-shrink-0"
+                >
+                  <Icon name="map-pin" size={16} /> Get Directions
+                </a>
+              </div>
+              <div className="contact-map-wrapper">
+                <iframe
+                  title="SUVVIHAR GLOBAL TOURS Office Location on Google Maps"
+                  src={CONTACT_INFO.mapsEmbedUrl}
+                  className="contact-map-iframe"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
             </div>
           </div>

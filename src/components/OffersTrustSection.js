@@ -82,9 +82,7 @@ export default function OffersTrustSection({ currency, onBookOffer }) {
                     </div>
                     <div className="d-flex gap-2">
                       <a
-                        href={`${WHATSAPP_URL}?text=${encodeURIComponent(
-                          `Hi TRAVELIK, I would like to claim the "${offer.title}" offer.`
-                        )}`}
+                        href={WHATSAPP_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-whatsapp py-1 px-3 small"

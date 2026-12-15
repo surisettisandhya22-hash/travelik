@@ -85,8 +85,9 @@ export default function TripsPage({
                 Handpicked <em>Trips & Expeditions</em>
               </h1>
               <p className="text-body-muted mb-0" style={{ maxWidth: '610px' }}>
-                From our upcoming Manali Himalayan Winter Retreat to glass-domed Swiss rails and
-                Maldivian overwater escapes—filter by budget, duration, and travel style.
+                From curated Alpine and Himalayan winter departures to glass-domed Swiss rails,
+                cultural immersions, and Maldivian overwater escapes—filter worldwide packages by
+                budget, duration, and travel style.
               </p>
             </div>
             <div className="col-lg-5 text-lg-end">
@@ -248,7 +249,9 @@ export default function TripsPage({
           {filteredTrips.length === 0 ? (
             <div className="text-center py-5 rounded-4 border bg-light">
               <h3 className="h4 font-display text-ink">No trips match your current filter</h3>
-              <p className="text-body-muted mb-3">Reset filters to explore all TRAVELIK journeys.</p>
+              <p className="text-body-muted mb-3">
+                Reset filters to explore all SUVVIHAR GLOBAL TOURS international journeys.
+              </p>
               <button type="button" className="btn-brand" onClick={resetAll}>
                 Show All Trips
               </button>
@@ -310,9 +313,7 @@ export default function TripsPage({
                           </div>
                           <div className="d-flex gap-2">
                             <a
-                              href={`${WHATSAPP_URL}?text=${encodeURIComponent(
-                                `Hi TRAVELIK, I would like to book ${trip.name}.`
-                              )}`}
+                              href={WHATSAPP_URL}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="btn-whatsapp rounded-circle p-0"

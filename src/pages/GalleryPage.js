@@ -1,25 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { GALLERY_ITEMS } from '../data/travelData';
+import { DESTINATION_GALLERY_CONTENT, GALLERY_ITEMS } from '../data/travelData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SmartImage from '../components/SmartImage';
 import { Icon } from '../components/Icons';
 
-const GALLERY_DESTINATIONS = ['Vietnam', 'Bali', 'Thailand'];
-
-// Fine-tuned focal points so tall/square photos frame key landmarks cleanly in 16:9
-const IMAGE_FOCAL_POSITIONS = {
-  'vn-1': 'center 52%',
-  'vn-2': 'center 42%',
-  'vn-3': 'center 58%',
-  'vn-4': 'center center',
-  'vn-5': 'center 62%',
-  'ba-1': 'center 45%',
-  'ba-2': 'center 52%',
-  'ba-3': 'center center',
-  'ba-4': 'center 55%',
-  'th-1': 'center center',
-  'th-2': 'center 48%'
-};
+const GALLERY_DESTINATIONS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
 
 export default function GalleryPage({
   selectedCategory = 'All',
@@ -39,9 +24,12 @@ export default function GalleryPage({
 
   const counts = {
     All: GALLERY_ITEMS.length,
-    Vietnam: GALLERY_ITEMS.filter((i) => i.category === 'Vietnam').length,
     Bali: GALLERY_ITEMS.filter((i) => i.category === 'Bali').length,
-    Thailand: GALLERY_ITEMS.filter((i) => i.category === 'Thailand').length
+    Dubai: GALLERY_ITEMS.filter((i) => i.category === 'Dubai').length,
+    'Sri Lanka': GALLERY_ITEMS.filter((i) => i.category === 'Sri Lanka').length,
+    Thailand: GALLERY_ITEMS.filter((i) => i.category === 'Thailand').length,
+    Vietnam: GALLERY_ITEMS.filter((i) => i.category === 'Vietnam').length,
+    Nepal: GALLERY_ITEMS.filter((i) => i.category === 'Nepal').length
   };
 
   useEffect(() => {
@@ -115,8 +103,8 @@ export default function GalleryPage({
                 Travel <em>Gallery</em>
               </h1>
               <p className="text-body-muted mb-0" style={{ maxWidth: '580px' }}>
-                Explore curated photography from our signature Southeast Asian destinations—Vietnam,
-                Bali, and Thailand. Click any photo to view full screen.
+                Explore destination photography across Bali, Dubai, Sri Lanka, Thailand, Vietnam,
+                and Nepal. Click any photo to view full screen.
               </p>
             </div>
 
@@ -136,32 +124,63 @@ export default function GalleryPage({
         </div>
       </section>
 
-      {/* Uniform Wide 16:9 Grid by Destination */}
+      {/* Uniform 4:3 Grid by Destination */}
       <section className="section-band bg-surface-white">
         <div className="container">
           {categoriesToRender.map((destName, groupIdx) => {
             const items = visibleItems.filter((item) => item.category === destName);
+            const destInfo = DESTINATION_GALLERY_CONTENT[destName];
             return (
               <div
                 key={destName}
                 className={groupIdx < categoriesToRender.length - 1 ? 'mb-5' : ''}
                 aria-label={`${destName} Gallery Section`}
               >
-                <div className="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
-                  <div className="d-flex align-items-center gap-2">
+                <div className="mb-4 pb-3 border-bottom">
+                  <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                     <span className="eyebrow-pill">{destName}</span>
                     <span className="small text-body-muted">
                       {items.length} {items.length === 1 ? 'Photograph' : 'Photographs'}
                     </span>
                   </div>
+
+                  {destInfo && (
+                    <div className="mt-2" style={{ maxWidth: '780px' }}>
+                      <h2 className="h3 font-display fw-bold text-ink mb-2">{destInfo.heading}</h2>
+                      {destInfo.paragraphs.map((para, pIdx) => (
+                        <p key={pIdx} className="text-body-muted mb-2">
+                          {para}
+                        </p>
+                      ))}
+                      {destInfo.secondaryBlocks?.map((block, bIdx) => (
+                        <div key={bIdx} className="mt-3">
+                          <h3 className="h5 font-display fw-bold text-ink mb-1">{block.heading}</h3>
+                          <p className="text-body-muted mb-2">{block.description}</p>
+                        </div>
+                      ))}
+                      {destInfo.mustVisitPlaces && (
+                        <div className="mt-2">
+                          <div className="fw-bold text-ink small mb-1">
+                            {destInfo.mustVisitHeading}
+                          </div>
+                          <ul className="d-flex flex-wrap gap-3 list-unstyled mb-0">
+                            {destInfo.mustVisitPlaces.map((place) => (
+                              <li key={place} className="route-stop-chip">
+                                {place}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="row g-4">
                   {items.map((item) => {
                     const globalIdx = visibleItems.findIndex((v) => v.id === item.id);
-                    const objectPosition = IMAGE_FOCAL_POSITIONS[item.id] || 'center center';
                     return (
-                      <div key={item.id} className="col-12 col-md-6">
+                      <div key={item.id} className="col-12 col-md-6 col-lg-4">
                         <figure
                           className="gallery-wide-card m-0"
                           data-cursor="VIEW"
@@ -176,20 +195,12 @@ export default function GalleryPage({
                           <div className="gallery-wide-media">
                             <SmartImage
                               src={item.image}
-                              alt={`${item.title} — ${item.location}`}
+                              alt={`${item.title} — ${item.category}`}
                               className="gallery-wide-img img-shimmer"
-                              style={{ objectPosition }}
                             />
-                            <div className="gallery-masonry-badge">
+                            <div className="gallery-wide-badge">
                               <span className="badge-light-pill">{item.category}</span>
                             </div>
-                            <figcaption className="gallery-wide-caption">
-                              <div className="small text-warning fw-semibold">{item.location}</div>
-                              <div className="h4 font-display fw-bold text-white mb-1">
-                                {item.title}
-                              </div>
-                              <div className="small text-white text-opacity-85">{item.caption}</div>
-                            </figcaption>
                           </div>
                         </figure>
                       </div>
@@ -231,7 +242,7 @@ export default function GalleryPage({
             <div className="gallery-lightbox-stage rounded-3 overflow-hidden mb-3">
               <SmartImage
                 src={activePhoto.image}
-                alt={`${activePhoto.title} — ${activePhoto.location}`}
+                alt={`${activePhoto.title} — ${activePhoto.category}`}
                 priority
                 className="gallery-lightbox-img"
               />
@@ -242,11 +253,10 @@ export default function GalleryPage({
                 <div className="d-flex align-items-center gap-2 mb-1">
                   <span className="badge-coral-pill">{activePhoto.category}</span>
                   <span className="small text-teal-accent fw-bold">
-                    {activePhoto.location} • {lightboxIdx + 1} / {visibleItems.length}
+                    {lightboxIdx + 1} / {visibleItems.length}
                   </span>
                 </div>
-                <h3 className="h4 font-display fw-bold text-ink mb-1">{activePhoto.title}</h3>
-                <p className="small text-body-muted mb-0">{activePhoto.caption}</p>
+                <h3 className="h4 font-display fw-bold text-ink mb-0">{activePhoto.title}</h3>
               </div>
               <div className="d-flex gap-2">
                 <button

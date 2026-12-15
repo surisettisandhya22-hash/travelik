@@ -92,7 +92,7 @@ export default function StickyStorySection({ onOpenBooking }) {
           <div className="col-lg-6 d-flex flex-column gap-3">
             <div className="mb-1">
               <span className="eyebrow-pill mb-2">
-                <Icon name="compass" size={13} /> The TRAVELIK Choreography
+                <Icon name="compass" size={13} /> Your Journey, Our Expertise
               </span>
               <h2 className="section-heading mb-2">
                 Three Acts of an <em>Unforgettable</em> Trip

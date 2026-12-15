@@ -8,12 +8,11 @@ import { Icon } from './Icons';
 const HERO_SCENES = DESTINATIONS.slice(0, 4);
 
 const HEADLINE_WORDS = [
-  { text: 'The', italic: false },
-  { text: 'World,', italic: false },
-  { text: 'Framed', italic: false },
-  { text: 'Beyond', italic: true },
-  { text: 'the', italic: false },
-  { text: 'Ordinary.', italic: false }
+  { text: 'Welcome', italic: false },
+  { text: 'to', italic: false },
+  { text: 'SUVVIHAR', italic: true },
+  { text: 'GLOBAL', italic: true },
+  { text: 'TOURS!', italic: true }
 ];
 
 export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelectDestination }) {
@@ -201,10 +200,10 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
           <div className="col-lg-8">
             <div className="hero-tagline-bar mb-3">
               <Icon name="sparkles" size={14} />
-              <span>Every Window Opens a New Adventure</span>
+              <span>SUVVIHAR GLOBAL TOURS</span>
             </div>
 
-            <h1 className="hero-title mb-3" aria-label="The World, Framed Beyond the Ordinary.">
+            <h1 className="hero-title mb-3" aria-label="Welcome to SUVVIHAR GLOBAL TOURS!">
               {HEADLINE_WORDS.map((word, idx) => (
                 <span key={`${word.text}-${idx}`} className="word-mask-wrap me-2 me-md-3">
                   <span
@@ -217,13 +216,23 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
               ))}
             </h1>
 
-            <p
-              className="lead text-white mb-4 hero-subcopy-reveal"
-              style={{ maxWidth: '590px', opacity: 0.94 }}
-            >
-              TRAVELIK curates sunlit international voyages—from snowy Manali mountain chalets and
-              glass-domed Swiss railways to private Aegean charters.
-            </p>
+            <div className="hero-subcopy-reveal mb-4" style={{ maxWidth: '610px' }}>
+              <p className="lead text-white mb-2" style={{ opacity: 0.96 }}>
+                Planning your next international holiday? We&apos;re here to make your travel
+                experience simple, smooth, and memorable.
+              </p>
+              <p className="text-white mb-2" style={{ fontSize: '0.96rem', opacity: 0.9 }}>
+                Explore exciting destinations like Thailand, Dubai, Nepal, Vietnam, and Bali with
+                travel plans designed around your interests and preferences.
+              </p>
+              <p className="text-white mb-2" style={{ fontSize: '0.96rem', opacity: 0.9 }}>
+                Whether you&apos;re planning a solo adventure, a romantic getaway, or a group tour,
+                SUVVIHAR GLOBAL TOURS is here to help you plan your journey.
+              </p>
+              <p className="fw-bold mb-0" style={{ color: '#fde68a', fontSize: '1rem' }}>
+                Your Next Journey Begins with SUVVIHAR GLOBAL TOURS!
+              </p>
+            </div>
 
             {/* Scenic Vista Switcher Pills */}
             <div className="d-flex flex-wrap align-items-center gap-2 mb-4">
@@ -317,7 +326,7 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
                   type="text"
                   autoComplete="off"
                   className="search-clean-input"
-                  placeholder="Manali, Kyoto, Swiss Alps..."
+                  placeholder="Swiss Alps, Kyoto, Santorini..."
                   value={query}
                   onFocus={() => setShowSuggestions(true)}
                   onBlur={() => setTimeout(() => setShowSuggestions(false), 180)}
