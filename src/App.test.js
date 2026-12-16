@@ -472,6 +472,9 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
       'href',
       'mailto:info@smarkitechglobal.com'
     );
+    const openWaChatBtn = within(mainSection).getByRole('link', { name: /Open WhatsApp Chat/i });
+    expect(openWaChatBtn).toHaveAttribute('href', WHATSAPP_URL);
+    expect(openWaChatBtn.querySelector('svg.travelik-icon')).toBeInTheDocument();
   }, 25000);
 
   test('End-to-end QA: Modals, Keyboard Accessibility, Image Alt Text, About, FAQ, Trips empty-state & zero console warnings', async () => {

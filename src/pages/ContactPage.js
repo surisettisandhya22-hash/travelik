@@ -63,10 +63,10 @@ export default function ContactPage() {
               <div className="p-4 rounded-4 border border-success border-opacity-50 bg-white shadow-sm">
                 <div className="d-flex align-items-center gap-3 mb-3">
                   <div
-                    className="rounded-circle d-grid place-items-center text-white flex-shrink-0"
+                    className="rounded-circle d-inline-flex align-items-center justify-content-center text-white flex-shrink-0"
                     style={{ width: 46, height: 46, backgroundColor: '#25D366' }}
                   >
-                    <Icon name="whatsapp" size={23} />
+                    <Icon name="whatsapp" size={24} />
                   </div>
                   <div>
                     <div className="small text-uppercase fw-bold text-success">
@@ -85,7 +85,8 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="btn-whatsapp py-2 px-4"
                 >
-                  <Icon name="whatsapp" size={16} /> Open WhatsApp Chat
+                  <Icon name="whatsapp" size={18} />
+                  <span>Open WhatsApp Chat</span>
                 </a>
               </div>
 
