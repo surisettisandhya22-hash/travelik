@@ -64,10 +64,13 @@ export default function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedRegion, setSelectedRegion] = useState('All');
   const [searchFilter, setSearchFilter] = useState(null);
-  const [activeWindowId, setActiveWindowId] = useState('manali');
-  const [savedIds, setSavedIds] = useState(() =>
-    readStoredValue('travelik_saved_ids', ['manali', 'zermatt'])
-  );
+  const [activeWindowId, setActiveWindowId] = useState('bali');
+  const [savedIds, setSavedIds] = useState(() => {
+    const stored = readStoredValue('travelik_saved_ids', []);
+    return Array.isArray(stored)
+      ? stored.filter((id) => DESTINATIONS.some((d) => d.id === id))
+      : [];
+  });
   const [toastMessage, setToastMessage] = useState(null);
   const toastTimerRef = useRef(null);
   const navTimerRef = useRef(null);
@@ -104,13 +107,19 @@ export default function App() {
   }, [savedIds]);
 
   useEffect(() => {
-    const onHashChange = () => {
+    const syncFromUrl = () => {
       const target = getHashTarget();
-      setCurrentPage(target.page);
-      setGalleryCategory(target.galleryCategory);
+      setCurrentPage((prev) => (prev === target.page ? prev : target.page));
+      setGalleryCategory((prev) =>
+        prev === target.galleryCategory ? prev : target.galleryCategory
+      );
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncFromUrl);
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncFromUrl);
+      window.removeEventListener('popstate', syncFromUrl);
+    };
   }, []);
 
   useEffect(() => {
@@ -344,7 +353,11 @@ export default function App() {
         </Suspense>
       </main>
 
-      <Footer onNavigate={handleNavigate} onOpenBooking={handleOpenBooking} />
+      <Footer
+        onNavigate={handleNavigate}
+        onSelectGalleryDestination={handleSelectGalleryDestination}
+        onOpenBooking={handleOpenBooking}
+      />
 
       <FloatingWhatsApp />
 

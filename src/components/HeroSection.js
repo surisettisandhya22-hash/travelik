@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { DESTINATIONS } from '../data/travelData';
 import { useHeroScrollEffect, useMagnetic } from '../hooks/useMotionEffects';
-import { formatPrice } from '../utils/currency';
 import SmartImage from './SmartImage';
 import { Icon } from './Icons';
 
-const HERO_SCENES = DESTINATIONS.slice(0, 4);
+const HERO_SCENES = DESTINATIONS;
 
 const HEADLINE_WORDS = [
   { text: 'Welcome', italic: false },
@@ -20,7 +19,7 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [query, setQuery] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [departureMonth, setDepartureMonth] = useState('December 2026');
+  const [departureMonth, setDepartureMonth] = useState('Flexible Dates');
   const [travelStyle, setTravelStyle] = useState('All');
   const [travelers, setTravelers] = useState(2);
 
@@ -294,10 +293,8 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
 
               <div className="d-flex justify-content-between align-items-center pt-2 border-top">
                 <div>
-                  <div className="small text-body-muted">Starting from</div>
-                  <div className="fw-bold text-coral-accent">
-                    {formatPrice(activeScene.startingPrice, currency)}
-                  </div>
+                  <div className="small text-body-muted">{activeScene.country}</div>
+                  <div className="fw-bold text-coral-accent small">Custom Travel Plan</div>
                 </div>
                 <button
                   type="button"
@@ -326,7 +323,7 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
                   type="text"
                   autoComplete="off"
                   className="search-clean-input"
-                  placeholder="Swiss Alps, Kyoto, Santorini..."
+                  placeholder="Bali, Dubai, Sri Lanka, Thailand, Vietnam, Nepal..."
                   value={query}
                   onFocus={() => setShowSuggestions(true)}
                   onBlur={() => setTimeout(() => setShowSuggestions(false), 180)}
@@ -362,12 +359,10 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
                           {item.name}
                         </div>
                         <div style={{ fontSize: '0.7rem' }} className="text-body-muted">
-                          {item.country} • {item.days} Days
+                          {item.country}
                         </div>
                       </div>
-                      <span className="small fw-bold text-coral-accent">
-                        {formatPrice(item.startingPrice, currency)}
-                      </span>
+                      <span className="small fw-bold text-coral-accent">Explore</span>
                     </button>
                   ))}
                 </div>
@@ -385,10 +380,9 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
                   value={departureMonth}
                   onChange={(e) => setDepartureMonth(e.target.value)}
                 >
-                  <option value="December 2026">December 2026</option>
-                  <option value="Winter 2026">Winter 2026</option>
-                  <option value="Spring 2027">Spring 2027</option>
-                  <option value="Summer 2027">Summer 2027</option>
+                  <option value="Flexible Dates">Flexible Dates</option>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
                 </select>
               </div>
             </div>
@@ -404,11 +398,13 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
                   value={travelStyle}
                   onChange={(e) => setTravelStyle(e.target.value)}
                 >
-                  <option value="All">All Signatures</option>
-                  <option value="Alpine Rail">Alpine Rail</option>
-                  <option value="Island Hop">Island Hop & Yacht</option>
-                  <option value="Cultural Odyssey">Cultural Odyssey</option>
-                  <option value="Luxury Escape">Luxury Escape</option>
+                  <option value="All">All Destinations</option>
+                  <option value="Island Escape">Island Escape</option>
+                  <option value="City & Desert">City &amp; Desert</option>
+                  <option value="Scenic & Culture">Scenic &amp; Culture</option>
+                  <option value="Beaches & City">Beaches &amp; City</option>
+                  <option value="Nature & Culture">Nature &amp; Culture</option>
+                  <option value="Himalayan Heritage">Himalayan Heritage</option>
                 </select>
               </div>
             </div>

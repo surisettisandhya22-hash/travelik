@@ -21,6 +21,8 @@ export default function PackagesSection({
     (p) => activeStyle === 'All' || p.style === activeStyle
   );
 
+  if (visiblePackages.length === 0) return null;
+
   return (
     <section id="packages" className="section-band bg-surface-soft">
       <div className="container">

@@ -24,8 +24,8 @@ export default function FaqSection({ compact = false }) {
               Frequently Asked <em>Questions</em>
             </h2>
             <p className="text-body-muted mb-0">
-              Clear answers about our upcoming Manali departure, custom itineraries, flexible date
-              changes, and 24/7 WhatsApp concierge support.
+              Helpful answers about planning your trip to Bali, Dubai, Sri Lanka, Thailand,
+              Vietnam, and Nepal with SUVVIHAR GLOBAL TOURS.
             </p>
           </div>
 

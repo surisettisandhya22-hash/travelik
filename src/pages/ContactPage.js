@@ -13,8 +13,8 @@ export default function ContactPage() {
     email: '',
     phone: '',
     tripType: 'Solo / Couple',
-    destination: 'Manali Himalayan Retreat',
-    travelMonth: 'December 2026',
+    destination: 'Bali',
+    travelMonth: 'Flexible Dates',
     message: ''
   });
   const [submittedCode, setSubmittedCode] = useState(null);
@@ -46,9 +46,8 @@ export default function ContactPage() {
                 Let’s Design Your Next <em>Window View.</em>
               </h1>
               <p className="text-body-muted mb-0" style={{ maxWidth: '610px' }}>
-                Reach our international travel desk directly via WhatsApp for rapid holiday bookings—
-                from scheduled December departures to multi-country itineraries—or submit a tailored
-                enquiry below.
+                Reach our travel team directly via WhatsApp for destination details across Bali,
+                Dubai, Sri Lanka, Thailand, Vietnam, and Nepal, or submit your travel enquiry below.
               </p>
             </div>
           </div>

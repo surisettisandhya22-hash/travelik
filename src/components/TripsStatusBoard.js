@@ -20,11 +20,14 @@ export default function TripsStatusBoard({
   const [activeTab, setActiveTab] = useState('all');
 
   useEffect(() => {
+    if (!trips || trips.length === 0) return;
     const timer = setInterval(() => {
       setNowMs(Date.now());
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [trips]);
+
+  if (!trips || trips.length === 0) return null;
 
   const upcomingTrips = [];
   const ongoingTrips = [];

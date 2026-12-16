@@ -5,9 +5,12 @@ import UpcomingTripsStrip from './components/UpcomingTripsStrip';
 import {
   DESTINATIONS,
   EXPERIENCES,
+  FAQ_ITEMS,
   GALLERY_ITEMS,
+  SCHEDULED_TRIPS,
   SPECIAL_OFFERS,
   TOUR_PACKAGES,
+  UPCOMING_TRIP,
   WHATSAPP_URL,
   WHATSAPP_ENQUIRY_MESSAGE
 } from './data/travelData';
@@ -34,11 +37,9 @@ beforeEach(() => {
 });
 
 describe('Image assets & format verification', () => {
-  test('uses only PNG/JPG/JPEG formats and preserves all 9 AI images plus 44 gallery images (Bali, Dubai, Sri Lanka, Thailand, Vietnam, Nepal)', () => {
+  test('uses only PNG/JPG/JPEG formats, client-approved destinations only (6 destinations + 44 gallery images), and empty unconfirmed trip/offer/package lists', () => {
     const allMedia = [
       ...DESTINATIONS.map((d) => d.image),
-      ...TOUR_PACKAGES.map((p) => p.image),
-      ...SPECIAL_OFFERS.map((o) => o.image),
       ...EXPERIENCES.map((e) => e.image),
       ...GALLERY_ITEMS.map((g) => g.image)
     ];
@@ -47,20 +48,24 @@ describe('Image assets & format verification', () => {
       expect(src).toMatch(/^\/images\/.+\.(png|jpg|jpeg)$/i);
     });
 
-    const expectedAiImages = [
-      '/images/manali.jpg',
-      '/images/swiss-alps.jpg',
-      '/images/santorini.jpg',
-      '/images/kyoto.jpg',
-      '/images/maldives.jpg',
-      '/images/iceland-aurora.jpg',
-      '/images/amalfi-coast.jpg',
-      '/images/marrakech.jpg',
-      '/images/patagonia.jpg'
-    ];
-    expectedAiImages.forEach((imgPath) => {
-      expect(DESTINATIONS.some((d) => d.image === imgPath)).toBe(true);
-    });
+    expect(DESTINATIONS.map((d) => d.name)).toEqual([
+      'Bali',
+      'Dubai',
+      'Sri Lanka',
+      'Thailand',
+      'Vietnam',
+      'Nepal'
+    ]);
+    expect(UPCOMING_TRIP.isConfirmed).toBe(false);
+    expect(UPCOMING_TRIP.bookingClosingDate).toBeNull();
+    expect(['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal']).toContain(
+      UPCOMING_TRIP.destination
+    );
+    expect(UPCOMING_TRIP.tagline).toBe('Your next journey starts with Suvihar Global Tours');
+    expect(SCHEDULED_TRIPS).toEqual([]);
+    expect(SPECIAL_OFFERS).toEqual([]);
+    expect(TOUR_PACKAGES).toEqual([]);
+    expect(FAQ_ITEMS.some((f) => /Manali/i.test(f.question + f.answer))).toBe(false);
 
     expect(GALLERY_ITEMS).toHaveLength(44);
     expect(new Set(GALLERY_ITEMS.map((g) => g.image)).size).toBe(44);
@@ -188,73 +193,77 @@ describe('Automatic trip status & countdown transitions', () => {
     ).not.toBeInTheDocument();
   });
 
-  test('UpcomingTripsStrip renders booking closing countdown (Days, Hrs, Min, Sec) and closes independently of trip start date', () => {
+  test('UpcomingTripsStrip renders unconfirmed placeholder safely, runs live 4-unit countdown when confirmed, and displays BOOKING CLOSED at zero', () => {
     jest.useFakeTimers();
-    // Target closing is 2026-12-18T23:59:59+05:30 -> 12d 05h 32m 18s remaining
-    jest.setSystemTime(new Date('2026-12-06T18:27:41+05:30'));
 
+    // 1. Default unconfirmed UPCOMING_TRIP renders placeholder without fabricated live countdown
     const { container, rerender } = render(<UpcomingTripsStrip />);
-    const mainBanner = container.querySelector('.upcoming-banner-inner');
-    const titleMarquee = container.querySelector('.upcoming-title-marquee');
+    const placeholderBanner = container.querySelector('.upcoming-banner-inner');
     expect(container.querySelector('.upcoming-banner-wrapper')).toBeInTheDocument();
-    expect(container.querySelector('.upcoming-orbit-backdrop')).toBeInTheDocument();
-    expect(container.querySelector('.upcoming-orbit-plane-wrap')).toBeInTheDocument();
-    expect(container.querySelector('.upcoming-vertical-marquee-group')).toBeNull();
-    expect(titleMarquee).toBeInTheDocument();
     expect(container.querySelector('.upcoming-title-marquee-track')).toBeInTheDocument();
     expect(container.querySelectorAll('.upcoming-title-marquee-item')).toHaveLength(4);
     expect(container.querySelector('marquee')).toBeNull();
+    expect(within(placeholderBanner).getByText(/^UPCOMING TRIP$/i)).toBeInTheDocument();
+    expect(
+      within(placeholderBanner).getByRole('heading', { name: new RegExp(UPCOMING_TRIP.destination, 'i') })
+    ).toBeInTheDocument();
+    expect(
+      within(placeholderBanner).getByText(/Your next journey starts with Suvihar Global Tours/i)
+    ).toBeInTheDocument();
+    expect(within(placeholderBanner).getByText(/CLOSING DATE TO BE ANNOUNCED/i)).toBeInTheDocument();
+    expect(within(placeholderBanner).queryByRole('timer')).not.toBeInTheDocument();
+    expect(within(placeholderBanner).getAllByText('--')).toHaveLength(4);
+    expect(within(placeholderBanner).getByText('DAYS')).toBeInTheDocument();
+    expect(within(placeholderBanner).getByText('HOURS')).toBeInTheDocument();
+    expect(within(placeholderBanner).getByText('MINUTES')).toBeInTheDocument();
+    expect(within(placeholderBanner).getByText('SECONDS')).toBeInTheDocument();
 
-    // Only "Manali Trip" heading sits inside the horizontal marquee; badge, brand, date, duration & countdown remain static
-    expect(within(mainBanner).getByText(/UPCOMING TRIP \| MANALI/)).toBeInTheDocument();
-    expect(within(mainBanner).getByText(/SUVVIHAR GLOBAL TOURS/i)).toBeInTheDocument();
-    expect(within(titleMarquee).getByRole('heading', { name: /Manali Trip/i })).toBeInTheDocument();
-    expect(within(mainBanner).getByText(/December 20, 2026/i)).toBeInTheDocument();
-    expect(within(mainBanner).getByText(/5 Days \/ 4 Nights/i)).toBeInTheDocument();
+    // 2. Confirmed trip fixture -> 15 DAYS | 08 HOURS | 42 MINUTES | 36 SECONDS live countdown
+    jest.setSystemTime(new Date('2026-12-06T15:17:23+05:30'));
+    const mockConfirmedTrip = {
+      isConfirmed: true,
+      badge: 'UPCOMING TRIP',
+      destination: 'Dubai',
+      tagline: 'Your next journey starts with Suvihar Global Tours',
+      bookingClosingDate: '2026-12-21',
+      bookingClosingTime: '23:59:59+05:30'
+    };
+
+    rerender(<UpcomingTripsStrip key="confirmed" trip={mockConfirmedTrip} />);
+    const mainBanner = container.querySelector('.upcoming-banner-inner');
+    expect(within(mainBanner).getByRole('heading', { name: /^Dubai$/i })).toBeInTheDocument();
     expect(within(mainBanner).getByText(/BOOKING CLOSES IN/i)).toBeInTheDocument();
 
     const timer = within(mainBanner).getByRole('timer', {
-      name: /Booking closing countdown for Manali Trip/i
+      name: /Booking closing countdown for Dubai/i
     });
-    expect(within(timer).getByText('12')).toBeInTheDocument();
-    expect(within(timer).getByText('Days')).toBeInTheDocument();
-    expect(within(timer).getByText('05')).toBeInTheDocument();
-    expect(within(timer).getByText('Hrs')).toBeInTheDocument();
-    expect(within(timer).getByText('32')).toBeInTheDocument();
-    expect(within(timer).getByText('Min')).toBeInTheDocument();
-    expect(within(timer).getByText('18')).toBeInTheDocument();
-    expect(within(timer).getByText('Sec')).toBeInTheDocument();
+    expect(within(timer).getByText('15')).toBeInTheDocument();
+    expect(within(timer).getByText('DAYS')).toBeInTheDocument();
+    expect(within(timer).getByText('08')).toBeInTheDocument();
+    expect(within(timer).getByText('HOURS')).toBeInTheDocument();
+    expect(within(timer).getByText('42')).toBeInTheDocument();
+    expect(within(timer).getByText('MINUTES')).toBeInTheDocument();
+    expect(within(timer).getByText('36')).toBeInTheDocument();
+    expect(within(timer).getByText('SECONDS')).toBeInTheDocument();
 
     act(() => {
       jest.advanceTimersByTime(1000);
     });
-    expect(within(timer).getByText('17')).toBeInTheDocument();
+    expect(within(timer).getByText('35')).toBeInTheDocument();
 
-    expect(within(mainBanner).getByRole('link', { name: /Book Now/i })).toHaveAttribute(
-      'href',
-      WHATSAPP_URL
-    );
-    expect(WHATSAPP_URL.startsWith('https://wa.me/917013392123?text=')).toBe(true);
-    expect(decodeURIComponent(WHATSAPP_URL.split('?text=')[1])).toBe(WHATSAPP_ENQUIRY_MESSAGE);
-    expect(WHATSAPP_ENQUIRY_MESSAGE).toBe(
-      "Hello SUVVIHAR GLOBAL TOURS!\n\nI'm interested in your travel packages. Please share more details about your destinations, available packages and pricing.\n\nThank you!"
-    );
-
-    // Booking closing deadline passes on Dec 19 (still before Dec 20 trip start date)
-    jest.setSystemTime(new Date('2026-12-19T00:00:00+05:30'));
-    rerender(<UpcomingTripsStrip key="closed" />);
+    // 3. Countdown reaches zero -> stops timer, shows BOOKING CLOSED, keeps all 4 boxes visible at 00 with no negative values
+    jest.setSystemTime(new Date('2026-12-22T00:00:05+05:30'));
+    rerender(<UpcomingTripsStrip key="closed" trip={mockConfirmedTrip} />);
     const closedMainBanner = container.querySelector('.upcoming-banner-inner');
-    expect(within(closedMainBanner).getByText(/^Booking Closed$/i)).toBeInTheDocument();
-    expect(
-      within(closedMainBanner).getByText(/Booking Closed — Bookings for this trip are now closed\./i)
-    ).toBeInTheDocument();
-    expect(within(closedMainBanner).queryByRole('link', { name: /Book Now/i })).not.toBeInTheDocument();
-    expect(within(closedMainBanner).getByRole('button', { name: /Book Now/i })).toBeDisabled();
+    expect(within(closedMainBanner).getByText(/^BOOKING CLOSED$/i)).toBeInTheDocument();
     expect(within(closedMainBanner).queryByRole('timer')).not.toBeInTheDocument();
-    // Trip date remains visible even after bookings close
-    expect(within(closedMainBanner).getByText(/December 20, 2026/i)).toBeInTheDocument();
+    expect(within(closedMainBanner).getAllByText('00')).toHaveLength(4);
+    expect(within(closedMainBanner).getByText('DAYS')).toBeInTheDocument();
+    expect(within(closedMainBanner).getByText('HOURS')).toBeInTheDocument();
+    expect(within(closedMainBanner).getByText('MINUTES')).toBeInTheDocument();
+    expect(within(closedMainBanner).getByText('SECONDS')).toBeInTheDocument();
 
-    // Booking status depends strictly on bookingClosingDate, not startDate
+    // Helper calculation check
     const customTrip = {
       startDate: '2026-12-01T00:00:00+05:30',
       bookingClosingDate: '2026-12-25',
@@ -263,6 +272,8 @@ describe('Automatic trip status & countdown transitions', () => {
     const dec20Ms = new Date('2026-12-20T12:00:00+05:30').getTime();
     expect(getBookingClosingMs(customTrip)).toBe(new Date('2026-12-25T18:00:00+05:30').getTime());
     expect(getBookingStatus(customTrip, dec20Ms)).toBe('open');
+    expect(WHATSAPP_URL.startsWith('https://wa.me/917013392123?text=')).toBe(true);
+    expect(decodeURIComponent(WHATSAPP_URL.split('?text=')[1])).toBe(WHATSAPP_ENQUIRY_MESSAGE);
   });
 });
 
@@ -282,9 +293,20 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
     expect(within(nav).getByText(/^SUVVIHAR$/i)).toBeInTheDocument();
     expect(within(nav).getByText(/^GLOBAL TOURS$/i)).toBeInTheDocument();
 
-    // Home Upcoming Trips strip remains intact
+    // Home page displays Upcoming Trip Countdown Marquee placeholder & only the 6 client-approved destinations
     const upcomingRegion = screen.getByRole('region', { name: /Upcoming Trips/i });
-    expect(within(upcomingRegion).getByRole('heading', { name: /Manali Trip/i })).toBeInTheDocument();
+    expect(within(upcomingRegion).getByText(/^UPCOMING TRIP$/i)).toBeInTheDocument();
+    expect(
+      within(upcomingRegion).getByText(/Your next journey starts with Suvihar Global Tours/i)
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Special Travel Offers/i })).not.toBeInTheDocument();
+    const destinationsSection = document.getElementById('destinations');
+    expect(destinationsSection).toBeInTheDocument();
+    ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'].forEach((destName) => {
+      expect(within(destinationsSection).getByRole('heading', { name: destName })).toBeInTheDocument();
+    });
+    expect(screen.queryByText(/Manali/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Zermatt|Santorini|Patagonia|Marrakech/i)).not.toBeInTheDocument();
 
     // Navbar Gallery dropdown contains Bali, Dubai, Sri Lanka, Thailand, Vietnam, Nepal
     const dropdownToggle = within(nav).getByRole('button', {
@@ -388,16 +410,13 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
     expect(within(lightbox).getByText(/2 \/ 7/i)).toBeInTheDocument();
     fireEvent.click(within(lightbox).getByRole('button', { name: /Close lightbox/i }));
 
-    // Trips page renders Upcoming, Ongoing, Completed
+    // Trips page renders the 6 client destinations without unconfirmed scheduled trips or demo packages
     fireEvent.click(within(nav).getByRole('link', { name: /^Trips$/i }));
-    const upcomingSched = await screen.findByLabelText(
-      /Upcoming Trips Schedule/i,
-      {},
-      { timeout: 4000 }
-    );
-    expect(within(upcomingSched).getByText(/Manali Trip/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Ongoing Trips Schedule/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Completed Trips Schedule/i)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 2, name: /Client Destinations/i }, { timeout: 4000 })
+    ).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Upcoming Trips Schedule/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Multi-Stop Tour Packages/i })).not.toBeInTheDocument();
 
     // Footer & Contact page verify official clickable contact links
     const footer = screen.getByRole('contentinfo');
@@ -453,5 +472,93 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
       'href',
       'mailto:info@smarkitechglobal.com'
     );
+  }, 25000);
+
+  test('End-to-end QA: Modals, Keyboard Accessibility, Image Alt Text, About, FAQ, Trips empty-state & zero console warnings', async () => {
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+
+    try {
+      const { container } = render(<App />);
+
+      // 1. Check every rendered img on Home has non-empty alt text
+      container.querySelectorAll('img').forEach((img) => {
+        expect(img.getAttribute('alt')?.trim().length).toBeGreaterThan(0);
+      });
+
+      // 2. Destination Modal: open Thailand -> verify Bangkok & Pattaya -> close via Escape key
+      const destinationsSection = document.getElementById('destinations');
+      const thailandHeading = within(destinationsSection).getByRole('heading', { name: 'Thailand' });
+      fireEvent.click(thailandHeading.closest('article'));
+
+      const destDialog = screen.getByRole('dialog', { name: /Thailand details/i });
+      expect(within(destDialog).getByText('Bangkok')).toBeInTheDocument();
+      expect(within(destDialog).getByText('Pattaya')).toBeInTheDocument();
+      expect(within(destDialog).getByRole('link', { name: /WhatsApp/i })).toHaveAttribute(
+        'href',
+        WHATSAPP_URL
+      );
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(screen.queryByRole('dialog', { name: /Thailand details/i })).not.toBeInTheDocument();
+
+      // 3. Window Portal mode switch
+      fireEvent.click(screen.getByRole('button', { name: /Scenic Train Window/i }));
+      expect(screen.getByText(/SCENIC RAIL PASSAGE/i)).toBeInTheDocument();
+
+      // 4. Booking Modal (Plan Journey & Saved empty-state)
+      fireEvent.click(screen.getByRole('button', { name: /Plan Journey/i }));
+      expect(screen.getByRole('dialog', { name: /Concierge booking planner/i })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /Close modal/i }));
+
+      // 5. About page + SEO title + zero removed destination claims
+      const nav = screen.getByRole('navigation');
+      fireEvent.click(within(nav).getByRole('link', { name: /^About$/i }));
+      expect(
+        await screen.findByRole('heading', { level: 1, name: /About Us/i }, { timeout: 4000 })
+      ).toBeInTheDocument();
+      expect(document.title).toBe('SUVVIHAR GLOBAL TOURS — About Our Global Expertise');
+      expect(screen.queryByText(/48\+ Countries|18k\+|99%/i)).not.toBeInTheDocument();
+
+      // 6. Trips page filter & empty-state experience
+      fireEvent.click(within(nav).getByRole('link', { name: /^Trips$/i }));
+      const searchInput = await screen.findByLabelText(/Search Destination/i, {}, { timeout: 4000 });
+      fireEvent.change(searchInput, { target: { value: 'NoSuchDestinationXYZ' } });
+      expect(screen.getByText(/No destinations match your current filter/i)).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /Show All Destinations/i }));
+      expect(screen.getByText(/Showing 6 curated destinations/i)).toBeInTheDocument();
+
+      // 7. Footer destination link opens corresponding Gallery destination
+      const footer = screen.getByRole('contentinfo');
+      fireEvent.click(within(footer).getByRole('link', { name: /^Nepal$/i }));
+      expect(
+        await screen.findByLabelText(/Nepal Gallery Section/i, {}, { timeout: 4000 })
+      ).toBeInTheDocument();
+      expect(document.title).toBe('SUVVIHAR GLOBAL TOURS — Nepal Travel Gallery');
+
+      // 8. Browser Back/Forward (popstate) synchronizes currentPage and galleryCategory
+      act(() => {
+        window.history.replaceState(null, '', '#trips');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      });
+      expect(
+        await screen.findByRole('heading', { level: 2, name: /Client Destinations/i }, { timeout: 4000 })
+      ).toBeInTheDocument();
+
+      act(() => {
+        window.history.replaceState(null, '', '#gallery/vietnam');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      });
+      expect(
+        await screen.findByLabelText(/Vietnam Gallery Section/i, {}, { timeout: 4000 })
+      ).toBeInTheDocument();
+      expect(screen.queryByLabelText(/Nepal Gallery Section/i)).not.toBeInTheDocument();
+      expect(document.title).toBe('SUVVIHAR GLOBAL TOURS — Vietnam Travel Gallery');
+
+      expect(errorSpy).not.toHaveBeenCalled();
+      expect(warnSpy).not.toHaveBeenCalled();
+    } finally {
+      errorSpy.mockRestore();
+      warnSpy.mockRestore();
+    }
   }, 25000);
 });

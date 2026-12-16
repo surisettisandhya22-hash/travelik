@@ -1,11 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { DESTINATIONS, WHATSAPP_URL } from '../data/travelData';
-import { formatPrice } from '../utils/currency';
 import SmartImage from './SmartImage';
 import { Icon } from './Icons';
 
 export default function BookingModal({
-  currency = 'USD',
   isOpen,
   mode,
   initialSelection,
@@ -16,10 +14,10 @@ export default function BookingModal({
 }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [destinationName, setDestinationName] = useState('Manali Himalayan Retreat');
-  const [departureDate, setDepartureDate] = useState('2026-12-20');
+  const [destinationName, setDestinationName] = useState('Bali');
+  const [departureDate, setDepartureDate] = useState('');
   const [travelers, setTravelers] = useState(2);
-  const [cabinClass, setCabinClass] = useState('Business / Panoramic First');
+  const [cabinClass, setCabinClass] = useState('Solo Adventure');
   const [notes, setNotes] = useState('');
   const [submittedRef, setSubmittedRef] = useState(null);
   const closeBtnRef = useRef(null);
@@ -27,7 +25,7 @@ export default function BookingModal({
   useEffect(() => {
     if (initialSelection) {
       setDestinationName(
-        initialSelection.name || initialSelection.title || 'Manali Himalayan Retreat'
+        initialSelection.name || initialSelection.title || 'Bali'
       );
       if (initialSelection.guests) setTravelers(initialSelection.guests);
     }
@@ -125,10 +123,7 @@ export default function BookingModal({
                       <div>
                         <div className="fw-bold text-ink">{dest.name}</div>
                         <div className="small text-body-muted">
-                          {dest.country} • From{' '}
-                          <span className="text-coral-accent fw-bold">
-                            {formatPrice(dest.startingPrice, currency)}
-                          </span>
+                          {dest.country} • <span className="text-coral-accent fw-bold">Custom Travel Plan</span>
                         </div>
                       </div>
                     </div>
@@ -166,8 +161,8 @@ export default function BookingModal({
               Thank you, <strong className="text-ink">{name || 'Traveler'}</strong>. Reference{' '}
               <strong className="text-coral-accent">{submittedRef}</strong> has been assigned for{' '}
               <strong className="text-ink">{destinationName}</strong> ({travelers} guests,{' '}
-              {cabinClass}). A SUVVIHAR GLOBAL TOURS specialist will reach out to{' '}
-              <span className="text-teal-accent fw-semibold">{email}</span> within 2 hours.
+              {cabinClass}). Our SUVVIHAR GLOBAL TOURS team will contact{' '}
+              <span className="text-teal-accent fw-semibold">{email}</span> regarding your plans.
             </p>
             <div className="d-flex flex-wrap justify-content-center gap-2">
               <a
@@ -254,17 +249,17 @@ export default function BookingModal({
                 </div>
                 <div className="col-12">
                   <label className="form-label small text-body-muted fw-semibold">
-                    Preferred Cabin & Transit
+                    Trip Style
                   </label>
                   <select
                     className="form-select"
                     value={cabinClass}
                     onChange={(e) => setCabinClass(e.target.value)}
                   >
-                    <option>Business / Panoramic First</option>
-                    <option>First Class Suite + Private Transfers</option>
-                    <option>Private Charter Aviation</option>
-                    <option>Luxury Scenic Rail Focus</option>
+                    <option>Solo Adventure</option>
+                    <option>Romantic Getaway</option>
+                    <option>Family Holiday</option>
+                    <option>Group Tour</option>
                   </select>
                 </div>
                 <div className="col-12">
@@ -274,7 +269,7 @@ export default function BookingModal({
                   <textarea
                     rows="2"
                     className="form-control"
-                    placeholder="Window seat preference, anniversary celebration, alpine rail upgrades..."
+                    placeholder="Preferred destinations (Bali, Dubai, Sri Lanka, Thailand, Vietnam, Nepal), travel dates, or hotel preferences..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                   />

@@ -1,15 +1,21 @@
 import React, { useMemo, useState } from 'react';
 import { DESTINATIONS, WHATSAPP_URL } from '../data/travelData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { formatPrice } from '../utils/currency';
 import PackagesSection from '../components/PackagesSection';
 import TripsStatusBoard from '../components/TripsStatusBoard';
 import SmartImage from '../components/SmartImage';
 import { Icon } from '../components/Icons';
 
-const REGIONS = ['All', 'Asia', 'Europe', 'Islands', 'Expedition'];
-const STYLES = ['All', 'Alpine Rail', 'Island Hop', 'Cultural Odyssey', 'Luxury Escape'];
-const DURATIONS = ['All', '3-5 Days', '6-8 Days', '9+ Days'];
+const REGIONS = ['All', 'Southeast Asia', 'South Asia', 'Middle East'];
+const STYLES = [
+  'All',
+  'Island Escape',
+  'City & Desert',
+  'Scenic & Culture',
+  'Beaches & City',
+  'Nature & Culture',
+  'Himalayan Heritage'
+];
 
 export default function TripsPage({
   currency = 'USD',
@@ -23,8 +29,6 @@ export default function TripsPage({
   const [headerRef, headerVisible] = useScrollReveal();
   const [region, setRegion] = useState('All');
   const [style, setStyle] = useState(searchFilter?.travelStyle || 'All');
-  const [durationFilter, setDurationFilter] = useState('All');
-  const [maxBudgetUsd, setMaxBudgetUsd] = useState(5500);
   const [sortBy, setSortBy] = useState('featured');
   const [keyword, setKeyword] = useState(searchFilter?.query || '');
 
@@ -32,38 +36,24 @@ export default function TripsPage({
     const matches = DESTINATIONS.filter((dest) => {
       const matchRegion = region === 'All' || dest.region === region;
       const matchStyle = style === 'All' || dest.style === style;
-      const matchBudget = dest.startingPrice <= maxBudgetUsd;
-      const matchDuration =
-        durationFilter === 'All' ||
-        (durationFilter === '3-5 Days' && dest.days <= 5) ||
-        (durationFilter === '6-8 Days' && dest.days >= 6 && dest.days <= 8) ||
-        (durationFilter === '9+ Days' && dest.days >= 9);
       const matchKey =
         !keyword.trim() ||
         dest.name.toLowerCase().includes(keyword.toLowerCase()) ||
         dest.country.toLowerCase().includes(keyword.toLowerCase()) ||
         dest.tagline.toLowerCase().includes(keyword.toLowerCase());
-      return matchRegion && matchStyle && matchBudget && matchDuration && matchKey;
+      return matchRegion && matchStyle && matchKey;
     });
 
-    if (sortBy === 'price-asc') {
-      return [...matches].sort((a, b) => a.startingPrice - b.startingPrice);
-    }
-    if (sortBy === 'price-desc') {
-      return [...matches].sort((a, b) => b.startingPrice - a.startingPrice);
-    }
-    if (sortBy === 'rating') {
-      return [...matches].sort((a, b) => b.rating - a.rating);
+    if (sortBy === 'name-asc') {
+      return [...matches].sort((a, b) => a.name.localeCompare(b.name));
     }
     return matches;
-  }, [region, style, durationFilter, maxBudgetUsd, sortBy, keyword]);
+  }, [region, style, sortBy, keyword]);
 
   const resetAll = () => {
     setKeyword('');
     setRegion('All');
     setStyle('All');
-    setDurationFilter('All');
-    setMaxBudgetUsd(5500);
     setSortBy('featured');
     onClearSearch();
   };
@@ -79,15 +69,15 @@ export default function TripsPage({
           >
             <div className="col-lg-7">
               <span className="eyebrow-pill mb-2">
-                <Icon name="plane" size={13} /> Curated Departures & Packages
+                <Icon name="plane" size={13} /> Curated International Destinations
               </span>
               <h1 className="section-heading mb-2">
-                Handpicked <em>Trips & Expeditions</em>
+                Explore Our <em>Destinations</em>
               </h1>
               <p className="text-body-muted mb-0" style={{ maxWidth: '610px' }}>
-                From curated Alpine and Himalayan winter departures to glass-domed Swiss rails,
-                cultural immersions, and Maldivian overwater escapes—filter worldwide packages by
-                budget, duration, and travel style.
+                Discover tailored travel experiences across Bali, Dubai, Sri Lanka, Thailand,
+                Vietnam, and Nepal. Filter by destination or travel style and contact us on
+                WhatsApp for custom holiday plans and pricing.
               </p>
             </div>
             <div className="col-lg-5 text-lg-end">
@@ -105,7 +95,7 @@ export default function TripsPage({
           {/* Search & Multi-Facet Filter Controls */}
           <div className="search-dock-white mt-4">
             <div className="row g-2 g-lg-3 align-items-center">
-              <div className="col-md-6 col-lg-3">
+              <div className="col-md-6 col-lg-5">
                 <div className="search-field-box">
                   <label htmlFor="tripsKeyword" className="search-field-label">
                     <Icon name="search" size={12} /> Search Destination
@@ -114,13 +104,13 @@ export default function TripsPage({
                     id="tripsKeyword"
                     type="text"
                     className="search-clean-input"
-                    placeholder="Manali, Swiss Alps, Kyoto..."
+                    placeholder="Bali, Dubai, Sri Lanka, Thailand, Vietnam, Nepal..."
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
                   />
                 </div>
               </div>
-              <div className="col-6 col-md-3 col-lg-2">
+              <div className="col-6 col-md-3 col-lg-3">
                 <div className="search-field-box">
                   <label htmlFor="tripsRegion" className="search-field-label">
                     <Icon name="globe" size={12} /> Region
@@ -139,26 +129,7 @@ export default function TripsPage({
                   </select>
                 </div>
               </div>
-              <div className="col-6 col-md-3 col-lg-2">
-                <div className="search-field-box">
-                  <label htmlFor="tripsDuration" className="search-field-label">
-                    <Icon name="clock" size={12} /> Duration
-                  </label>
-                  <select
-                    id="tripsDuration"
-                    className="search-clean-select"
-                    value={durationFilter}
-                    onChange={(e) => setDurationFilter(e.target.value)}
-                  >
-                    {DURATIONS.map((d) => (
-                      <option key={d} value={d}>
-                        {d}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <div className="col-6 col-md-4 col-lg-2">
+              <div className="col-6 col-md-3 col-lg-4">
                 <div className="search-field-box">
                   <label htmlFor="tripsStyle" className="search-field-label">
                     <Icon name="compass" size={12} /> Style
@@ -177,64 +148,36 @@ export default function TripsPage({
                   </select>
                 </div>
               </div>
-              <div className="col-6 col-md-4 col-lg-3">
-                <div className="search-field-box">
-                  <div className="d-flex justify-content-between align-items-center mb-1">
-                    <span className="search-field-label mb-0">
-                      <Icon name="sliders" size={12} /> Max Budget
-                    </span>
-                    <span className="small fw-bold text-coral-accent">
-                      {formatPrice(maxBudgetUsd, currency)}
-                    </span>
-                  </div>
-                  <input
-                    type="range"
-                    min="700"
-                    max="5500"
-                    step="150"
-                    value={maxBudgetUsd}
-                    onChange={(e) => setMaxBudgetUsd(Number(e.target.value))}
-                    className="form-range m-0"
-                    aria-label="Maximum trip budget"
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Upcoming, Ongoing & Completed Trips Status Board */}
+      {/* Upcoming, Ongoing & Completed Trips Status Board (renders when confirmed trips exist) */}
       <TripsStatusBoard currency={currency} onBookTrip={onBookTrip} />
 
-      {/* Available Destination Trips */}
+      {/* Available Destinations */}
       <section className="section-band bg-surface-white">
         <div className="container">
           <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
             <div>
-              <h2 className="h2 font-display fw-bold text-ink mb-1">Available Trips</h2>
+              <h2 className="h2 font-display fw-bold text-ink mb-1">Client Destinations</h2>
               <p className="small text-body-muted mb-0">
-                Showing {filteredTrips.length} curated destination{' '}
-                {filteredTrips.length === 1 ? 'experience' : 'experiences'}
+                Showing {filteredTrips.length} curated{' '}
+                {filteredTrips.length === 1 ? 'destination' : 'destinations'}
               </p>
             </div>
             <div className="d-flex align-items-center gap-2">
               <select
-                aria-label="Sort trips"
+                aria-label="Sort destinations"
                 className="form-select form-select-sm rounded-pill px-3"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
               >
                 <option value="featured">Sort: Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="rating">Top Rated</option>
+                <option value="name-asc">Name: A to Z</option>
               </select>
-              {(keyword ||
-                region !== 'All' ||
-                style !== 'All' ||
-                durationFilter !== 'All' ||
-                maxBudgetUsd < 5500) && (
+              {(keyword || region !== 'All' || style !== 'All') && (
                 <button
                   type="button"
                   className="btn-outline-navy py-1 px-3 small"
@@ -248,12 +191,12 @@ export default function TripsPage({
 
           {filteredTrips.length === 0 ? (
             <div className="text-center py-5 rounded-4 border bg-light">
-              <h3 className="h4 font-display text-ink">No trips match your current filter</h3>
+              <h3 className="h4 font-display text-ink">No destinations match your current filter</h3>
               <p className="text-body-muted mb-3">
-                Reset filters to explore all SUVVIHAR GLOBAL TOURS international journeys.
+                Reset filters to view Bali, Dubai, Sri Lanka, Thailand, Vietnam, and Nepal.
               </p>
               <button type="button" className="btn-brand" onClick={resetAll}>
-                Show All Trips
+                Show All Destinations
               </button>
             </div>
           ) : (
@@ -286,11 +229,9 @@ export default function TripsPage({
                         <div>
                           <div className="d-flex justify-content-between align-items-center small mb-1">
                             <span className="text-teal-accent fw-bold">
-                              {trip.country} • {trip.days} Days
+                              {trip.country} • {trip.region}
                             </span>
-                            <span className="fw-semibold text-ink d-inline-flex align-items-center gap-1">
-                              <Icon name="star" size={12} className="text-warning" /> {trip.rating}
-                            </span>
+                            <span className="small text-body-muted fw-semibold">{trip.code}</span>
                           </div>
                           <h3 className="h4 font-display fw-bold text-ink mb-2">{trip.name}</h3>
                           <p className="small text-body-muted mb-3">{trip.description}</p>
@@ -306,9 +247,9 @@ export default function TripsPage({
 
                         <div className="pt-3 border-top d-flex align-items-center justify-content-between gap-2">
                           <div>
-                            <span className="small text-body-muted d-block">Starting from</span>
-                            <span className="h4 font-display fw-bold text-coral-accent mb-0">
-                              {formatPrice(trip.startingPrice, currency)}
+                            <span className="small text-body-muted d-block">Custom Holiday</span>
+                            <span className="small fw-bold text-coral-accent">
+                              Enquire on WhatsApp
                             </span>
                           </div>
                           <div className="d-flex gap-2">
@@ -335,7 +276,7 @@ export default function TripsPage({
                               className="btn-brand py-1 px-3 small"
                               onClick={() => onBookTrip(trip)}
                             >
-                              Book
+                              Enquire
                             </button>
                           </div>
                         </div>
@@ -349,7 +290,7 @@ export default function TripsPage({
         </div>
       </section>
 
-      {/* Reusable Multi-Stop Packages */}
+      {/* Reusable Multi-Stop Packages (renders when client-approved packages exist) */}
       <PackagesSection
         currency={currency}
         externalStyle={style}

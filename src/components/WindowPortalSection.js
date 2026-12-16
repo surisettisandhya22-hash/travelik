@@ -21,11 +21,11 @@ export default function WindowPortalSection({
     mode === 'aircraft'
       ? {
           vehicle: 'SUVVIHAR DREAMLINER • SEAT 1A',
-          stats: 'ALT 38,000 FT • MACH 0.84'
+          stats: 'INTERNATIONAL SKY VIEW'
         }
       : {
-          vehicle: 'PANORAMIC ALPINE EXPRESS • CAR 01',
-          stats: 'ELEV 1,840 M • 78 KM/H'
+          vehicle: 'SCENIC RAIL PASSAGE • CAR 01',
+          stats: 'PANORAMIC LAND VIEW'
         };
 
   return (
@@ -94,7 +94,7 @@ export default function WindowPortalSection({
                     </div>
                     <div className="window-hud-right">
                       <div>{telemetry.stats}</div>
-                      <div>{currentDest.temperature}</div>
+                      <div>{currentDest.country}</div>
                     </div>
                   </div>
                 </div>
@@ -150,9 +150,8 @@ export default function WindowPortalSection({
                 Step Inside the <em>Portal Frame.</em>
               </h2>
               <p className="text-body-muted mb-4">
-                Whether cruising at 38,000 feet above coral lagoons or winding along brass-trimmed
-                alpine rails, every SUVVIHAR GLOBAL TOURS journey begins with the thrill of lifting
-                your shade onto an unforgettable international horizon.
+                Preview each of our six client destinations—Bali, Dubai, Sri Lanka, Thailand,
+                Vietnam, and Nepal—inside our interactive Aircraft &amp; Scenic Train Window portal.
               </p>
 
               <div className="p-3 rounded-4 border bg-light mb-4">

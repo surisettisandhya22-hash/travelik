@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CONTINENT_POLYGONS, FLIGHT_ROUTES, GLOBE_HUBS } from '../data/worldGeoData';
 import { DESTINATIONS } from '../data/travelData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { formatPrice } from '../utils/currency';
 import SmartImage from './SmartImage';
 import { Icon } from './Icons';
 
@@ -83,15 +82,15 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
 
   const [selectedRouteId, setSelectedRouteId] = useState('r0');
   const [customFrom, setCustomFrom] = useState('dubai');
-  const [customTo, setCustomTo] = useState('manali');
+  const [customTo, setCustomTo] = useState('bali');
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
-  const [activeHubId, setActiveHubId] = useState('manali');
+  const [activeHubId, setActiveHubId] = useState('bali');
   const [showHubPopup, setShowHubPopup] = useState(true);
 
   const stateRef = useRef({
-    yaw: -1.25,
-    pitch: 0.42,
+    yaw: -1.9,
+    pitch: 0.12,
     targetYaw: null,
     targetPitch: null,
     velYaw: 0,
@@ -102,8 +101,8 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
     dragDistance: 0,
     autoRotate: true,
     activeRouteFrom: 'dubai',
-    activeRouteTo: 'manali',
-    activeHubId: 'manali',
+    activeRouteTo: 'bali',
+    activeHubId: 'bali',
     projectedHubs: []
   });
 
@@ -736,10 +735,8 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                         {matchingDestination.name}
                       </div>
                       <div className="small text-body-muted text-truncate">
-                        {matchingDestination.flightTime} •{' '}
-                        <span className="text-coral-accent fw-bold">
-                          {formatPrice(matchingDestination.startingPrice, currency)}
-                        </span>
+                        {matchingDestination.region} •{' '}
+                        <span className="text-coral-accent fw-bold">Custom Travel Plan</span>
                       </div>
                       <button
                         type="button"

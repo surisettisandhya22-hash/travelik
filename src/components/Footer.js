@@ -3,13 +3,15 @@ import { CONTACT_INFO, WHATSAPP_URL } from '../data/travelData';
 import { Icon } from './Icons';
 
 const HUB_CLOCKS = [
-  { city: 'New York', tz: 'America/New_York' },
-  { city: 'London', tz: 'Europe/London' },
   { city: 'Dubai', tz: 'Asia/Dubai' },
-  { city: 'Tokyo', tz: 'Asia/Tokyo' }
+  { city: 'Bali', tz: 'Asia/Makassar' },
+  { city: 'Bangkok', tz: 'Asia/Bangkok' },
+  { city: 'Kathmandu', tz: 'Asia/Kathmandu' }
 ];
 
-export default function Footer({ onNavigate, onOpenBooking }) {
+const FOOTER_DESTINATIONS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
+
+export default function Footer({ onNavigate, onSelectGalleryDestination, onOpenBooking }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [times, setTimes] = useState({});
@@ -60,8 +62,8 @@ export default function Footer({ onNavigate, onOpenBooking }) {
                 Which Window Will You Open <em>Next?</em>
               </h2>
               <p className="text-body-muted mb-0">
-                Receive bespoke route blueprints, Himalayan winter departures, and seasonal flight
-                openings directly from our travel curators.
+                Get updates about travel plans for Bali, Dubai, Sri Lanka, Thailand, Vietnam, and
+                Nepal directly from SUVVIHAR GLOBAL TOURS.
               </p>
             </div>
             <div className="col-lg-5">
@@ -173,18 +175,35 @@ export default function Footer({ onNavigate, onOpenBooking }) {
           </div>
 
           <div className="col-6 col-md-3 col-lg-2">
-            <h4 className="h6 text-teal-accent fw-bold text-uppercase mb-3">Featured Trips</h4>
+            <h4 className="h6 text-teal-accent fw-bold text-uppercase mb-3">Destinations</h4>
             <ul className="list-unstyled d-flex flex-column gap-2">
-              <li><a href="#trips" onClick={(e) => goPage(e, 'trips')} className="footer-link">Manali Trip</a></li>
-              <li><a href="#trips" onClick={(e) => goPage(e, 'trips')} className="footer-link">Swiss Alps Rail</a></li>
-              <li><a href="#trips" onClick={(e) => goPage(e, 'trips')} className="footer-link">Santorini Caldera</a></li>
-              <li><a href="#trips" onClick={(e) => goPage(e, 'trips')} className="footer-link">Kyoto Horizons</a></li>
+              {FOOTER_DESTINATIONS.map((dest) => {
+                const slug = dest.toLowerCase().replace(/\s+/g, '');
+                return (
+                  <li key={dest}>
+                    <a
+                      href={`#gallery/${slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        if (onSelectGalleryDestination) {
+                          onSelectGalleryDestination(dest);
+                        } else {
+                          onNavigate('gallery');
+                        }
+                      }}
+                      className="footer-link"
+                    >
+                      {dest}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           <div className="col-md-6 col-lg-4">
             <h4 className="h6 text-teal-accent fw-bold text-uppercase mb-3">
-              24/7 Global Concierge Hubs
+              Destination Local Times
             </h4>
             <div className="row g-2">
               {HUB_CLOCKS.map((hub) => (

@@ -27,9 +27,10 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
 
   const activeExperience =
     EXPERIENCES.find((e) => e.id === activeExpId) || EXPERIENCES[0];
-  const activeQuote = TESTIMONIALS[activeTestimonialIdx];
+  const activeQuote = TESTIMONIALS.length > 0 ? TESTIMONIALS[activeTestimonialIdx] : null;
 
   useEffect(() => {
+    if (TESTIMONIALS.length <= 1) return;
     const timer = setInterval(() => {
       setActiveTestimonialIdx((idx) => (idx + 1) % TESTIMONIALS.length);
     }, 6500);
@@ -51,16 +52,16 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
                 <div className="position-relative">
                   <div className="about-collage-card" style={{ height: '400px' }}>
                     <SmartImage
-                      src="/images/amalfi-coast.jpg"
-                      alt="Amalfi coastal yacht voyage"
+                      src="/images/gallery/bali/img3.jpeg"
+                      alt="SUVVIHAR GLOBAL TOURS travel experiences"
                       className="w-100 h-100 object-fit-cover"
                     />
                     <div className="story-media-caption">
                       <span className="eyebrow-pill eyebrow-pill-hero mb-2 align-self-start">
-                        Est. 2016 • Global Atelier
+                        SUVVIHAR GLOBAL TOURS
                       </span>
                       <div className="h4 font-display fw-bold text-white mb-0">
-                        Crafted for Curious Horizon Seekers
+                        Travel More, Explore More!
                       </div>
                     </div>
                   </div>
@@ -75,24 +76,24 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
                   Where Transit Becomes <em>Pure Theatre.</em>
                 </h2>
                 <p className="text-body-muted mb-3">
-                  Most agencies treat the flight or train ride as dead time between hotels. At
-                  SUVVIHAR GLOBAL TOURS, we design the entire arc of global travel around
-                  perspective—the curve of an Arctic coastline from seat 1A, the quiet clatter of an
-                  alpine rail viaduct at dawn, and the lantern glow of an ancient harbor welcoming
-                  you ashore.
+                  At SUVVIHAR GLOBAL TOURS, we help you explore Bali, Dubai, Sri Lanka, Thailand,
+                  Vietnam, and Nepal with travel plans tailored to your interests—taking care of
+                  hotels, transfers, and travel arrangements so you can relax and enjoy your trip.
                 </p>
 
-                <div className="row g-3 mb-4">
-                  {STATS.map((stat) => (
-                    <StatBox
-                      key={stat.id}
-                      target={stat.target}
-                      suffix={stat.suffix}
-                      label={stat.label}
-                      start={aboutVisible}
-                    />
-                  ))}
-                </div>
+                {STATS.length > 0 && (
+                  <div className="row g-3 mb-4">
+                    {STATS.map((stat) => (
+                      <StatBox
+                        key={stat.id}
+                        target={stat.target}
+                        suffix={stat.suffix}
+                        label={stat.label}
+                        start={aboutVisible}
+                      />
+                    ))}
+                  </div>
+                )}
 
                 <button
                   type="button"
@@ -122,8 +123,8 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
                 Choose Your <em>Perspective</em>
               </h2>
               <p className="text-body-muted mb-0">
-                Explore how SUVVIHAR GLOBAL TOURS transforms aviation, scenic rail, coastal yachting,
-                and cultural discovery into seamless global travel experiences.
+                Explore how SUVVIHAR GLOBAL TOURS plans travel across Bali, Dubai, Sri Lanka,
+                Thailand, Vietnam, and Nepal.
               </p>
             </div>
           </div>
@@ -187,65 +188,67 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
                 </div>
               </div>
 
-              {/* Traveler Testimonials Slider */}
-              <div className="globe-control-card">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <span className="text-teal-accent small text-uppercase fw-bold">
-                    Traveler Journals
-                  </span>
-                  <div className="d-flex align-items-center gap-1">
-                    <button
-                      type="button"
-                      className="btn-outline-navy py-0 px-2 small"
-                      onClick={() =>
-                        setActiveTestimonialIdx(
-                          (idx) => (idx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-                        )
-                      }
-                      aria-label="Previous testimonial"
-                    >
-                      ←
-                    </button>
-                    {TESTIMONIALS.map((t, idx) => (
+              {/* Traveler Testimonials Slider (shown when confirmed reviews exist) */}
+              {activeQuote && (
+                <div className="globe-control-card">
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <span className="text-teal-accent small text-uppercase fw-bold">
+                      Traveler Journals
+                    </span>
+                    <div className="d-flex align-items-center gap-1">
                       <button
-                        key={t.id}
                         type="button"
-                        onClick={() => setActiveTestimonialIdx(idx)}
-                        className={`filter-pill-btn py-0 px-2 ${
-                          idx === activeTestimonialIdx ? 'is-active' : ''
-                        }`}
-                        style={{ fontSize: '0.72rem' }}
+                        className="btn-outline-navy py-0 px-2 small"
+                        onClick={() =>
+                          setActiveTestimonialIdx(
+                            (idx) => (idx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                          )
+                        }
+                        aria-label="Previous testimonial"
                       >
-                        0{idx + 1}
+                        ←
                       </button>
-                    ))}
-                    <button
-                      type="button"
-                      className="btn-outline-navy py-0 px-2 small"
-                      onClick={() =>
-                        setActiveTestimonialIdx((idx) => (idx + 1) % TESTIMONIALS.length)
-                      }
-                      aria-label="Next testimonial"
-                    >
-                      →
-                    </button>
-                  </div>
-                </div>
-
-                <div key={activeQuote.id} className="testimonial-slide-enter">
-                  <p className="font-display fs-5 fst-italic text-ink mb-3">
-                    “{activeQuote.quote}”
-                  </p>
-
-                  <div className="d-flex justify-content-between align-items-center small">
-                    <div>
-                      <strong className="text-ink d-block">{activeQuote.author}</strong>
-                      <span className="text-body-muted">{activeQuote.origin}</span>
+                      {TESTIMONIALS.map((t, idx) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setActiveTestimonialIdx(idx)}
+                          className={`filter-pill-btn py-0 px-2 ${
+                            idx === activeTestimonialIdx ? 'is-active' : ''
+                          }`}
+                          style={{ fontSize: '0.72rem' }}
+                        >
+                          0{idx + 1}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        className="btn-outline-navy py-0 px-2 small"
+                        onClick={() =>
+                          setActiveTestimonialIdx((idx) => (idx + 1) % TESTIMONIALS.length)
+                        }
+                        aria-label="Next testimonial"
+                      >
+                        →
+                      </button>
                     </div>
-                    <span className="text-teal-accent fw-semibold">{activeQuote.trip}</span>
+                  </div>
+
+                  <div key={activeQuote.id} className="testimonial-slide-enter">
+                    <p className="font-display fs-5 fst-italic text-ink mb-3">
+                      “{activeQuote.quote}”
+                    </p>
+
+                    <div className="d-flex justify-content-between align-items-center small">
+                      <div>
+                        <strong className="text-ink d-block">{activeQuote.author}</strong>
+                        <span className="text-body-muted">{activeQuote.origin}</span>
+                      </div>
+                      <span className="text-teal-accent fw-semibold">{activeQuote.trip}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

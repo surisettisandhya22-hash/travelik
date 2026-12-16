@@ -6,27 +6,27 @@ import { Icon } from './Icons';
 const CHAPTERS = [
   {
     id: 'ch1',
-    step: '01 • Departure Window',
-    title: 'Every Horizon Begins With Perspective.',
-    body: 'Whether stepping aboard a panoramic mountain carriage toward Manali & Zermatt or lifting a Dreamliner window shade over golden clouds, we design transit as the opening scene—not an afterthought.',
-    metric: 'Gate-to-Chalet Choreography',
-    image: '/images/manali.jpg'
+    step: '01 • Island & Beach Serenity',
+    title: 'Relax Across Bali, Sri Lanka & Thailand.',
+    body: 'Wake up in Bali to beautiful rice fields and breakfast, or explore Sri Lanka and Thailand with tropical beaches, crystal-clear waters, green tea gardens, and lively cities.',
+    metric: 'Hotels, Transfers & Travel Arrangements',
+    image: '/images/gallery/bali/img2.jpeg'
   },
   {
     id: 'ch2',
-    step: '02 • High-Altitude Crossing',
-    title: 'Routes Timed For Golden Light.',
-    body: 'Our route architects align seaplane descents in the Maldives, alpine rail crossings, and coastal yacht launches with sunrise and twilight—so every arrival feels cinematic.',
-    metric: '140+ Curated Flight & Rail Arcs',
-    image: '/images/swiss-alps.jpg'
+    step: '02 • City Skylines & Desert Views',
+    title: 'Make Your Dubai Holiday Special.',
+    body: 'Enjoy stunning city views, beautiful beaches, desert experiences, and memorable attractions while SUVVIHAR GLOBAL TOURS coordinates your accommodation, transfers, and travel plans.',
+    metric: 'Comfortable, Hassle-Free Coordination',
+    image: '/images/gallery/dubai/img8.jpeg'
   },
   {
     id: 'ch3',
-    step: '03 • Touchdown & Immersion',
-    title: 'Private Doors Unlocked Worldwide.',
-    body: 'Enter Kyoto pagodas before public hours, toast volcanic vintages on Santorini cliff terraces, or unwind beside a heated Himalayan bonfire—all backed by 24/7 WhatsApp concierge care.',
-    metric: '48+ Countries • 24/7 Live Desk',
-    image: '/images/santorini.jpg'
+    step: '03 • Mountains, Heritage & Culture',
+    title: 'Discover Vietnam & the Himalayas of Nepal.',
+    body: 'Experience Vietnam’s stunning islands, green mountains, local markets, and 4-star hotel stays alongside Nepal’s majestic Himalayan peaks, peaceful lakes, and ancient temples.',
+    metric: 'Solo, Family & Group Tours',
+    image: '/images/gallery/vietnam/img1.jpeg'
   }
 ];
 

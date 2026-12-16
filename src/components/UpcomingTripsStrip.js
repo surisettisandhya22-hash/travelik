@@ -1,65 +1,77 @@
 import React, { useEffect, useState } from 'react';
-import { UPCOMING_TRIP, WHATSAPP_URL } from '../data/travelData';
-import {
-  formatLongDate,
-  getBookingClosingMs,
-  getBookingStatus,
-  getCountdownParts
-} from '../utils/tripStatus';
+import { UPCOMING_TRIP } from '../data/travelData';
+import { getBookingClosingMs, getCountdownParts } from '../utils/tripStatus';
 import { Icon } from './Icons';
 
+const APPROVED_DESTINATIONS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
+
 export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
-  const startIso = trip.startDate || trip.targetIso;
-  const tripName = trip.name || trip.title || 'Manali Trip';
-  const destLabel = (trip.destination || 'Manali').split(',')[0].toUpperCase();
-  const dateLabel = trip.departureDateLabel || formatLongDate(startIso);
-  const bookingUrl = trip.whatsappUrl || WHATSAPP_URL;
-  const closedText =
-    trip.bookingsClosedMessage || 'Booking Closed — Bookings for this trip are now closed.';
+  const safeTrip = trip || {};
+  const destinationName = APPROVED_DESTINATIONS.includes(safeTrip.destination)
+    ? safeTrip.destination
+    : 'Bali';
+  const tagline = safeTrip.tagline || 'Your next journey starts with Suvihar Global Tours';
+  const badgeLabel = safeTrip.badge || 'UPCOMING TRIP';
 
   const [nowMs, setNowMs] = useState(() => Date.now());
 
-  const closingMs = getBookingClosingMs(trip);
-  const bookingStatus = getBookingStatus(trip, nowMs);
-  const timeLeft = getCountdownParts(closingMs, nowMs);
+  const closingMs = getBookingClosingMs(safeTrip);
+  const hasClosingDateInput = Boolean(
+    safeTrip.bookingClosingDate ||
+      safeTrip.bookingClosingIso ||
+      safeTrip.bookingClosingDateTime
+  );
+  const hasConfirmedCountdown = Boolean(
+    trip && hasClosingDateInput && Number.isFinite(closingMs)
+  );
+  const timeLeft = hasConfirmedCountdown
+    ? getCountdownParts(closingMs, nowMs)
+    : { totalMs: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+
+  const isOpen = hasConfirmedCountdown && timeLeft.totalMs > 0;
 
   useEffect(() => {
-    if (bookingStatus !== 'open' || timeLeft.totalMs <= 0) {
+    if (!isOpen) {
       return undefined;
     }
     const timer = setInterval(() => {
       setNowMs(Date.now());
     }, 1000);
     return () => clearInterval(timer);
-  }, [bookingStatus, timeLeft.totalMs, closingMs]);
+  }, [isOpen, closingMs]);
 
-  const pad = (n) => String(n).padStart(2, '0');
-  const isOpen = bookingStatus === 'open' && timeLeft.totalMs > 0;
+  if (!trip) return null;
+
+  const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
 
   const countdownUnits = [
     {
       key: 'days',
-      value: pad(timeLeft.days),
-      label: timeLeft.days === 1 ? 'Day' : 'Days'
+      value: hasConfirmedCountdown ? pad(timeLeft.days) : '--',
+      label: 'DAYS'
     },
     {
       key: 'hours',
-      value: pad(timeLeft.hours),
-      label: 'Hrs'
+      value: hasConfirmedCountdown ? pad(timeLeft.hours) : '--',
+      label: 'HOURS'
     },
     {
       key: 'minutes',
-      value: pad(timeLeft.minutes),
-      label: 'Min'
+      value: hasConfirmedCountdown ? pad(timeLeft.minutes) : '--',
+      label: 'MINUTES'
     },
     {
       key: 'seconds',
-      value: pad(timeLeft.seconds),
-      label: 'Sec'
+      value: hasConfirmedCountdown ? pad(timeLeft.seconds) : '--',
+      label: 'SECONDS'
     }
   ];
 
-  const badgeText = `${trip.badge || 'UPCOMING TRIP'} | ${destLabel}`;
+  const headingLabel = !hasConfirmedCountdown
+    ? 'CLOSING DATE TO BE ANNOUNCED'
+    : isOpen
+    ? 'BOOKING CLOSES IN'
+    : 'BOOKING CLOSED';
 
   return (
     <section className="upcoming-banner-wrapper" aria-label="Upcoming Trips">
@@ -67,7 +79,6 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
       <div className="upcoming-banner-glow upcoming-banner-glow-right" aria-hidden="true" />
       <div className="upcoming-banner-grid-overlay" aria-hidden="true" />
 
-      {/* Subtle Aviation Globe-Orbit & Flying Airplane Background Layer (behind text) */}
       <div className="upcoming-orbit-backdrop" aria-hidden="true">
         <div className="upcoming-orbit-stage">
           <svg
@@ -130,108 +141,77 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
       <div className="container-fluid px-3 px-md-4 px-xl-5 position-relative" style={{ zIndex: 2 }}>
         <div className="upcoming-banner-inner mx-auto">
           <div className="row g-3 g-lg-4 align-items-center justify-content-between">
-            {/* Left Side: Static Details with Horizontal Marquee ONLY on Trip Name */}
-            <div className="col-12 col-lg-4 text-center text-lg-start">
-              <div className="mb-2 d-inline-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-2">
+            {/* LEFT SIDE — UPCOMING DESTINATION */}
+            <div className="col-12 col-lg-5 text-center text-lg-start">
+              <div className="mb-2 d-inline-flex align-items-center gap-2">
                 <span className="upcoming-banner-badge">
-                  <Icon name="plane" size={12} /> {badgeText}
+                  <Icon name="plane" size={12} /> {badgeLabel}
                 </span>
-                <span className="upcoming-banner-dest">SUVVIHAR GLOBAL TOURS</span>
               </div>
 
               <div className="upcoming-title-marquee mb-1">
                 <div className="upcoming-title-marquee-track">
                   <h2 className="upcoming-banner-title upcoming-title-marquee-item m-0">
-                    {tripName}
+                    {destinationName}
                   </h2>
                   <span
                     className="upcoming-banner-title upcoming-title-marquee-item"
                     aria-hidden="true"
                   >
-                    {tripName}
+                    {destinationName}
                   </span>
                   <span
                     className="upcoming-banner-title upcoming-title-marquee-item"
                     aria-hidden="true"
                   >
-                    {tripName}
+                    {destinationName}
                   </span>
                   <span
                     className="upcoming-banner-title upcoming-title-marquee-item"
                     aria-hidden="true"
                   >
-                    {tripName}
+                    {destinationName}
                   </span>
                 </div>
               </div>
 
-              <div className="upcoming-banner-meta d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-2">
-                <span className="d-inline-flex align-items-center gap-1 text-white">
-                  <Icon name="calendar" size={13} className="upcoming-meta-icon" />
-                  <strong>{dateLabel}</strong>
-                </span>
-                <span className="upcoming-meta-dot" aria-hidden="true">|</span>
-                <span className="upcoming-duration-text">{trip.duration}</span>
-              </div>
+              <p className="upcoming-tagline mb-0">{tagline}</p>
             </div>
 
-            {/* Center: Stationary Booking Closing Countdown or Booking Closed State */}
-            <div className="col-12 col-lg-6 d-flex flex-column align-items-center">
-              {isOpen ? (
-                <>
-                  <div className="upcoming-countdown-heading mb-2">BOOKING CLOSES IN</div>
-                  <div
-                    className="upcoming-countdown-row"
-                    role="timer"
-                    aria-live="off"
-                    aria-label={`Booking closing countdown for ${tripName}`}
-                  >
-                    {countdownUnits.map((unit, idx) => (
-                      <React.Fragment key={unit.key}>
-                        <div className="upcoming-countdown-box">
-                          <span className="upcoming-countdown-value">{unit.value}</span>
-                          <span className="upcoming-countdown-label">{unit.label}</span>
-                        </div>
-                        {idx < countdownUnits.length - 1 && (
-                          <span className="upcoming-countdown-colon" aria-hidden="true">
-                            :
-                          </span>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <div className="upcoming-closed-box text-center" role="status">
-                  <span className="upcoming-closed-badge mb-2">Booking Closed</span>
-                  <div className="upcoming-closed-msg">{closedText}</div>
+            {/* RIGHT SIDE — LIVE COUNTDOWN */}
+            <div className="col-12 col-lg-7 d-flex flex-column align-items-center align-items-lg-end">
+              {hasConfirmedCountdown && !isOpen ? (
+                <div className="upcoming-closed-badge mb-2" role="status">
+                  BOOKING CLOSED
                 </div>
-              )}
-            </div>
-
-            {/* Right Side: Prominent Stationary Orange Book Now Button */}
-            <div className="col-12 col-lg-2 text-center text-lg-end">
-              {isOpen ? (
-                <a
-                  href={bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="upcoming-banner-book-btn"
-                >
-                  <Icon name="whatsapp" size={16} />
-                  <span>Book Now</span>
-                </a>
               ) : (
-                <button
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  className="upcoming-banner-book-btn is-disabled"
-                >
-                  <Icon name="whatsapp" size={16} />
-                  <span>Book Now</span>
-                </button>
+                <div className="upcoming-countdown-heading mb-2">{headingLabel}</div>
               )}
+
+              <div
+                className="upcoming-countdown-row"
+                role={isOpen ? 'timer' : undefined}
+                aria-live="off"
+                aria-label={
+                  isOpen
+                    ? `Booking closing countdown for ${destinationName}`
+                    : `Upcoming trip countdown for ${destinationName}`
+                }
+              >
+                {countdownUnits.map((unit, idx) => (
+                  <React.Fragment key={unit.key}>
+                    <div className="upcoming-countdown-box">
+                      <span className="upcoming-countdown-value">{unit.value}</span>
+                      <span className="upcoming-countdown-label">{unit.label}</span>
+                    </div>
+                    {idx < countdownUnits.length - 1 && (
+                      <span className="upcoming-countdown-divider" aria-hidden="true">
+                        |
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
           </div>
         </div>

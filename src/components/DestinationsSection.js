@@ -1,11 +1,10 @@
 import React from 'react';
 import { DESTINATIONS } from '../data/travelData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { formatPrice } from '../utils/currency';
 import SmartImage from './SmartImage';
 import { Icon } from './Icons';
 
-const REGIONS = ['All', 'Europe', 'Asia', 'Islands', 'Expedition'];
+const REGIONS = ['All', 'Southeast Asia', 'South Asia', 'Middle East'];
 
 export default function DestinationsSection({
   currency = 'USD',
@@ -154,11 +153,9 @@ export default function DestinationsSection({
                       <div>
                         <div className="d-flex align-items-center justify-content-between small mb-1">
                           <span className="text-teal-accent fw-bold">
-                            {dest.country} • {dest.days} Days
+                            {dest.country} • {dest.region}
                           </span>
-                          <span className="d-inline-flex align-items-center gap-1 fw-semibold text-ink">
-                            <Icon name="star" size={12} className="text-warning" /> {dest.rating}
-                          </span>
+                          <span className="small text-body-muted fw-semibold">{dest.code}</span>
                         </div>
                         <h3 className="h4 font-display fw-bold text-ink mb-1">{dest.name}</h3>
                         <p className="small text-body-muted mb-3">{dest.tagline}</p>
@@ -167,11 +164,9 @@ export default function DestinationsSection({
                       <div className="pt-3 border-top d-flex align-items-center justify-content-between gap-2">
                         <div>
                           <span className="small text-body-muted d-block" style={{ fontSize: '0.72rem' }}>
-                            Starting from
+                            Tailored Experience
                           </span>
-                          <span className="h5 font-display fw-bold text-coral-accent mb-0">
-                            {formatPrice(dest.startingPrice, currency)}
-                          </span>
+                          <span className="small fw-bold text-coral-accent">Custom Travel Plan</span>
                         </div>
                         <div className="d-flex align-items-center gap-2">
                           <button

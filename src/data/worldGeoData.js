@@ -76,28 +76,19 @@ export const CONTINENT_POLYGONS = [
 ];
 
 export const GLOBE_HUBS = [
-  { id: 'manali', name: 'Manali', city: 'Kullu & Solang', country: 'India', lat: 32.24, lon: 77.19, region: 'Asia', code: 'KUU' },
-  { id: 'zermatt', name: 'Swiss Alps', city: 'Zermatt', country: 'Switzerland', lat: 46.02, lon: 7.75, region: 'Europe', code: 'ZRH' },
-  { id: 'santorini', name: 'Santorini', city: 'Oia', country: 'Greece', lat: 36.46, lon: 25.37, region: 'Europe', code: 'JTR' },
-  { id: 'amalfi', name: 'Amalfi Coast', city: 'Positano', country: 'Italy', lat: 40.63, lon: 14.48, region: 'Europe', code: 'NAP' },
-  { id: 'iceland', name: 'Reykjavik', city: 'Vik & Lagoon', country: 'Iceland', lat: 64.14, lon: -21.94, region: 'Expedition', code: 'KEF' },
-  { id: 'kyoto', name: 'Kyoto', city: 'Higashiyama', country: 'Japan', lat: 35.01, lon: 135.77, region: 'Asia', code: 'KIX' },
-  { id: 'maldives', name: 'Maldives', city: 'Baa Atoll', country: 'Maldives', lat: 5.11, lon: 73.07, region: 'Islands', code: 'MLE' },
-  { id: 'marrakech', name: 'Marrakech', city: 'Atlas & Sahara', country: 'Morocco', lat: 31.63, lon: -7.98, region: 'Expedition', code: 'RAK' },
-  { id: 'patagonia', name: 'Patagonia', city: 'Torres del Paine', country: 'Chile', lat: -50.94, lon: -73.40, region: 'Expedition', code: 'PNT' },
-  { id: 'newyork', name: 'New York', city: 'Manhattan Hub', country: 'USA', lat: 40.71, lon: -74.01, region: 'Hub', code: 'JFK' },
-  { id: 'dubai', name: 'Dubai', city: 'Skyline Hub', country: 'UAE', lat: 25.20, lon: 55.27, region: 'Hub', code: 'DXB' }
+  { id: 'bali', name: 'Bali', city: 'Bali Island', country: 'Indonesia', lat: -8.41, lon: 115.19, region: 'Southeast Asia', code: 'DPS' },
+  { id: 'dubai', name: 'Dubai', city: 'Dubai', country: 'UAE', lat: 25.20, lon: 55.27, region: 'Middle East', code: 'DXB' },
+  { id: 'srilanka', name: 'Sri Lanka', city: 'Colombo & Hills', country: 'Sri Lanka', lat: 6.93, lon: 79.86, region: 'South Asia', code: 'CMB' },
+  { id: 'thailand', name: 'Thailand', city: 'Bangkok & Pattaya', country: 'Thailand', lat: 13.76, lon: 100.50, region: 'Southeast Asia', code: 'BKK' },
+  { id: 'vietnam', name: 'Vietnam', city: 'Vietnam', country: 'Vietnam', lat: 21.03, lon: 105.85, region: 'Southeast Asia', code: 'HAN' },
+  { id: 'nepal', name: 'Nepal', city: 'Himalayas', country: 'Nepal', lat: 27.72, lon: 85.32, region: 'South Asia', code: 'KTM' }
 ];
 
 export const FLIGHT_ROUTES = [
-  { id: 'r0', from: 'dubai', to: 'manali', duration: '4h 15m', distance: '2,290 km', aircraft: 'Himalayan Charter + SUV', price: '$690' },
-  { id: 'r1', from: 'newyork', to: 'iceland', duration: '5h 40m', distance: '4,210 km', aircraft: 'Dreamliner 787-9', price: '$1,480' },
-  { id: 'r2', from: 'iceland', to: 'zermatt', duration: '3h 35m', distance: '2,390 km', aircraft: 'Airbus A350', price: '$1,120' },
-  { id: 'r3', from: 'zermatt', to: 'amalfi', duration: '1h 35m', distance: '840 km', aircraft: 'Alpine Express + Jet', price: '$790' },
-  { id: 'r4', from: 'amalfi', to: 'santorini', duration: '1h 55m', distance: '1,090 km', aircraft: 'Private Charter', price: '$960' },
-  { id: 'r5', from: 'santorini', to: 'dubai', duration: '4h 15m', distance: '3,080 km', aircraft: 'Emirates First', price: '$1,840' },
-  { id: 'r6', from: 'dubai', to: 'maldives', duration: '4h 10m', distance: '3,040 km', aircraft: 'Seaplane Transfer', price: '$2,150' },
-  { id: 'r7', from: 'maldives', to: 'kyoto', duration: '9h 20m', distance: '7,410 km', aircraft: 'ANA Suite Class', price: '$2,890' },
-  { id: 'r8', from: 'newyork', to: 'patagonia', duration: '11h 15m', distance: '9,180 km', aircraft: 'Polar Charter', price: '$3,140' },
-  { id: 'r9', from: 'manali', to: 'kyoto', duration: '7h 45m', distance: '5,480 km', aircraft: 'Silk Sky Corridor', price: '$1,790' }
+  { id: 'r0', from: 'dubai', to: 'bali', duration: 'Custom Plan', distance: 'Dubai → Bali', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'r1', from: 'dubai', to: 'srilanka', duration: 'Custom Plan', distance: 'Dubai → Sri Lanka', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'r2', from: 'srilanka', to: 'thailand', duration: 'Custom Plan', distance: 'Sri Lanka → Thailand', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'r3', from: 'thailand', to: 'vietnam', duration: 'Custom Plan', distance: 'Thailand → Vietnam', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'r4', from: 'vietnam', to: 'nepal', duration: 'Custom Plan', distance: 'Vietnam → Nepal', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'r5', from: 'nepal', to: 'bali', duration: 'Custom Plan', distance: 'Nepal → Bali', aircraft: 'Tailored Travel Route', price: 'Enquire' }
 ];

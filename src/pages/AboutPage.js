@@ -45,8 +45,8 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
               </h1>
               <p className="lead text-ink mb-3">
                 At <strong>SUVVIHAR GLOBAL TOURS</strong>, we help you explore beautiful destinations
-                such as Bali, Thailand, Dubai, Vietnam, and Nepal with travel plans tailored to
-                your interests and needs.
+                such as Bali, Dubai, Sri Lanka, Thailand, Vietnam, and Nepal with travel plans
+                tailored to your interests and needs.
               </p>
               <p className="text-body-muted mb-3">
                 Whether you&apos;re planning a solo adventure, a family holiday, or a group tour,
@@ -76,17 +76,17 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
             <div className="col-lg-6">
               <div className="about-collage-card" style={{ height: '380px' }}>
                 <SmartImage
-                  src="/images/amalfi-coast.jpg"
-                  alt="SUVVIHAR GLOBAL TOURS coastal luxury voyage"
+                  src="/images/gallery/nepal/img1.jpeg"
+                  alt="SUVVIHAR GLOBAL TOURS Himalayan and international destinations"
                   priority
                   className="w-100 h-100 object-fit-cover"
                 />
                 <div className="story-media-caption">
                   <span className="eyebrow-pill eyebrow-pill-hero mb-2 align-self-start">
-                    Our Vision
+                    SUVVIHAR GLOBAL TOURS
                   </span>
                   <h2 className="h4 font-display fw-bold text-white mb-0">
-                    Turning Global Journeys Into Cinema Across 48+ Countries Worldwide
+                    Bali • Dubai • Sri Lanka • Thailand • Vietnam • Nepal
                   </h2>
                 </div>
               </div>
@@ -96,24 +96,26 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
       </section>
 
       {/* Animated Milestones */}
-      <section className="section-band-sm bg-surface-white">
-        <div className="container">
-          <div
-            ref={statsRef}
-            className={`row g-3 reveal-block ${statsVisible ? 'is-visible' : ''}`}
-          >
-            {STATS.map((s) => (
-              <CounterCard
-                key={s.id}
-                target={s.target}
-                suffix={s.suffix}
-                label={s.label}
-                start={statsVisible}
-              />
-            ))}
+      {STATS.length > 0 && (
+        <section className="section-band-sm bg-surface-white">
+          <div className="container">
+            <div
+              ref={statsRef}
+              className={`row g-3 reveal-block ${statsVisible ? 'is-visible' : ''}`}
+            >
+              {STATS.map((s) => (
+                <CounterCard
+                  key={s.id}
+                  target={s.target}
+                  suffix={s.suffix}
+                  label={s.label}
+                  start={statsVisible}
+                />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Our Services */}
       <section className="section-band bg-surface-soft">
@@ -126,7 +128,8 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
               Signature SUVVIHAR GLOBAL TOURS <em>Services</em>
             </h2>
             <p className="text-body-muted mb-0">
-              End-to-end itinerary design tailored around comfort, scenic routes, and cultural depth.
+              Tailored travel planning for solo adventures, family holidays, and group tours across
+              our six destinations.
             </p>
           </div>
 
