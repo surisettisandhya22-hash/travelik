@@ -6,21 +6,37 @@ import { Icon } from '../components/Icons';
 
 const GALLERY_DESTINATIONS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
 
+function normalizeGalleryCategory(cat) {
+  if (!cat || typeof cat !== 'string') return 'All';
+  const cleaned = cat.trim().toLowerCase();
+  if (cleaned === 'all') return 'All';
+  const match = GALLERY_DESTINATIONS.find(
+    (dest) => dest.toLowerCase() === cleaned || dest.toLowerCase().replace(/\s+/g, '') === cleaned
+  );
+  return match || 'All';
+}
+
 export default function GalleryPage({
   selectedCategory = 'All',
   onSelectCategory
 }) {
   const [heroRef, heroVisible] = useScrollReveal();
+  const [activeFilter, setActiveFilter] = useState(() => normalizeGalleryCategory(selectedCategory));
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const closeBtnRef = useRef(null);
   const touchStartXRef = useRef(null);
 
-  const visibleItems = GALLERY_ITEMS.filter(
-    (item) => selectedCategory === 'All' || item.category === selectedCategory
-  );
+  useEffect(() => {
+    setActiveFilter(normalizeGalleryCategory(selectedCategory));
+  }, [selectedCategory]);
 
-  const categoriesToRender =
-    selectedCategory === 'All' ? GALLERY_DESTINATIONS : [selectedCategory];
+  const isAllSelected = activeFilter.toLowerCase() === 'all';
+
+  const visibleItems = isAllSelected
+    ? GALLERY_ITEMS
+    : GALLERY_ITEMS.filter((item) => item.category === activeFilter);
+
+  const activeDestInfo = !isAllSelected ? DESTINATION_GALLERY_CONTENT[activeFilter] : null;
 
   const counts = {
     All: GALLERY_ITEMS.length,
@@ -34,7 +50,16 @@ export default function GalleryPage({
 
   useEffect(() => {
     setLightboxIdx(null);
-  }, [selectedCategory]);
+  }, [activeFilter]);
+
+  const handleFilterClick = (cat) => {
+    const nextFilter = normalizeGalleryCategory(cat);
+    setActiveFilter(nextFilter);
+    setLightboxIdx(null);
+    if (onSelectCategory) {
+      onSelectCategory(nextFilter);
+    }
+  };
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -86,6 +111,34 @@ export default function GalleryPage({
 
   const activePhoto = lightboxIdx !== null ? visibleItems[lightboxIdx] : null;
 
+  const renderPhotoCard = (item, globalIdx) => (
+    <div key={item.id} className="col-12 col-md-6 col-lg-4">
+      <figure
+        className="gallery-wide-card m-0"
+        data-cursor="VIEW"
+        role="button"
+        tabIndex={0}
+        onClick={() => setLightboxIdx(globalIdx)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') setLightboxIdx(globalIdx);
+        }}
+        aria-label={`Open ${item.title} in lightbox`}
+      >
+        <div className="gallery-wide-media">
+          <SmartImage
+            src={item.image}
+            alt={`${item.title} — ${item.category}`}
+            priority
+            className="gallery-wide-img img-shimmer"
+          />
+          <div className="gallery-wide-badge">
+            <span className="badge-light-pill">{item.category}</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  );
+
   return (
     <div className="page-transition-enter">
       {/* Gallery Hero Header */}
@@ -113,8 +166,9 @@ export default function GalleryPage({
                 <button
                   key={cat}
                   type="button"
-                  className={`filter-pill-btn ${selectedCategory === cat ? 'is-active' : ''}`}
-                  onClick={() => onSelectCategory(cat)}
+                  className={`filter-pill-btn ${activeFilter === cat ? 'is-active' : ''}`}
+                  aria-pressed={activeFilter === cat}
+                  onClick={() => handleFilterClick(cat)}
                 >
                   {cat} ({counts[cat]})
                 </button>
@@ -124,92 +178,62 @@ export default function GalleryPage({
         </div>
       </section>
 
-      {/* Uniform 4:3 Grid by Destination */}
+      {/* Uniform 4:3 Grid — Continuous 30-Image Grid for All, or Selected Destination Section */}
       <section className="section-band bg-surface-white">
         <div className="container">
-          {categoriesToRender.map((destName, groupIdx) => {
-            const items = visibleItems.filter((item) => item.category === destName);
-            const destInfo = DESTINATION_GALLERY_CONTENT[destName];
-            return (
-              <div
-                key={destName}
-                className={groupIdx < categoriesToRender.length - 1 ? 'mb-5' : ''}
-                aria-label={`${destName} Gallery Section`}
-              >
-                <div className="mb-4 pb-3 border-bottom">
-                  <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                    <span className="eyebrow-pill">{destName}</span>
-                    <span className="small text-body-muted">
-                      {items.length} {items.length === 1 ? 'Photograph' : 'Photographs'}
-                    </span>
-                  </div>
-
-                  {destInfo && (
-                    <div className="mt-2" style={{ maxWidth: '780px' }}>
-                      <h2 className="h3 font-display fw-bold text-ink mb-2">{destInfo.heading}</h2>
-                      {destInfo.paragraphs.map((para, pIdx) => (
-                        <p key={pIdx} className="text-body-muted mb-2">
-                          {para}
-                        </p>
-                      ))}
-                      {destInfo.secondaryBlocks?.map((block, bIdx) => (
-                        <div key={bIdx} className="mt-3">
-                          <h3 className="h5 font-display fw-bold text-ink mb-1">{block.heading}</h3>
-                          <p className="text-body-muted mb-2">{block.description}</p>
-                        </div>
-                      ))}
-                      {destInfo.mustVisitPlaces && (
-                        <div className="mt-2">
-                          <div className="fw-bold text-ink small mb-1">
-                            {destInfo.mustVisitHeading}
-                          </div>
-                          <ul className="d-flex flex-wrap gap-3 list-unstyled mb-0">
-                            {destInfo.mustVisitPlaces.map((place) => (
-                              <li key={place} className="route-stop-chip">
-                                {place}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
-                  )}
+          {isAllSelected ? (
+            <div className="row g-4" aria-label="All Gallery Photos Grid">
+              {visibleItems.map((item, idx) => renderPhotoCard(item, idx))}
+            </div>
+          ) : (
+            <div aria-label={`${activeFilter} Gallery Section`}>
+              <div className="mb-4 pb-3 border-bottom">
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <span className="eyebrow-pill">{activeFilter}</span>
+                  <span className="small text-body-muted">
+                    {visibleItems.length} {visibleItems.length === 1 ? 'Photograph' : 'Photographs'}
+                  </span>
                 </div>
 
-                <div className="row g-4">
-                  {items.map((item) => {
-                    const globalIdx = visibleItems.findIndex((v) => v.id === item.id);
-                    return (
-                      <div key={item.id} className="col-12 col-md-6 col-lg-4">
-                        <figure
-                          className="gallery-wide-card m-0"
-                          data-cursor="VIEW"
-                          role="button"
-                          tabIndex={0}
-                          onClick={() => setLightboxIdx(globalIdx)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') setLightboxIdx(globalIdx);
-                          }}
-                          aria-label={`Open ${item.title} in lightbox`}
-                        >
-                          <div className="gallery-wide-media">
-                            <SmartImage
-                              src={item.image}
-                              alt={`${item.title} — ${item.category}`}
-                              className="gallery-wide-img img-shimmer"
-                            />
-                            <div className="gallery-wide-badge">
-                              <span className="badge-light-pill">{item.category}</span>
-                            </div>
-                          </div>
-                        </figure>
+                {activeDestInfo && (
+                  <div className="mt-2" style={{ maxWidth: '780px' }}>
+                    <h2 className="h3 font-display fw-bold text-ink mb-2">
+                      {activeDestInfo.heading}
+                    </h2>
+                    {activeDestInfo.paragraphs.map((para, pIdx) => (
+                      <p key={pIdx} className="text-body-muted mb-2">
+                        {para}
+                      </p>
+                    ))}
+                    {activeDestInfo.secondaryBlocks?.map((block, bIdx) => (
+                      <div key={bIdx} className="mt-3">
+                        <h3 className="h5 font-display fw-bold text-ink mb-1">{block.heading}</h3>
+                        <p className="text-body-muted mb-2">{block.description}</p>
                       </div>
-                    );
-                  })}
-                </div>
+                    ))}
+                    {activeDestInfo.mustVisitPlaces && (
+                      <div className="mt-2">
+                        <div className="fw-bold text-ink small mb-1">
+                          {activeDestInfo.mustVisitHeading}
+                        </div>
+                        <ul className="d-flex flex-wrap gap-3 list-unstyled mb-0">
+                          {activeDestInfo.mustVisitPlaces.map((place) => (
+                            <li key={place} className="route-stop-chip">
+                              {place}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
-            );
-          })}
+
+              <div className="row g-4">
+                {visibleItems.map((item, idx) => renderPhotoCard(item, idx))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

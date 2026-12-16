@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
  * Attaches an IntersectionObserver to reveal elements with smooth CSS transitions
  * once they enter the viewport. Respects prefers-reduced-motion.
  */
-export function useScrollReveal({ threshold = 0.14, rootMargin = '0px 0px -40px 0px' } = {}) {
+export function useScrollReveal({ threshold = 0.02, rootMargin = '0px 0px -10px 0px' } = {}) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -22,6 +22,19 @@ export function useScrollReveal({ threshold = 0.14, rootMargin = '0px 0px -40px 
       return;
     }
 
+    const checkInViewport = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.05 && rect.bottom > -20) {
+        setIsVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkInViewport()) {
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -35,7 +48,11 @@ export function useScrollReveal({ threshold = 0.14, rootMargin = '0px 0px -40px 
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener('scroll', checkInViewport, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', checkInViewport);
+    };
   }, [threshold, rootMargin]);
 
   return [ref, isVisible];

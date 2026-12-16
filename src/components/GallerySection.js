@@ -1,34 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { DESTINATION_GALLERY_CONTENT, GALLERY_ITEMS } from '../data/travelData';
+import { GALLERY_ITEMS } from '../data/travelData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SmartImage from './SmartImage';
 import { Icon } from './Icons';
 
-const CATEGORIES = ['All', 'Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
+const PREVIEW_IMAGE_IDS = ['ba-2', 'du-1', 'sl-1', 'th-1', 'vn-1', 'np-1'];
 
-export default function GallerySection() {
+export default function GallerySection({ onViewAllGallery }) {
   const [sectionRef, isVisible] = useScrollReveal();
-  const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const closeBtnRef = useRef(null);
   const touchStartXRef = useRef(null);
 
-  const visibleItems = GALLERY_ITEMS.filter(
-    (item) => activeCategory === 'All' || item.category === activeCategory
-  );
-
-  const categoryCounts = {
-    All: GALLERY_ITEMS.length,
-    Bali: GALLERY_ITEMS.filter((i) => i.category === 'Bali').length,
-    Dubai: GALLERY_ITEMS.filter((i) => i.category === 'Dubai').length,
-    'Sri Lanka': GALLERY_ITEMS.filter((i) => i.category === 'Sri Lanka').length,
-    Thailand: GALLERY_ITEMS.filter((i) => i.category === 'Thailand').length,
-    Vietnam: GALLERY_ITEMS.filter((i) => i.category === 'Vietnam').length,
-    Nepal: GALLERY_ITEMS.filter((i) => i.category === 'Nepal').length
-  };
-
-  const activeDestContent =
-    activeCategory !== 'All' ? DESTINATION_GALLERY_CONTENT[activeCategory] : null;
+  const visibleItems = PREVIEW_IMAGE_IDS.map((id) =>
+    GALLERY_ITEMS.find((item) => item.id === id)
+  ).filter(Boolean);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -84,71 +70,32 @@ export default function GallerySection() {
   const activePhoto = lightboxIdx !== null ? visibleItems[lightboxIdx] : null;
 
   return (
-    <section id="gallery" className="section-band bg-surface-white">
+    <section id="gallery" className="section-band bg-surface-white" aria-label="Homepage Gallery Preview">
       <div className="container">
         <div
           ref={sectionRef}
           className={`row align-items-end mb-4 reveal-block ${isVisible ? 'is-visible' : ''}`}
         >
-          <div className="col-lg-6">
+          <div className="col-lg-8">
             <span className="eyebrow-pill mb-2">
               <Icon name="sun" size={13} /> Real Traveler Photography
             </span>
             <h2 className="section-heading mb-2">
               Travel <em>Photo Gallery</em>
             </h2>
-            <p className="text-body-muted mb-0">
-              Explore curated photography across Bali, Dubai, Sri Lanka, Thailand, Vietnam, and
+            <p className="text-body-muted mb-0" style={{ maxWidth: '640px' }}>
+              A curated preview of highlights across Bali, Dubai, Sri Lanka, Thailand, Vietnam, and
               Nepal. Click any photograph to open the full-screen lightbox.
             </p>
           </div>
-          <div className="col-lg-6 d-flex flex-wrap justify-content-lg-end align-items-center gap-2 mt-3 mt-lg-0">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`filter-pill-btn ${activeCategory === cat ? 'is-active' : ''}`}
-                onClick={() => {
-                  setActiveCategory(cat);
-                  setLightboxIdx(null);
-                }}
-              >
-                {cat} ({categoryCounts[cat]})
-              </button>
-            ))}
+          <div className="col-lg-4 d-flex justify-content-lg-end mt-3 mt-lg-0">
+            <span className="route-stop-chip">
+              Previewing {visibleItems.length} of {GALLERY_ITEMS.length} Photos
+            </span>
           </div>
         </div>
 
-        {activeDestContent && (
-          <div className="mb-4 p-4 rounded-4 bg-light border" style={{ maxWidth: '860px' }}>
-            <h3 className="h4 font-display fw-bold text-ink mb-2">{activeDestContent.heading}</h3>
-            {activeDestContent.paragraphs.map((para, idx) => (
-              <p key={idx} className="small text-body-muted mb-2">
-                {para}
-              </p>
-            ))}
-            {activeDestContent.secondaryBlocks?.map((block, bIdx) => (
-              <div key={bIdx} className="mt-3">
-                <h4 className="h5 font-display fw-bold text-ink mb-1">{block.heading}</h4>
-                <p className="small text-body-muted mb-2">{block.description}</p>
-              </div>
-            ))}
-            {activeDestContent.mustVisitPlaces && (
-              <div className="mt-2">
-                <span className="small fw-bold text-ink me-2">
-                  {activeDestContent.mustVisitHeading}
-                </span>
-                {activeDestContent.mustVisitPlaces.map((place) => (
-                  <span key={place} className="route-stop-chip me-2">
-                    {place}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Responsive Uniform 4:3 Grid */}
+        {/* Responsive 6-Image Preview Uniform 4:3 Grid */}
         <div className="row g-4">
           {visibleItems.map((item, idx) => (
             <div key={item.id} className="col-12 col-md-6 col-lg-4">
@@ -176,6 +123,16 @@ export default function GallerySection() {
               </figure>
             </div>
           ))}
+        </div>
+
+        <div className="text-center mt-4 pt-2">
+          <button
+            type="button"
+            className="btn-brand px-4 py-2"
+            onClick={() => onViewAllGallery && onViewAllGallery()}
+          >
+            See More Photos <Icon name="arrow-right" size={16} />
+          </button>
         </div>
       </div>
 

@@ -208,9 +208,9 @@ export default function Footer({ onNavigate, onSelectGalleryDestination, onOpenB
             <div className="row g-2">
               {HUB_CLOCKS.map((hub) => (
                 <div key={hub.city} className="col-6">
-                  <div className="p-2 px-3 rounded-3 bg-white border d-flex justify-content-between align-items-center">
-                    <span className="small fw-medium text-ink">{hub.city}</span>
-                    <span className="small text-teal-accent fw-bold">
+                  <div className="p-2 px-2 px-sm-3 rounded-3 bg-white border d-flex justify-content-between align-items-center gap-1">
+                    <span className="small fw-medium text-ink text-truncate">{hub.city}</span>
+                    <span className="small text-teal-accent fw-bold flex-shrink-0">
                       {times[hub.city] || '12:00'}
                     </span>
                   </div>

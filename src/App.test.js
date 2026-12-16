@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 import TripsStatusBoard from './components/TripsStatusBoard';
@@ -37,7 +39,7 @@ beforeEach(() => {
 });
 
 describe('Image assets & format verification', () => {
-  test('uses only PNG/JPG/JPEG formats, client-approved destinations only (6 destinations + 44 gallery images), and empty unconfirmed trip/offer/package lists', () => {
+  test('uses only PNG/JPG/JPEG formats, client-approved destinations only (6 destinations x 5 = 30 gallery images existing on disk), and empty unconfirmed trip/offer/package lists', () => {
     const allMedia = [
       ...DESTINATIONS.map((d) => d.image),
       ...EXPERIENCES.map((e) => e.image),
@@ -46,6 +48,8 @@ describe('Image assets & format verification', () => {
 
     allMedia.forEach((src) => {
       expect(src).toMatch(/^\/images\/.+\.(png|jpg|jpeg)$/i);
+      const diskPath = path.join(process.cwd(), 'public', src.replace(/^\//, ''));
+      expect(fs.existsSync(diskPath)).toBe(true);
     });
 
     expect(DESTINATIONS.map((d) => d.name)).toEqual([
@@ -67,14 +71,14 @@ describe('Image assets & format verification', () => {
     expect(TOUR_PACKAGES).toEqual([]);
     expect(FAQ_ITEMS.some((f) => /Manali/i.test(f.question + f.answer))).toBe(false);
 
-    expect(GALLERY_ITEMS).toHaveLength(44);
-    expect(new Set(GALLERY_ITEMS.map((g) => g.image)).size).toBe(44);
-    expect(GALLERY_ITEMS.filter((g) => g.category === 'Bali')).toHaveLength(10);
-    expect(GALLERY_ITEMS.filter((g) => g.category === 'Dubai')).toHaveLength(8);
-    expect(GALLERY_ITEMS.filter((g) => g.category === 'Sri Lanka')).toHaveLength(7);
-    expect(GALLERY_ITEMS.filter((g) => g.category === 'Thailand')).toHaveLength(6);
-    expect(GALLERY_ITEMS.filter((g) => g.category === 'Vietnam')).toHaveLength(7);
-    expect(GALLERY_ITEMS.filter((g) => g.category === 'Nepal')).toHaveLength(6);
+    expect(GALLERY_ITEMS).toHaveLength(30);
+    expect(new Set(GALLERY_ITEMS.map((g) => g.image)).size).toBe(30);
+    expect(GALLERY_ITEMS.filter((g) => g.category === 'Bali')).toHaveLength(5);
+    expect(GALLERY_ITEMS.filter((g) => g.category === 'Dubai')).toHaveLength(5);
+    expect(GALLERY_ITEMS.filter((g) => g.category === 'Sri Lanka')).toHaveLength(5);
+    expect(GALLERY_ITEMS.filter((g) => g.category === 'Thailand')).toHaveLength(5);
+    expect(GALLERY_ITEMS.filter((g) => g.category === 'Vietnam')).toHaveLength(5);
+    expect(GALLERY_ITEMS.filter((g) => g.category === 'Nepal')).toHaveLength(5);
   });
 });
 
@@ -196,7 +200,7 @@ describe('Automatic trip status & countdown transitions', () => {
   test('UpcomingTripsStrip renders unconfirmed placeholder safely, runs live 4-unit countdown when confirmed, and displays BOOKING CLOSED at zero', () => {
     jest.useFakeTimers();
 
-    // 1. Default unconfirmed UPCOMING_TRIP renders placeholder without fabricated live countdown
+    // 1. Default UPCOMING_TRIP renders explicit demo preview numbers (no fabricated closing date / no active timer)
     const { container, rerender } = render(<UpcomingTripsStrip />);
     const placeholderBanner = container.querySelector('.upcoming-banner-inner');
     expect(container.querySelector('.upcoming-banner-wrapper')).toBeInTheDocument();
@@ -210,13 +214,33 @@ describe('Automatic trip status & countdown transitions', () => {
     expect(
       within(placeholderBanner).getByText(/Your next journey starts with Suvihar Global Tours/i)
     ).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText(/CLOSING DATE TO BE ANNOUNCED/i)).toBeInTheDocument();
+    expect(within(placeholderBanner).getByText(/DEMO PREVIEW/i)).toBeInTheDocument();
     expect(within(placeholderBanner).queryByRole('timer')).not.toBeInTheDocument();
-    expect(within(placeholderBanner).getAllByText('--')).toHaveLength(4);
+    expect(within(placeholderBanner).getByText('27')).toBeInTheDocument();
+    expect(within(placeholderBanner).getByText('12')).toBeInTheDocument();
+    expect(within(placeholderBanner).getByText('45')).toBeInTheDocument();
+    expect(within(placeholderBanner).getByText('30')).toBeInTheDocument();
     expect(within(placeholderBanner).getByText('DAYS')).toBeInTheDocument();
     expect(within(placeholderBanner).getByText('HOURS')).toBeInTheDocument();
     expect(within(placeholderBanner).getByText('MINUTES')).toBeInTheDocument();
     expect(within(placeholderBanner).getByText('SECONDS')).toBeInTheDocument();
+
+    // Unconfirmed trip without demoCountdown still falls back safely to '--'
+    rerender(
+      <UpcomingTripsStrip
+        key="unconfirmed-no-demo"
+        trip={{
+          isConfirmed: false,
+          badge: 'UPCOMING TRIP',
+          destination: 'Bali',
+          bookingClosingDate: null,
+          bookingClosingTime: null
+        }}
+      />
+    );
+    const fallbackBanner = container.querySelector('.upcoming-banner-inner');
+    expect(within(fallbackBanner).getByText(/CLOSING DATE TO BE ANNOUNCED/i)).toBeInTheDocument();
+    expect(within(fallbackBanner).getAllByText('--')).toHaveLength(4);
 
     // 2. Confirmed trip fixture -> 15 DAYS | 08 HOURS | 42 MINUTES | 36 SECONDS live countdown
     jest.setSystemTime(new Date('2026-12-06T15:17:23+05:30'));
@@ -325,24 +349,104 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
       'Nepal'
     ]);
 
-    // Click main Gallery link -> opens separate Travel Gallery page with all 6 destinations & uniform 4:3 grid
+    // Homepage Gallery Preview renders exactly 6 unique curated images (1 per destination) + "See More Photos" CTA
+    const homeGallerySection = screen.getByLabelText(/Homepage Gallery Preview/i);
+    const homePreviewImgs = homeGallerySection.querySelectorAll('.gallery-wide-img');
+    expect(homePreviewImgs).toHaveLength(6);
+    expect(
+      new Set(Array.from(homePreviewImgs).map((img) => img.getAttribute('src'))).size
+    ).toBe(6);
+    const previewCategories = Array.from(
+      homeGallerySection.querySelectorAll('.badge-light-pill')
+    ).map((b) => b.textContent.trim());
+    expect(previewCategories).toEqual([
+      'Bali',
+      'Dubai',
+      'Sri Lanka',
+      'Thailand',
+      'Vietnam',
+      'Nepal'
+    ]);
+
+    // Homepage preview Lightbox opens, cycles Next, and closes
+    fireEvent.click(
+      within(homeGallerySection).getByRole('button', {
+        name: /Open Bali Gallery Photo 2 in lightbox/i
+      })
+    );
+    const homeLightbox = screen.getByRole('dialog', { name: /Gallery Lightbox/i });
+    expect(within(homeLightbox).getByText(/1 \/ 6/i)).toBeInTheDocument();
+    fireEvent.click(within(homeLightbox).getByRole('button', { name: /Next photo/i }));
+    expect(within(homeLightbox).getByText(/2 \/ 6/i)).toBeInTheDocument();
+    fireEvent.click(within(homeLightbox).getByRole('button', { name: /Close lightbox/i }));
+
+    const seeMoreBtn = within(homeGallerySection).getByRole('button', {
+      name: /See More Photos/i
+    });
+    expect(seeMoreBtn).toBeInTheDocument();
+
+    // Clicking "See More Photos" navigates to full Travel Gallery with All (30) selected
+    fireEvent.click(seeMoreBtn);
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Travel Gallery/i }, { timeout: 4000 })
+    ).toBeInTheDocument();
+
+    const allFilterBtn = screen.getByRole('button', { name: 'All (30)' });
+    expect(allFilterBtn).toHaveClass('is-active');
+    expect(screen.getByRole('button', { name: 'Bali (5)' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dubai (5)' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sri Lanka (5)' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Thailand (5)' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Vietnam (5)' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Nepal (5)' })).toBeInTheDocument();
+    expect(document.querySelectorAll('.gallery-wide-img')).toHaveLength(30);
+
+    // Switching all 6 destination filters repeatedly works cleanly & shows only that destination's 5 photos
+    for (const dest of ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal']) {
+      fireEvent.click(screen.getByRole('button', { name: `${dest} (5)` }));
+      const activeSection = await screen.findByLabelText(`${dest} Gallery Section`);
+      expect(activeSection.querySelectorAll('.gallery-wide-img')).toHaveLength(5);
+      expect(document.querySelectorAll('.gallery-wide-img')).toHaveLength(5);
+    }
+
+    // Clicking "All (30)" after filtering restores all 30 images immediately
+    fireEvent.click(screen.getByRole('button', { name: 'All (30)' }));
+    expect(screen.getByRole('button', { name: 'All (30)' })).toHaveClass('is-active');
+    expect(document.querySelectorAll('.gallery-wide-img')).toHaveLength(30);
+    fireEvent.click(screen.getByRole('button', { name: 'Bali (5)' }));
+    expect(document.querySelectorAll('.gallery-wide-img')).toHaveLength(5);
+    fireEvent.click(screen.getByRole('button', { name: 'All (30)' }));
+    expect(document.querySelectorAll('.gallery-wide-img')).toHaveLength(30);
+
+    // Navigate Home cleanly (leaving active destination reset) and verify See More Photos opens All (30)
+    fireEvent.click(within(nav).getByRole('link', { name: /^Home$/i }));
+    const backHomeGallery = await screen.findByLabelText(/Homepage Gallery Preview/i);
+    expect(backHomeGallery.querySelectorAll('.gallery-wide-img')).toHaveLength(6);
+
+    fireEvent.click(within(backHomeGallery).getByRole('button', { name: /See More Photos/i }));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Travel Gallery/i }, { timeout: 4000 })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'All (30)' })).toHaveClass('is-active');
+    expect(document.querySelectorAll('.gallery-wide-img')).toHaveLength(30);
+
+    // Click main Gallery link in navbar -> opens separate Travel Gallery page in All (30) continuous grid without separate destination section headings
     fireEvent.click(within(nav).getByRole('link', { name: /^Gallery$/i }));
     expect(
       await screen.findByRole('heading', { level: 1, name: /Travel Gallery/i }, { timeout: 4000 })
     ).toBeInTheDocument();
-    const baliSection = screen.getByLabelText(/Bali Gallery Section/i);
-    const dubaiSection = screen.getByLabelText(/Dubai Gallery Section/i);
-    const sriLankaSection = screen.getByLabelText(/Sri Lanka Gallery Section/i);
-    const thailandSection = screen.getByLabelText(/Thailand Gallery Section/i);
-    const vietnamSection = screen.getByLabelText(/Vietnam Gallery Section/i);
-    const nepalSection = screen.getByLabelText(/Nepal Gallery Section/i);
-    expect(baliSection).toBeInTheDocument();
-    expect(dubaiSection).toBeInTheDocument();
-    expect(sriLankaSection).toBeInTheDocument();
-    expect(thailandSection).toBeInTheDocument();
-    expect(vietnamSection).toBeInTheDocument();
-    expect(nepalSection).toBeInTheDocument();
 
+    const allGrid = screen.getByLabelText(/All Gallery Photos Grid/i);
+    expect(allGrid).toBeInTheDocument();
+    expect(allGrid.querySelectorAll('.col-12.col-md-6.col-lg-4')).toHaveLength(30);
+    expect(allGrid.querySelectorAll('.gallery-wide-img')).toHaveLength(30);
+    expect(allGrid.querySelector('.gallery-masonry')).toBeNull();
+    expect(screen.queryByLabelText(/Bali Gallery Section/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/Dubai Gallery Section/i)).not.toBeInTheDocument();
+
+    // Check individual destination filters show their section headings, approved copy, and 5 cards
+    fireEvent.click(screen.getByRole('button', { name: 'Bali (5)' }));
+    const baliSection = await screen.findByLabelText(/Bali Gallery Section/i);
     expect(
       within(baliSection).getByRole('heading', { name: /Experience the Beauty of Bali/i })
     ).toBeInTheDocument();
@@ -351,12 +455,10 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
         /Wake up in Bali with no alarm, no emails, just beautiful rice fields and a delicious breakfast\./i
       )
     ).toBeInTheDocument();
-    expect(
-      within(dubaiSection).getByRole('heading', { name: /Make Your Dubai Holiday Special/i })
-    ).toBeInTheDocument();
-    expect(
-      within(sriLankaSection).getByRole('heading', { name: /Discover the Beauty of Sri Lanka/i })
-    ).toBeInTheDocument();
+    expect(baliSection.querySelectorAll('.gallery-wide-img')).toHaveLength(5);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Thailand (5)' }));
+    const thailandSection = await screen.findByLabelText(/Thailand Gallery Section/i);
     expect(
       within(thailandSection).getByRole('heading', {
         name: /THAILAND – WHERE EVERY MOMENT FEELS EXTRAORDINARY/i
@@ -364,12 +466,17 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
     ).toBeInTheDocument();
     expect(within(thailandSection).getByText('Bangkok')).toBeInTheDocument();
     expect(within(thailandSection).getByText('Pattaya')).toBeInTheDocument();
-    expect(
-      within(vietnamSection).getByRole('heading', { name: /Discover the Beauty of Vietnam/i })
-    ).toBeInTheDocument();
+    expect(thailandSection.querySelectorAll('.gallery-wide-img')).toHaveLength(5);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Vietnam (5)' }));
+    const vietnamSection = await screen.findByLabelText(/Vietnam Gallery Section/i);
     expect(
       within(vietnamSection).getByText(/4-star hotel accommodation, transfers and travel arrangements/i)
     ).toBeInTheDocument();
+    expect(vietnamSection.querySelectorAll('.gallery-wide-img')).toHaveLength(5);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Nepal (5)' }));
+    const nepalSection = await screen.findByLabelText(/Nepal Gallery Section/i);
     expect(
       within(nepalSection).getByRole('heading', { name: /Discover Nepal – Where Nature Meets Culture/i })
     ).toBeInTheDocument();
@@ -378,21 +485,12 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
         name: /NEPAL – EXPERIENCE THE MAGIC OF THE HIMALAYAS/i
       })
     ).toBeInTheDocument();
-    expect(
-      within(nepalSection).getByText(
-        /Discover the charm of Nepal, a land of towering mountains, peaceful landscapes and timeless traditions\./i
-      )
-    ).toBeInTheDocument();
+    expect(nepalSection.querySelectorAll('.gallery-wide-img')).toHaveLength(5);
 
-    expect(baliSection.querySelectorAll('.col-12.col-md-6.col-lg-4')).toHaveLength(10);
-    expect(baliSection.querySelectorAll('.gallery-wide-img')).toHaveLength(10);
-    expect(dubaiSection.querySelectorAll('.col-12.col-md-6.col-lg-4')).toHaveLength(8);
-    expect(dubaiSection.querySelectorAll('.gallery-wide-img')).toHaveLength(8);
-    expect(vietnamSection.querySelectorAll('.col-12.col-md-6.col-lg-4')).toHaveLength(7);
-    expect(vietnamSection.querySelectorAll('.gallery-wide-img')).toHaveLength(7);
-    expect(nepalSection.querySelectorAll('.col-12.col-md-6.col-lg-4')).toHaveLength(6);
-    expect(nepalSection.querySelectorAll('.gallery-wide-img')).toHaveLength(6);
-    expect(dubaiSection.querySelector('.gallery-masonry')).toBeNull();
+    // Clicking All (30) restores the single continuous 30-image grid
+    fireEvent.click(screen.getByRole('button', { name: 'All (30)' }));
+    expect(screen.getByLabelText(/All Gallery Photos Grid/i).querySelectorAll('.gallery-wide-img')).toHaveLength(30);
+    expect(screen.queryByLabelText(/Nepal Gallery Section/i)).not.toBeInTheDocument();
 
     // Click Sri Lanka in dropdown -> filters Gallery page to Sri Lanka images & test Lightbox
     fireEvent.click(within(dropdownMenu).getByRole('link', { name: /Sri Lanka/i }));
@@ -405,9 +503,9 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
       screen.getByRole('button', { name: /Open Sri Lanka Gallery Photo 1 in lightbox/i })
     );
     const lightbox = screen.getByRole('dialog', { name: /Gallery Lightbox/i });
-    expect(within(lightbox).getByText(/1 \/ 7/i)).toBeInTheDocument();
+    expect(within(lightbox).getByText(/1 \/ 5/i)).toBeInTheDocument();
     fireEvent.click(within(lightbox).getByRole('button', { name: /Next photo/i }));
-    expect(within(lightbox).getByText(/2 \/ 7/i)).toBeInTheDocument();
+    expect(within(lightbox).getByText(/2 \/ 5/i)).toBeInTheDocument();
     fireEvent.click(within(lightbox).getByRole('button', { name: /Close lightbox/i }));
 
     // Trips page renders the 6 client destinations without unconfirmed scheduled trips or demo packages
@@ -508,13 +606,14 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
       fireEvent.click(screen.getByRole('button', { name: /Scenic Train Window/i }));
       expect(screen.getByText(/SCENIC RAIL PASSAGE/i)).toBeInTheDocument();
 
-      // 4. Booking Modal (Plan Journey & Saved empty-state)
-      fireEvent.click(screen.getByRole('button', { name: /Plan Journey/i }));
+      // 4. Booking Modal (opened via existing CTA) & Navbar has no "Plan Journey" button
+      const nav = screen.getByRole('navigation');
+      expect(within(nav).queryByRole('button', { name: /Plan Journey/i })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /Plan a Custom Trip/i }));
       expect(screen.getByRole('dialog', { name: /Concierge booking planner/i })).toBeInTheDocument();
       fireEvent.click(screen.getByRole('button', { name: /Close modal/i }));
 
       // 5. About page + SEO title + zero removed destination claims
-      const nav = screen.getByRole('navigation');
       fireEvent.click(within(nav).getByRole('link', { name: /^About$/i }));
       expect(
         await screen.findByRole('heading', { level: 1, name: /About Us/i }, { timeout: 4000 })

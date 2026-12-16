@@ -65,7 +65,7 @@ export default function DestinationModal({
         </button>
 
         {/* Hero Banner */}
-        <div className="position-relative" style={{ height: '250px' }}>
+        <div className="position-relative modal-dest-hero">
           <SmartImage
             src={destination.image}
             alt={destination.name}
@@ -73,7 +73,7 @@ export default function DestinationModal({
             className="w-100 h-100 object-fit-cover"
           />
           <div
-            className="position-absolute inset-0 d-flex flex-column justify-content-end p-4"
+            className="position-absolute inset-0 d-flex flex-column justify-content-end p-3 p-sm-4 pe-5"
             style={{
               background:
                 'linear-gradient(180deg, rgba(16,42,67,0.12) 0%, rgba(16,42,67,0.88) 100%)'
@@ -92,7 +92,7 @@ export default function DestinationModal({
         </div>
 
         {/* Body */}
-        <div className="p-4 p-md-5">
+        <div className="p-3 p-sm-4 p-md-5">
           {destination.heading && (
             <h3 className="h4 font-display fw-bold text-ink mb-3">{destination.heading}</h3>
           )}

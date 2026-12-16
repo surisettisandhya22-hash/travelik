@@ -369,7 +369,7 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
               )}
             </div>
 
-            <div className="col-6 col-md-3 col-lg-2">
+            <div className="col-6 col-md-4 col-lg-2">
               <div className="search-field-box">
                 <label htmlFor="heroSearchDate" className="search-field-label">
                   <Icon name="calendar" size={12} /> Window
@@ -387,7 +387,7 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
               </div>
             </div>
 
-            <div className="col-6 col-md-3 col-lg-3">
+            <div className="col-6 col-md-4 col-lg-3">
               <div className="search-field-box">
                 <label htmlFor="heroSearchStyle" className="search-field-label">
                   <Icon name="compass" size={12} /> Experience Style
@@ -409,7 +409,7 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
               </div>
             </div>
 
-            <div className="col-6 col-md-4 col-lg-2">
+            <div className="col-12 col-sm-6 col-md-4 col-lg-2">
               <div className="search-field-box">
                 <span className="search-field-label">
                   <Icon name="users" size={12} /> Travelers
@@ -438,7 +438,7 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
               </div>
             </div>
 
-            <div className="col-6 col-md-8 col-lg-2 d-grid">
+            <div className="col-12 col-sm-6 col-md-12 col-lg-2 d-grid">
               <button type="submit" className="btn-brand py-2">
                 <Icon name="search" size={16} /> Find Routes
               </button>

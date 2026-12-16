@@ -24,7 +24,8 @@ export default function HomePage({
   onChangeWindowId,
   onPreviewInWindow,
   onOpenBooking,
-  onNavigate
+  onNavigate,
+  onSelectGalleryDestination
 }) {
   return (
     <div className="page-transition-enter">
@@ -72,8 +73,12 @@ export default function HomePage({
         onSelectDestination={onSelectDestination}
       />
 
-      {/* Curated Photo Gallery + Lightbox */}
-      <GallerySection />
+      {/* Curated 6-Image Photo Gallery Preview + Lightbox */}
+      <GallerySection
+        onViewAllGallery={() =>
+          onSelectGalleryDestination ? onSelectGalleryDestination('All') : onNavigate('gallery')
+        }
+      />
 
       {/* Featured Travel Experiences & Testimonials */}
       <ExperiencesAboutSection onOpenBooking={onOpenBooking} compactAbout />

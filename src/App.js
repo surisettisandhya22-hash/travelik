@@ -162,6 +162,8 @@ export default function App() {
   const transitionToPage = useCallback(
     (nextPage, nextHash) => {
       if (nextPage === currentPage) {
+        if (navTimerRef.current) clearTimeout(navTimerRef.current);
+        setPageVeil(false);
         if (window.location.hash !== nextHash) {
           window.history.pushState(null, '', nextHash);
         }
@@ -198,9 +200,7 @@ export default function App() {
   const handleNavigate = useCallback(
     (pageId) => {
       const next = VALID_PAGES.includes(pageId) ? pageId : 'home';
-      if (next === 'gallery') {
-        setGalleryCategory('All');
-      }
+      setGalleryCategory('All');
       transitionToPage(next, `#${next}`);
     },
     [transitionToPage]
@@ -293,7 +293,6 @@ export default function App() {
         onChangeCurrency={setCurrency}
         savedCount={savedIds.length}
         onOpenSaved={handleOpenSaved}
-        onOpenBooking={handleOpenBooking}
       />
 
       <main key={currentPage}>
@@ -316,6 +315,7 @@ export default function App() {
             onPreviewInWindow={handlePreviewInWindow}
             onOpenBooking={handleOpenBooking}
             onNavigate={handleNavigate}
+            onSelectGalleryDestination={handleSelectGalleryDestination}
           />
         )}
 

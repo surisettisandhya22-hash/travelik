@@ -24,6 +24,11 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
   const hasConfirmedCountdown = Boolean(
     trip && hasClosingDateInput && Number.isFinite(closingMs)
   );
+  const hasDemoCountdown = Boolean(
+    !hasConfirmedCountdown &&
+      safeTrip.demoCountdown &&
+      typeof safeTrip.demoCountdown === 'object'
+  );
   const timeLeft = hasConfirmedCountdown
     ? getCountdownParts(closingMs, nowMs)
     : { totalMs: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
@@ -43,35 +48,44 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
   if (!trip) return null;
 
   const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+  const formatUnitValue = (unitKey) => {
+    if (hasConfirmedCountdown) return pad(timeLeft[unitKey]);
+    if (hasDemoCountdown && Number.isFinite(safeTrip.demoCountdown[unitKey])) {
+      return pad(safeTrip.demoCountdown[unitKey]);
+    }
+    return '--';
+  };
 
   const countdownUnits = [
     {
       key: 'days',
-      value: hasConfirmedCountdown ? pad(timeLeft.days) : '--',
+      value: formatUnitValue('days'),
       label: 'DAYS'
     },
     {
       key: 'hours',
-      value: hasConfirmedCountdown ? pad(timeLeft.hours) : '--',
+      value: formatUnitValue('hours'),
       label: 'HOURS'
     },
     {
       key: 'minutes',
-      value: hasConfirmedCountdown ? pad(timeLeft.minutes) : '--',
+      value: formatUnitValue('minutes'),
       label: 'MINUTES'
     },
     {
       key: 'seconds',
-      value: hasConfirmedCountdown ? pad(timeLeft.seconds) : '--',
+      value: formatUnitValue('seconds'),
       label: 'SECONDS'
     }
   ];
 
-  const headingLabel = !hasConfirmedCountdown
-    ? 'CLOSING DATE TO BE ANNOUNCED'
-    : isOpen
-    ? 'BOOKING CLOSES IN'
-    : 'BOOKING CLOSED';
+  const headingLabel = hasConfirmedCountdown
+    ? isOpen
+      ? 'BOOKING CLOSES IN'
+      : 'BOOKING CLOSED'
+    : hasDemoCountdown
+    ? 'DEMO PREVIEW • CLOSING DATE TBA'
+    : 'CLOSING DATE TO BE ANNOUNCED';
 
   return (
     <section className="upcoming-banner-wrapper" aria-label="Upcoming Trips">
@@ -195,6 +209,8 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
                 aria-label={
                   isOpen
                     ? `Booking closing countdown for ${destinationName}`
+                    : hasDemoCountdown
+                    ? `Demo preview countdown for ${destinationName}`
                     : `Upcoming trip countdown for ${destinationName}`
                 }
               >

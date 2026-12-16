@@ -784,7 +784,7 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                 <Icon name="sparkles" size={16} className="text-coral-accent" />
               </div>
               <div className="row g-2 align-items-end">
-                <div className="col-5">
+                <div className="col-12 col-sm-5">
                   <label className="form-label small text-body-muted mb-1">From Hub</label>
                   <select
                     className="form-select form-select-sm"
@@ -798,7 +798,7 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                     ))}
                   </select>
                 </div>
-                <div className="col-5">
+                <div className="col-12 col-sm-5">
                   <label className="form-label small text-body-muted mb-1">To Destination</label>
                   <select
                     className="form-select form-select-sm"
@@ -812,7 +812,7 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                     ))}
                   </select>
                 </div>
-                <div className="col-2 d-grid">
+                <div className="col-12 col-sm-2 d-grid">
                   <button
                     type="submit"
                     className="btn-brand py-1 px-2"

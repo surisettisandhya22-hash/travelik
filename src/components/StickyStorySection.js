@@ -18,7 +18,7 @@ const CHAPTERS = [
     title: 'Make Your Dubai Holiday Special.',
     body: 'Enjoy stunning city views, beautiful beaches, desert experiences, and memorable attractions while SUVVIHAR GLOBAL TOURS coordinates your accommodation, transfers, and travel plans.',
     metric: 'Comfortable, Hassle-Free Coordination',
-    image: '/images/gallery/dubai/img8.jpeg'
+    image: '/images/gallery/dubai/img2.jpeg'
   },
   {
     id: 'ch3',

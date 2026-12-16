@@ -10,8 +10,7 @@ export default function Navbar({
   currency,
   onChangeCurrency,
   savedCount,
-  onOpenSaved,
-  onOpenBooking
+  onOpenSaved
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -244,16 +243,6 @@ export default function Navbar({
                 className={savedCount > 0 ? 'text-danger' : ''}
               />
               <span className="small">Saved ({savedCount})</span>
-            </button>
-            <button
-              type="button"
-              className="btn-brand py-2 px-4"
-              onClick={() => {
-                setMenuOpen(false);
-                onOpenBooking(null);
-              }}
-            >
-              Plan Journey
             </button>
           </div>
         </div>

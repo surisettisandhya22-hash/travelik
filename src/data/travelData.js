@@ -13,13 +13,21 @@ export const WHATSAPP_URL = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
 )}`;
 
 export const UPCOMING_TRIP = {
-  // PLACEHOLDER CONFIGURATION: Replace destination and set bookingClosingDate/bookingClosingTime + isConfirmed: true once confirmed by client
+  // CLIENT DEMO CONFIGURATION: Static demo preview numbers shown until the client confirms
+  // the actual booking closing date/time. Do not treat demoCountdown as a real deadline.
+  // To activate the live countdown later, set destination, bookingClosingDate, bookingClosingTime, and isConfirmed: true.
   isConfirmed: false,
   badge: 'UPCOMING TRIP',
   destination: 'Bali',
   tagline: 'Your next journey starts with Suvihar Global Tours',
   bookingClosingDate: null,
   bookingClosingTime: null,
+  demoCountdown: {
+    days: 27,
+    hours: 12,
+    minutes: 45,
+    seconds: 30
+  },
   whatsappUrl: WHATSAPP_URL
 };
 
@@ -54,7 +62,7 @@ export const DESTINATIONS = [
     region: 'Middle East',
     style: 'City & Desert',
     code: 'DXB',
-    image: '/images/gallery/dubai/img8.jpeg',
+    image: '/images/gallery/dubai/img2.jpeg',
     badge: 'Dubai',
     heading: 'Make Your Dubai Holiday Special',
     windowCaption: 'Make Your Dubai Holiday Special',
@@ -318,50 +326,36 @@ export const DESTINATION_GALLERY_CONTENT = {
 };
 
 export const GALLERY_ITEMS = [
-  { id: 'du-1', title: 'Dubai Gallery Photo 1', category: 'Dubai', image: '/images/gallery/dubai/img1.jpeg', width: 612, height: 402 },
-  { id: 'du-2', title: 'Dubai Gallery Photo 2', category: 'Dubai', image: '/images/gallery/dubai/img2.jpeg', width: 800, height: 600 },
-  { id: 'du-3', title: 'Dubai Gallery Photo 3', category: 'Dubai', image: '/images/gallery/dubai/img3.jpeg', width: 588, height: 441 },
-  { id: 'du-4', title: 'Dubai Gallery Photo 4', category: 'Dubai', image: '/images/gallery/dubai/img4.jpeg', width: 640, height: 800 },
-  { id: 'du-5', title: 'Dubai Gallery Photo 5', category: 'Dubai', image: '/images/gallery/dubai/img5.jpeg', width: 420, height: 746 },
-  { id: 'du-6', title: 'Dubai Gallery Photo 6', category: 'Dubai', image: '/images/gallery/dubai/img6.jpeg', width: 740, height: 493 },
-  { id: 'du-7', title: 'Dubai Gallery Photo 7', category: 'Dubai', image: '/images/gallery/dubai/img7.jpeg', width: 415, height: 738 },
-  { id: 'du-8', title: 'Dubai Gallery Photo 8', category: 'Dubai', image: '/images/gallery/dubai/img8.jpeg', width: 1500, height: 1000 },
-  { id: 'sl-1', title: 'Sri Lanka Gallery Photo 1', category: 'Sri Lanka', image: '/images/gallery/srilanka/img1.jpeg', width: 780, height: 520 },
-  { id: 'sl-2', title: 'Sri Lanka Gallery Photo 2', category: 'Sri Lanka', image: '/images/gallery/srilanka/img2.jpeg', width: 495, height: 619 },
-  { id: 'sl-3', title: 'Sri Lanka Gallery Photo 3', category: 'Sri Lanka', image: '/images/gallery/srilanka/img3.jpeg', width: 678, height: 452 },
-  { id: 'sl-4', title: 'Sri Lanka Gallery Photo 4', category: 'Sri Lanka', image: '/images/gallery/srilanka/img4.jpeg', width: 736, height: 920 },
-  { id: 'sl-5', title: 'Sri Lanka Gallery Photo 5', category: 'Sri Lanka', image: '/images/gallery/srilanka/img5.jpeg', width: 609, height: 360 },
-  { id: 'sl-6', title: 'Sri Lanka Gallery Photo 6', category: 'Sri Lanka', image: '/images/gallery/srilanka/img6.jpeg', width: 541, height: 360 },
-  { id: 'sl-7', title: 'Sri Lanka Gallery Photo 7', category: 'Sri Lanka', image: '/images/gallery/srilanka/img7.jpeg', width: 609, height: 360 },
-  { id: 'th-1', title: 'Thailand Gallery Photo 1', category: 'Thailand', image: '/images/gallery/thailand/img1.jpeg', width: 595, height: 335 },
-  { id: 'th-2', title: 'Thailand Gallery Photo 2', category: 'Thailand', image: '/images/gallery/thailand/img2.jpeg', width: 750, height: 946 },
-  { id: 'th-3', title: 'Thailand Gallery Photo 3', category: 'Thailand', image: '/images/gallery/thailand/img3.jpeg', width: 612, height: 412 },
-  { id: 'th-4', title: 'Thailand Gallery Photo 4', category: 'Thailand', image: '/images/gallery/thailand/img4.jpeg', width: 612, height: 407 },
-  { id: 'th-5', title: 'Thailand Gallery Photo 5', category: 'Thailand', image: '/images/gallery/thailand/img5.jpeg', width: 540, height: 360 },
-  { id: 'th-6', title: 'Thailand Gallery Photo 6', category: 'Thailand', image: '/images/gallery/thailand/img6.jpeg', width: 500, height: 834 },
   { id: 'ba-1', title: 'Bali Gallery Photo 1', category: 'Bali', image: '/images/gallery/bali/img1.jpeg', width: 1066, height: 1600 },
   { id: 'ba-2', title: 'Bali Gallery Photo 2', category: 'Bali', image: '/images/gallery/bali/img2.jpeg', width: 740, height: 493 },
-  { id: 'ba-3', title: 'Bali Gallery Photo 3', category: 'Bali', image: '/images/gallery/bali/img3.jpeg', width: 800, height: 544 },
-  { id: 'ba-4', title: 'Bali Gallery Photo 4', category: 'Bali', image: '/images/gallery/bali/img4.jpeg', width: 541, height: 360 },
-  { id: 'ba-5', title: 'Bali Gallery Photo 5', category: 'Bali', image: '/images/gallery/bali/img5.jpeg', width: 804, height: 1428 },
-  { id: 'ba-6', title: 'Bali Gallery Photo 6', category: 'Bali', image: '/images/gallery/bali/img6.jpeg', width: 625, height: 350 },
-  { id: 'ba-7', title: 'Bali Gallery Photo 7', category: 'Bali', image: '/images/gallery/bali/img7.jpeg', width: 500, height: 375 },
-  { id: 'ba-8', title: 'Bali Gallery Photo 8', category: 'Bali', image: '/images/gallery/bali/img8.jpeg', width: 541, height: 360 },
-  { id: 'ba-9', title: 'Bali Gallery Photo 9', category: 'Bali', image: '/images/gallery/bali/img9.jpeg', width: 736, height: 1104 },
-  { id: 'ba-10', title: 'Bali Gallery Photo 10', category: 'Bali', image: '/images/gallery/bali/img10.jpeg', width: 612, height: 407 },
+  { id: 'ba-3', title: 'Bali Gallery Photo 3', category: 'Bali', image: '/images/gallery/bali/img3.jpeg', width: 541, height: 360 },
+  { id: 'ba-4', title: 'Bali Gallery Photo 4', category: 'Bali', image: '/images/gallery/bali/img4.jpeg', width: 736, height: 1104 },
+  { id: 'ba-5', title: 'Bali Gallery Photo 5', category: 'Bali', image: '/images/gallery/bali/img5.jpeg', width: 612, height: 407 },
+  { id: 'du-1', title: 'Dubai Gallery Photo 1', category: 'Dubai', image: '/images/gallery/dubai/img1.jpeg', width: 612, height: 402 },
+  { id: 'du-2', title: 'Dubai Gallery Photo 2', category: 'Dubai', image: '/images/gallery/dubai/img2.jpeg', width: 588, height: 441 },
+  { id: 'du-3', title: 'Dubai Gallery Photo 3', category: 'Dubai', image: '/images/gallery/dubai/img3.jpeg', width: 640, height: 800 },
+  { id: 'du-4', title: 'Dubai Gallery Photo 4', category: 'Dubai', image: '/images/gallery/dubai/img4.jpeg', width: 420, height: 746 },
+  { id: 'du-5', title: 'Dubai Gallery Photo 5', category: 'Dubai', image: '/images/gallery/dubai/img5.jpeg', width: 740, height: 493 },
+  { id: 'sl-1', title: 'Sri Lanka Gallery Photo 1', category: 'Sri Lanka', image: '/images/gallery/srilanka/img1.jpeg', width: 780, height: 520 },
+  { id: 'sl-2', title: 'Sri Lanka Gallery Photo 2', category: 'Sri Lanka', image: '/images/gallery/srilanka/img3.jpeg', width: 678, height: 452 },
+  { id: 'sl-3', title: 'Sri Lanka Gallery Photo 3', category: 'Sri Lanka', image: '/images/gallery/srilanka/img4.jpeg', width: 736, height: 920 },
+  { id: 'sl-4', title: 'Sri Lanka Gallery Photo 4', category: 'Sri Lanka', image: '/images/gallery/srilanka/img5.jpeg', width: 609, height: 360 },
+  { id: 'sl-5', title: 'Sri Lanka Gallery Photo 5', category: 'Sri Lanka', image: '/images/gallery/srilanka/img6.jpeg', width: 541, height: 360 },
+  { id: 'th-1', title: 'Thailand Gallery Photo 1', category: 'Thailand', image: '/images/gallery/thailand/img1.jpeg', width: 595, height: 335 },
+  { id: 'th-2', title: 'Thailand Gallery Photo 2', category: 'Thailand', image: '/images/gallery/thailand/img2.jpeg', width: 750, height: 946 },
+  { id: 'th-3', title: 'Thailand Gallery Photo 3', category: 'Thailand', image: '/images/gallery/thailand/img4.jpeg', width: 612, height: 407 },
+  { id: 'th-4', title: 'Thailand Gallery Photo 4', category: 'Thailand', image: '/images/gallery/thailand/img5.jpeg', width: 540, height: 360 },
+  { id: 'th-5', title: 'Thailand Gallery Photo 5', category: 'Thailand', image: '/images/gallery/thailand/img6.jpeg', width: 500, height: 834 },
   { id: 'vn-1', title: 'Vietnam Gallery Photo 1', category: 'Vietnam', image: '/images/gallery/vietnam/img1.jpeg', width: 1600, height: 979 },
   { id: 'vn-2', title: 'Vietnam Gallery Photo 2', category: 'Vietnam', image: '/images/gallery/vietnam/img2.jpeg', width: 678, height: 453 },
   { id: 'vn-3', title: 'Vietnam Gallery Photo 3', category: 'Vietnam', image: '/images/gallery/vietnam/img3.jpeg', width: 640, height: 479 },
   { id: 'vn-4', title: 'Vietnam Gallery Photo 4', category: 'Vietnam', image: '/images/gallery/vietnam/img4.jpeg', width: 1280, height: 720 },
-  { id: 'vn-5', title: 'Vietnam Gallery Photo 5', category: 'Vietnam', image: '/images/gallery/vietnam/img5.jpeg', width: 612, height: 408 },
-  { id: 'vn-6', title: 'Vietnam Gallery Photo 6', category: 'Vietnam', image: '/images/gallery/vietnam/img6.jpeg', width: 1500, height: 876 },
-  { id: 'vn-7', title: 'Vietnam Gallery Photo 7', category: 'Vietnam', image: '/images/gallery/vietnam/img7.jpeg', width: 800, height: 544 },
+  { id: 'vn-5', title: 'Vietnam Gallery Photo 5', category: 'Vietnam', image: '/images/gallery/vietnam/img6.jpeg', width: 1500, height: 876 },
   { id: 'np-1', title: 'Nepal Gallery Photo 1', category: 'Nepal', image: '/images/gallery/nepal/img1.jpeg', width: 588, height: 366 },
   { id: 'np-2', title: 'Nepal Gallery Photo 2', category: 'Nepal', image: '/images/gallery/nepal/img2.jpeg', width: 479, height: 640 },
-  { id: 'np-3', title: 'Nepal Gallery Photo 3', category: 'Nepal', image: '/images/gallery/nepal/img3.jpeg', width: 588, height: 366 },
-  { id: 'np-4', title: 'Nepal Gallery Photo 4', category: 'Nepal', image: '/images/gallery/nepal/img4.jpeg', width: 479, height: 640 },
-  { id: 'np-5', title: 'Nepal Gallery Photo 5', category: 'Nepal', image: '/images/gallery/nepal/img5.jpeg', width: 300, height: 450 },
-  { id: 'np-6', title: 'Nepal Gallery Photo 6', category: 'Nepal', image: '/images/gallery/nepal/img6.jpeg', width: 387, height: 516 }
+  { id: 'np-3', title: 'Nepal Gallery Photo 3', category: 'Nepal', image: '/images/gallery/nepal/img3.jpeg', width: 479, height: 640 },
+  { id: 'np-4', title: 'Nepal Gallery Photo 4', category: 'Nepal', image: '/images/gallery/nepal/img4.jpeg', width: 300, height: 450 },
+  { id: 'np-5', title: 'Nepal Gallery Photo 5', category: 'Nepal', image: '/images/gallery/nepal/img5.jpeg', width: 387, height: 516 }
 ];
 
 export const FAQ_ITEMS = [
