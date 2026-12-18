@@ -1,7 +1,7 @@
 export const WHATSAPP_BASE_URL = 'https://wa.me/917013392123';
 
 export const WHATSAPP_ENQUIRY_MESSAGE = [
-  'Hello SUVVIHAR GLOBAL TOURS!',
+  'Hello Suvihar Global Tours!',
   '',
   "I'm interested in your travel packages. Please share more details about your destinations, available packages and pricing.",
   '',
@@ -13,12 +13,11 @@ export const WHATSAPP_URL = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
 )}`;
 
 export const UPCOMING_TRIP = {
-  // CLIENT DEMO CONFIGURATION: Static demo preview numbers shown until the client confirms
-  // the actual booking closing date/time. Do not treat demoCountdown as a real deadline.
-  // To activate the live countdown later, set destination, bookingClosingDate, bookingClosingTime, and isConfirmed: true.
+  // Demo preview configuration shown until the client confirms the actual closing date/time.
+  // Do not treat demoCountdown as a real booking deadline.
   isConfirmed: false,
   badge: 'UPCOMING TRIP',
-  destination: 'Bali',
+  destination: 'THAILAND',
   tagline: 'Your next journey starts with Suvihar Global Tours',
   bookingClosingDate: null,
   bookingClosingTime: null,
@@ -48,10 +47,10 @@ export const DESTINATIONS = [
     tagline:
       'Wake up in Bali with no alarm, no emails, just beautiful rice fields and a delicious breakfast.',
     description:
-      'Wake up in Bali with no alarm, no emails, just beautiful rice fields and a delicious breakfast. At SUVVIHAR GLOBAL TOURS, we take care of your hotels, transfers, and travel arrangements so you can relax, explore, and enjoy your Bali holiday without the hassle.',
+      'Wake up in Bali with no alarm, no emails, just beautiful rice fields and a delicious breakfast. At Suvihar Global Tours, we take care of your hotels, transfers, and travel arrangements so you can relax, explore, and enjoy your Bali holiday without the hassle.',
     paragraphs: [
       'Wake up in Bali with no alarm, no emails, just beautiful rice fields and a delicious breakfast.',
-      'At SUVVIHAR GLOBAL TOURS, we take care of your hotels, transfers, and travel arrangements so you can relax, explore, and enjoy your Bali holiday without the hassle.'
+      'At Suvihar Global Tours, we take care of your hotels, transfers, and travel arrangements so you can relax, explore, and enjoy your Bali holiday without the hassle.'
     ],
     perks: ['Hotels', 'Transfers', 'Travel Arrangements']
   },
@@ -165,7 +164,127 @@ export const DESTINATIONS = [
   }
 ];
 
-export const TOUR_PACKAGES = [];
+export function buildPackageWhatsAppUrl(packageName, price) {
+  const message = `Hello Suvihar Global Tours! I am interested in the Thailand ${packageName} priced at ${price}. Please share more details.`;
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
+}
+
+export const TOUR_PACKAGES = [
+  {
+    id: 'thailand-classic',
+    destination: 'Thailand',
+    style: 'Beaches & City',
+    name: 'Classic Package',
+    title: 'Classic Package',
+    priceDisplay: '₹15,999',
+    hotelCategory: '3-Star Hotel',
+    duration: '5 Days',
+    image: '/images/gallery/thailand/img1.jpeg',
+    whatsappUrl: buildPackageWhatsAppUrl('Classic Package', '₹15,999'),
+    itinerary: [
+      {
+        day: 'Day 1',
+        activities: [
+          'Airport pickup to hotel',
+          'Afternoon lunch',
+          'Evening Alcazar Show',
+          'Night dinner'
+        ]
+      },
+      {
+        day: 'Day 2',
+        activities: ['Coral Island with lunch', 'Evening dinner']
+      },
+      {
+        day: 'Day 3',
+        activities: ['Floating Market', 'Tiger Park', 'Lunch and dinner']
+      },
+      {
+        day: 'Day 4',
+        activities: [
+          'Hotel checkout',
+          'Travel to Bangkok',
+          'Golden Buddha Temple',
+          'City tour',
+          'Lunch and dinner',
+          'Own shopping'
+        ]
+      },
+      {
+        day: 'Day 5',
+        activities: ['Breakfast', 'Hotel checkout', 'Airport drop']
+      }
+    ]
+  },
+  {
+    id: 'thailand-signature',
+    destination: 'Thailand',
+    style: 'Beaches & City',
+    name: 'Signature Package',
+    title: 'Signature Package',
+    priceDisplay: '₹19,999',
+    hotelCategory: '3-Star Hotel',
+    duration: '5 Days',
+    image: '/images/gallery/thailand/img4.jpeg',
+    whatsappUrl: buildPackageWhatsAppUrl('Signature Package', '₹19,999'),
+    itinerary: [
+      {
+        day: 'Day 1',
+        activities: ['Alcazar Show']
+      },
+      {
+        day: 'Day 2',
+        activities: ['Coral Island', 'Art in Paradise']
+      },
+      {
+        day: 'Day 3',
+        activities: ['Nong Nooch Garden', 'Floating Market', 'Tiger Park']
+      },
+      {
+        day: 'Day 4',
+        activities: ['Golden Buddha Temple']
+      },
+      {
+        day: 'Day 5',
+        activities: ["8 o'clock checkout", 'Safari World', 'Airport drop']
+      }
+    ]
+  },
+  {
+    id: 'thailand-elite',
+    destination: 'Thailand',
+    style: 'Beaches & City',
+    name: 'Elite Package',
+    title: 'Elite Package',
+    priceDisplay: '₹24,999',
+    hotelCategory: '4-Star Hotel',
+    duration: '5 Days',
+    image: '/images/gallery/thailand/img2.jpeg',
+    whatsappUrl: buildPackageWhatsAppUrl('Elite Package', '₹24,999'),
+    itinerary: [
+      {
+        day: 'Day 1',
+        activities: ['Alcazar Show']
+      },
+      {
+        day: 'Day 2',
+        activities: ['Coral Island', 'Art in Paradise']
+      },
+      {
+        day: 'Day 3',
+        activities: ['Nong Nooch Garden', 'Floating Market', 'Tiger Park']
+      },
+      {
+        day: 'Day 4',
+        activities: ['Golden Buddha Temple', 'Evening cruise dinner']
+      },
+      {
+        day: 'Day 5',
+        activities: ["8 o'clock checkout", 'Safari World', 'Airport drop']
+      }
+    ]
+  }
+];
 
 export const EXPERIENCES = [
   {
@@ -216,7 +335,7 @@ export const WHY_CHOOSE_US = [
   {
     id: 'w1',
     title: 'Six Curated Destinations',
-    description: 'Explore Bali, Dubai, Sri Lanka, Thailand, Vietnam, and Nepal with SUVVIHAR GLOBAL TOURS.',
+    description: 'Explore Bali, Dubai, Sri Lanka, Thailand, Vietnam, and Nepal with Suvihar Global Tours.',
     icon: 'globe'
   },
   {
@@ -273,7 +392,7 @@ export const DESTINATION_GALLERY_CONTENT = {
     heading: 'Experience the Beauty of Bali',
     paragraphs: [
       'Wake up in Bali with no alarm, no emails, just beautiful rice fields and a delicious breakfast.',
-      'At SUVVIHAR GLOBAL TOURS, we take care of your hotels, transfers, and travel arrangements so you can relax, explore, and enjoy your Bali holiday without the hassle.'
+      'At Suvihar Global Tours, we take care of your hotels, transfers, and travel arrangements so you can relax, explore, and enjoy your Bali holiday without the hassle.'
     ]
   },
   Dubai: {
@@ -361,7 +480,7 @@ export const GALLERY_ITEMS = [
 export const FAQ_ITEMS = [
   {
     id: 'faq1',
-    question: 'Which destinations can I explore with SUVVIHAR GLOBAL TOURS?',
+    question: 'Which destinations can I explore with Suvihar Global Tours?',
     answer:
       'We help travelers plan journeys across our six signature destinations: Bali, Dubai, Sri Lanka, Thailand (including Bangkok and Pattaya), Vietnam, and Nepal.'
   },
@@ -375,7 +494,7 @@ export const FAQ_ITEMS = [
     id: 'faq3',
     question: 'Which arrangements are handled during the trip?',
     answer:
-      'Depending on your chosen destination—such as Bali, Dubai, Sri Lanka, or Vietnam (including 4-star hotel accommodation options)—SUVVIHAR GLOBAL TOURS takes care of hotel/accommodation bookings, transfers, and travel arrangements.'
+      'Depending on your chosen destination—such as Bali, Dubai, Sri Lanka, or Vietnam (including 4-star hotel accommodation options)—Suvihar Global Tours takes care of hotel/accommodation bookings, transfers, and travel arrangements.'
   },
   {
     id: 'faq4',
@@ -385,7 +504,7 @@ export const FAQ_ITEMS = [
   },
   {
     id: 'faq5',
-    question: 'Where is the SUVVIHAR GLOBAL TOURS office located?',
+    question: 'Where is the Suvihar Global Tours office located?',
     answer:
       'Our office is located at D.No. 5-261/12, SS Naidu Green City, Near SP Office, Mukteswaram Road, Amalapuram, Dr. B.R. Ambedkar Konaseema District, Andhra Pradesh – 533221.'
   }

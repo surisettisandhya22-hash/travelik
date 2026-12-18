@@ -20,7 +20,7 @@ export default function WindowPortalSection({
   const telemetry =
     mode === 'aircraft'
       ? {
-          vehicle: 'SUVVIHAR DREAMLINER • SEAT 1A',
+          vehicle: 'SUVIHAR DREAMLINER • SEAT 1A',
           stats: 'INTERNATIONAL SKY VIEW'
         }
       : {
@@ -66,7 +66,7 @@ export default function WindowPortalSection({
                   <SmartImage
                     key={currentDest.id}
                     src={currentDest.image}
-                    alt={`${currentDest.name} seen through SUVVIHAR GLOBAL TOURS ${mode} window`}
+                    alt={`${currentDest.name} seen through Suvihar Global Tours ${mode} window`}
                     className="window-scenery-img"
                   />
 

@@ -25,7 +25,7 @@ export default function FaqSection({ compact = false }) {
             </h2>
             <p className="text-body-muted mb-0">
               Helpful answers about planning your trip to Bali, Dubai, Sri Lanka, Thailand,
-              Vietnam, and Nepal with SUVVIHAR GLOBAL TOURS.
+              Vietnam, and Nepal with Suvihar Global Tours.
             </p>
           </div>
 

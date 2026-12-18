@@ -92,7 +92,7 @@ export default function ContactPage() {
 
               <div className="globe-control-card flex-grow-1 d-flex flex-column justify-content-between gap-3">
                 <div>
-                  <h3 className="h4 font-display fw-bold text-ink mb-3">SUVVIHAR GLOBAL TOURS</h3>
+                  <h3 className="h4 font-display fw-bold text-ink mb-3">Suvihar Global Tours</h3>
                   <div className="d-flex flex-column gap-3">
                     <div className="d-flex gap-3 align-items-start">
                       <span className="text-teal-accent mt-1">
@@ -371,7 +371,7 @@ export default function ContactPage() {
                     <Icon name="map-pin" size={13} /> Office Location Map
                   </span>
                   <h2 className="h4 font-display fw-bold text-ink mb-1">
-                    Visit SUVVIHAR GLOBAL TOURS
+                    Visit Suvihar Global Tours
                   </h2>
                   <p className="small text-body-muted mb-0" style={{ maxWidth: '680px' }}>
                     {CONTACT_INFO.studioAddress}
@@ -388,7 +388,7 @@ export default function ContactPage() {
               </div>
               <div className="contact-map-wrapper">
                 <iframe
-                  title="SUVVIHAR GLOBAL TOURS Office Location on Google Maps"
+                  title="Suvihar Global Tours Office Location on Google Maps"
                   src={CONTACT_INFO.mapsEmbedUrl}
                   className="contact-map-iframe"
                   loading="lazy"

@@ -7,9 +7,11 @@ const APPROVED_DESTINATIONS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietna
 
 export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
   const safeTrip = trip || {};
-  const destinationName = APPROVED_DESTINATIONS.includes(safeTrip.destination)
-    ? safeTrip.destination
-    : 'Bali';
+  const rawDest = String(safeTrip.destination || '').trim();
+  const isApproved = APPROVED_DESTINATIONS.some(
+    (d) => d.toLowerCase() === rawDest.toLowerCase()
+  );
+  const destinationName = isApproved ? rawDest : 'THAILAND';
   const tagline = safeTrip.tagline || 'Your next journey starts with Suvihar Global Tours';
   const badgeLabel = safeTrip.badge || 'UPCOMING TRIP';
 

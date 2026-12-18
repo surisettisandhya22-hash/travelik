@@ -47,11 +47,11 @@ export default function Preloader() {
       <div className="preloader-inner text-center">
         <img
           src={`${process.env.PUBLIC_URL}/images/logo/logo.jpeg`}
-          alt="SUVVIHAR GLOBAL TOURS"
+          alt="Suvihar Global Tours"
           className="brand-logo-preloader"
         />
         <div className="preloader-wordmark-mask">
-          <span className="preloader-wordmark">SUVVIHAR GLOBAL TOURS</span>
+          <span className="preloader-wordmark">Suvihar Global Tours</span>
         </div>
         <div className="preloader-tagline">Explore the World • Your Journey, Our Expertise</div>
       </div>

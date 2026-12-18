@@ -26,11 +26,11 @@ const GALLERY_DEST_MAP = {
 };
 
 const PAGE_TITLES = {
-  home: 'SUVVIHAR GLOBAL TOURS — Explore the World',
-  gallery: 'SUVVIHAR GLOBAL TOURS — Travel Gallery',
-  trips: 'SUVVIHAR GLOBAL TOURS — International Holiday Packages',
-  about: 'SUVVIHAR GLOBAL TOURS — About Our Global Expertise',
-  contact: 'SUVVIHAR GLOBAL TOURS — Contact Global Concierge'
+  home: 'Suvihar Global Tours — Explore the World',
+  gallery: 'Suvihar Global Tours — Travel Gallery',
+  trips: 'Suvihar Global Tours — International Holiday Packages',
+  about: 'Suvihar Global Tours — About Our Global Expertise',
+  contact: 'Suvihar Global Tours — Contact Global Concierge'
 };
 
 function readStoredValue(key, fallback) {
@@ -48,17 +48,29 @@ function getHashTarget() {
     const sub = hash.split('/')[1];
     return {
       page: 'gallery',
-      galleryCategory: GALLERY_DEST_MAP[sub] || 'All'
+      galleryCategory: GALLERY_DEST_MAP[sub] || 'All',
+      scrollTarget: null
+    };
+  }
+  if (hash === 'packages' || hash === 'thailand-packages' || hash === 'trips/packages') {
+    return {
+      page: 'trips',
+      galleryCategory: 'All',
+      scrollTarget: 'packages'
     };
   }
   const page = VALID_PAGES.includes(hash) ? hash : 'home';
-  return { page, galleryCategory: 'All' };
+  return { page, galleryCategory: 'All', scrollTarget: null };
 }
 
 export default function App() {
   const initialTarget = getHashTarget();
   const [currentPage, setCurrentPage] = useState(initialTarget.page);
   const [galleryCategory, setGalleryCategory] = useState(initialTarget.galleryCategory);
+  const [scrollTarget, setScrollTarget] = useState(initialTarget.scrollTarget);
+  const [isPackagesRoute, setIsPackagesRoute] = useState(
+    initialTarget.scrollTarget === 'packages'
+  );
   const [pageVeil, setPageVeil] = useState(false);
   const [currency, setCurrency] = useState(() => readStoredValue('travelik_currency', 'USD'));
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -84,7 +96,7 @@ export default function App() {
 
   useEffect(() => {
     if (currentPage === 'gallery' && galleryCategory !== 'All') {
-      document.title = `SUVVIHAR GLOBAL TOURS — ${galleryCategory} Travel Gallery`;
+      document.title = `Suvihar Global Tours — ${galleryCategory} Travel Gallery`;
     } else {
       document.title = PAGE_TITLES[currentPage] || PAGE_TITLES.home;
     }
@@ -113,6 +125,10 @@ export default function App() {
       setGalleryCategory((prev) =>
         prev === target.galleryCategory ? prev : target.galleryCategory
       );
+      setIsPackagesRoute(target.scrollTarget === 'packages');
+      if (target.scrollTarget) {
+        setScrollTarget(target.scrollTarget);
+      }
     };
     window.addEventListener('hashchange', syncFromUrl);
     window.addEventListener('popstate', syncFromUrl);
@@ -121,6 +137,34 @@ export default function App() {
       window.removeEventListener('popstate', syncFromUrl);
     };
   }, []);
+
+  useEffect(() => {
+    if (!scrollTarget || currentPage !== 'trips') return undefined;
+    let attempts = 0;
+    let timerId = null;
+
+    const tryScroll = () => {
+      const el = document.getElementById(scrollTarget);
+      if (el) {
+        if (typeof el.scrollIntoView === 'function') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        setScrollTarget(null);
+        return;
+      }
+      attempts += 1;
+      if (attempts < 30) {
+        timerId = setTimeout(tryScroll, 80);
+      } else {
+        setScrollTarget(null);
+      }
+    };
+
+    timerId = setTimeout(tryScroll, 60);
+    return () => {
+      if (timerId) clearTimeout(timerId);
+    };
+  }, [currentPage, scrollTarget]);
 
   useEffect(() => {
     let ticking = false;
@@ -160,14 +204,16 @@ export default function App() {
   }, []);
 
   const transitionToPage = useCallback(
-    (nextPage, nextHash) => {
+    (nextPage, nextHash, shouldScrollTop = true) => {
       if (nextPage === currentPage) {
         if (navTimerRef.current) clearTimeout(navTimerRef.current);
         setPageVeil(false);
         if (window.location.hash !== nextHash) {
           window.history.pushState(null, '', nextHash);
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (shouldScrollTop) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
         return;
       }
 
@@ -179,7 +225,9 @@ export default function App() {
         if (window.location.hash !== nextHash) {
           window.history.pushState(null, '', nextHash);
         }
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (shouldScrollTop) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
         return;
       }
 
@@ -190,7 +238,9 @@ export default function App() {
         if (window.location.hash !== nextHash) {
           window.history.pushState(null, '', nextHash);
         }
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (shouldScrollTop) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
         setTimeout(() => setPageVeil(false), 160);
       }, 170);
     },
@@ -199,11 +249,34 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (pageId) => {
+      if (pageId === 'packages' || pageId === 'thailand-packages') {
+        setGalleryCategory('All');
+        setIsPackagesRoute(true);
+        setScrollTarget('packages');
+        if (currentPage === 'trips') {
+          if (navTimerRef.current) clearTimeout(navTimerRef.current);
+          setPageVeil(false);
+          if (window.location.hash !== '#packages') {
+            window.history.pushState(null, '', '#packages');
+          }
+          const el = document.getElementById('packages');
+          if (el && typeof el.scrollIntoView === 'function') {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setScrollTarget(null);
+          }
+          return;
+        }
+        transitionToPage('trips', '#packages', false);
+        return;
+      }
+
       const next = VALID_PAGES.includes(pageId) ? pageId : 'home';
       setGalleryCategory('All');
-      transitionToPage(next, `#${next}`);
+      setIsPackagesRoute(false);
+      setScrollTarget(null);
+      transitionToPage(next, `#${next}`, true);
     },
-    [transitionToPage]
+    [currentPage, transitionToPage]
   );
 
   const handleSelectGalleryDestination = useCallback(
@@ -213,6 +286,8 @@ export default function App() {
         : 'All';
       const slug = cat.toLowerCase().replace(/\s+/g, '');
       setGalleryCategory(cat);
+      setIsPackagesRoute(false);
+      setScrollTarget(null);
       const nextHash = cat === 'All' ? '#gallery' : `#gallery/${slug}`;
       transitionToPage('gallery', nextHash);
     },
@@ -286,7 +361,7 @@ export default function App() {
       />
 
       <Navbar
-        activeNav={currentPage}
+        activeNav={currentPage === 'trips' && isPackagesRoute ? 'packages' : currentPage}
         onNavigate={handleNavigate}
         onSelectGalleryDestination={handleSelectGalleryDestination}
         currency={currency}
@@ -322,7 +397,7 @@ export default function App() {
         <Suspense
           fallback={
             <div className="section-band text-center py-5 text-body-muted">
-              Loading SUVVIHAR GLOBAL TOURS...
+              Loading Suvihar Global Tours...
             </div>
           }
         >

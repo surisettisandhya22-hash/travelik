@@ -53,12 +53,12 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
                   <div className="about-collage-card" style={{ height: '400px' }}>
                     <SmartImage
                       src="/images/gallery/bali/img3.jpeg"
-                      alt="SUVVIHAR GLOBAL TOURS travel experiences"
+                      alt="Suvihar Global Tours travel experiences"
                       className="w-100 h-100 object-fit-cover"
                     />
                     <div className="story-media-caption">
                       <span className="eyebrow-pill eyebrow-pill-hero mb-2 align-self-start">
-                        SUVVIHAR GLOBAL TOURS
+                        Suvihar Global Tours
                       </span>
                       <div className="h4 font-display fw-bold text-white mb-0">
                         Travel More, Explore More!
@@ -70,13 +70,13 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
 
               <div className="col-lg-6">
                 <span className="eyebrow-pill mb-2">
-                  <Icon name="compass" size={13} /> About SUVVIHAR GLOBAL TOURS
+                  <Icon name="compass" size={13} /> About Suvihar Global Tours
                 </span>
                 <h2 className="section-heading mb-3">
                   Where Transit Becomes <em>Pure Theatre.</em>
                 </h2>
                 <p className="text-body-muted mb-3">
-                  At SUVVIHAR GLOBAL TOURS, we help you explore Bali, Dubai, Sri Lanka, Thailand,
+                  At Suvihar Global Tours, we help you explore Bali, Dubai, Sri Lanka, Thailand,
                   Vietnam, and Nepal with travel plans tailored to your interests—taking care of
                   hotels, transfers, and travel arrangements so you can relax and enjoy your trip.
                 </p>
@@ -123,7 +123,7 @@ export default function ExperiencesAboutSection({ onOpenBooking, compactAbout = 
                 Choose Your <em>Perspective</em>
               </h2>
               <p className="text-body-muted mb-0">
-                Explore how SUVVIHAR GLOBAL TOURS plans travel across Bali, Dubai, Sri Lanka,
+                Explore how Suvihar Global Tours plans travel across Bali, Dubai, Sri Lanka,
                 Thailand, Vietnam, and Nepal.
               </p>
             </div>

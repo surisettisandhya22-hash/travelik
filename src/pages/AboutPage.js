@@ -38,13 +38,13 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
           >
             <div className="col-lg-6">
               <span className="eyebrow-pill mb-2">
-                <Icon name="compass" size={13} /> About SUVVIHAR GLOBAL TOURS
+                <Icon name="compass" size={13} /> About Suvihar Global Tours
               </span>
               <h1 className="section-heading mb-3">
                 About <em>Us</em>
               </h1>
               <p className="lead text-ink mb-3">
-                At <strong>SUVVIHAR GLOBAL TOURS</strong>, we help you explore beautiful destinations
+                At <strong>Suvihar Global Tours</strong>, we help you explore beautiful destinations
                 such as Bali, Dubai, Sri Lanka, Thailand, Vietnam, and Nepal with travel plans
                 tailored to your interests and needs.
               </p>
@@ -53,7 +53,7 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
                 we&apos;re here to make your travel planning simple and enjoyable.
               </p>
               <p className="fw-bold text-teal-accent mb-4">
-                SUVVIHAR GLOBAL TOURS – Travel More, Explore More!
+                Suvihar Global Tours – Travel More, Explore More!
               </p>
               <div className="d-flex flex-wrap gap-3">
                 <button
@@ -77,13 +77,13 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
               <div className="about-collage-card" style={{ height: '380px' }}>
                 <SmartImage
                   src="/images/gallery/nepal/img1.jpeg"
-                  alt="SUVVIHAR GLOBAL TOURS Himalayan and international destinations"
+                  alt="Suvihar Global Tours Himalayan and international destinations"
                   priority
                   className="w-100 h-100 object-fit-cover"
                 />
                 <div className="story-media-caption">
                   <span className="eyebrow-pill eyebrow-pill-hero mb-2 align-self-start">
-                    SUVVIHAR GLOBAL TOURS
+                    Suvihar Global Tours
                   </span>
                   <h2 className="h4 font-display fw-bold text-white mb-0">
                     Bali • Dubai • Sri Lanka • Thailand • Vietnam • Nepal
@@ -125,7 +125,7 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
               <Icon name="sparkles" size={13} /> What We Craft
             </span>
             <h2 className="section-heading mb-2">
-              Signature SUVVIHAR GLOBAL TOURS <em>Services</em>
+              Signature Suvihar Global Tours <em>Services</em>
             </h2>
             <p className="text-body-muted mb-0">
               Tailored travel planning for solo adventures, family holidays, and group tours across
@@ -168,7 +168,7 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
           >
             <div className="col-lg-8">
               <span className="eyebrow-pill mb-2">
-                <Icon name="shield" size={13} /> The SUVVIHAR GLOBAL TOURS Difference
+                <Icon name="shield" size={13} /> The Suvihar Global Tours Difference
               </span>
               <h2 className="section-heading mb-0">
                 Why Travelers <em>Choose Us</em>

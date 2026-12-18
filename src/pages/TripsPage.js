@@ -47,7 +47,9 @@ export default function TripsPage({
     if (sortBy === 'name-asc') {
       return [...matches].sort((a, b) => a.name.localeCompare(b.name));
     }
-    return matches;
+    return [...matches].sort((a, b) =>
+      a.id === 'thailand' ? -1 : b.id === 'thailand' ? 1 : 0
+    );
   }, [region, style, sortBy, keyword]);
 
   const resetAll = () => {
@@ -80,7 +82,19 @@ export default function TripsPage({
                 WhatsApp for custom holiday plans and pricing.
               </p>
             </div>
-            <div className="col-lg-5 text-lg-end">
+            <div className="col-lg-5 d-flex flex-wrap justify-content-lg-end gap-2">
+              <button
+                type="button"
+                className="btn-brand py-2 px-4"
+                onClick={() => {
+                  const target = document.getElementById('packages');
+                  if (target && typeof target.scrollIntoView === 'function') {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }}
+              >
+                Thailand Packages <Icon name="arrow-right" size={15} />
+              </button>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -156,6 +170,9 @@ export default function TripsPage({
       {/* Upcoming, Ongoing & Completed Trips Status Board (renders when confirmed trips exist) */}
       <TripsStatusBoard currency={currency} onBookTrip={onBookTrip} />
 
+      {/* Client-Approved Thailand Travel Packages */}
+      <PackagesSection />
+
       {/* Available Destinations */}
       <section className="section-band bg-surface-white">
         <div className="container">
@@ -213,7 +230,9 @@ export default function TripsPage({
                           className="img-shimmer"
                         />
                         <div className="card-media-top-overlay">
-                          <span className="badge-coral-pill">{trip.badge}</span>
+                          <span className="badge-coral-pill">
+                            {trip.id === 'thailand' ? `${trip.badge} • Featured Trip` : trip.badge}
+                          </span>
                           <button
                             type="button"
                             className={`wishlist-btn ${isSaved ? 'is-saved' : ''}`}
@@ -289,14 +308,6 @@ export default function TripsPage({
           )}
         </div>
       </section>
-
-      {/* Reusable Multi-Stop Packages (renders when client-approved packages exist) */}
-      <PackagesSection
-        currency={currency}
-        externalStyle={style}
-        showStyleFilters={false}
-        onBookPackage={onBookTrip}
-      />
     </div>
   );
 }

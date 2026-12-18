@@ -92,7 +92,7 @@ export default function BookingModal({
             </span>
             <h2 className="font-display h2 fw-bold text-ink mb-2">Your Curated Travel Wishlist</h2>
             <p className="text-body-muted small mb-4">
-              Compare your saved windows or send them straight to a SUVVIHAR GLOBAL TOURS specialist.
+              Compare your saved windows or send them straight to a Suvihar Global Tours specialist.
             </p>
 
             {savedDestinations.length === 0 ? (
@@ -161,7 +161,7 @@ export default function BookingModal({
               Thank you, <strong className="text-ink">{name || 'Traveler'}</strong>. Reference{' '}
               <strong className="text-coral-accent">{submittedRef}</strong> has been assigned for{' '}
               <strong className="text-ink">{destinationName}</strong> ({travelers} guests,{' '}
-              {cabinClass}). Our SUVVIHAR GLOBAL TOURS team will contact{' '}
+              {cabinClass}). Our Suvihar Global Tours team will contact{' '}
               <span className="text-teal-accent fw-semibold">{email}</span> regarding your plans.
             </p>
             <div className="d-flex flex-wrap justify-content-center gap-2">
@@ -174,7 +174,7 @@ export default function BookingModal({
                 <Icon name="whatsapp" size={16} /> Send Summary on WhatsApp
               </a>
               <button type="button" className="btn-brand" onClick={onClose}>
-                Return to SUVVIHAR GLOBAL TOURS
+                Return to Suvihar Global Tours
               </button>
             </div>
           </div>

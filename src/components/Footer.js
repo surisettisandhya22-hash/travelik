@@ -63,7 +63,7 @@ export default function Footer({ onNavigate, onSelectGalleryDestination, onOpenB
               </h2>
               <p className="text-body-muted mb-0">
                 Get updates about travel plans for Bali, Dubai, Sri Lanka, Thailand, Vietnam, and
-                Nepal directly from SUVVIHAR GLOBAL TOURS.
+                Nepal directly from Suvihar Global Tours.
               </p>
             </div>
             <div className="col-lg-5">
@@ -71,7 +71,7 @@ export default function Footer({ onNavigate, onSelectGalleryDestination, onOpenB
                 <div className="p-3 rounded-3 border border-success bg-success bg-opacity-10 text-ink d-flex align-items-center gap-2">
                   <Icon name="check" size={18} className="text-success" />
                   <span className="small fw-medium">
-                    Welcome aboard SUVVIHAR GLOBAL TOURS Dispatch. Your first horizon briefing is on
+                    Welcome aboard Suvihar Global Tours Dispatch. Your first horizon briefing is on
                   the way.
                   </span>
                 </div>
@@ -101,13 +101,13 @@ export default function Footer({ onNavigate, onSelectGalleryDestination, onOpenB
               <span className="brand-logo-wrap">
                 <img
                   src={`${process.env.PUBLIC_URL}/images/logo/logo.jpeg`}
-                  alt="SUVVIHAR GLOBAL TOURS logo"
+                  alt="Suvihar Global Tours logo"
                   className="brand-logo-footer"
                 />
               </span>
               <div>
-                <div className="brand-wordmark">SUVVIHAR</div>
-                <div className="brand-sub">GLOBAL TOURS</div>
+                <div className="brand-wordmark">Suvihar</div>
+                <div className="brand-sub">Global Tours</div>
               </div>
             </div>
             <p className="small text-body-muted mb-3" style={{ maxWidth: '340px' }}>
@@ -167,7 +167,7 @@ export default function Footer({ onNavigate, onSelectGalleryDestination, onOpenB
             <h4 className="h6 text-teal-accent fw-bold text-uppercase mb-3">Pages</h4>
             <ul className="list-unstyled d-flex flex-column gap-2">
               <li><a href="#home" onClick={(e) => goPage(e, 'home')} className="footer-link">Home</a></li>
-              <li><a href="#trips" onClick={(e) => goPage(e, 'trips')} className="footer-link">Trips</a></li>
+              <li><a href="#trips" onClick={(e) => goPage(e, 'trips')} className="footer-link">Trips &amp; Packages</a></li>
               <li><a href="#gallery" onClick={(e) => goPage(e, 'gallery')} className="footer-link">Gallery</a></li>
               <li><a href="#about" onClick={(e) => goPage(e, 'about')} className="footer-link">About</a></li>
               <li><a href="#contact" onClick={(e) => goPage(e, 'contact')} className="footer-link">Contact</a></li>
@@ -221,7 +221,7 @@ export default function Footer({ onNavigate, onSelectGalleryDestination, onOpenB
         </div>
 
         <div className="pt-4 d-flex flex-wrap justify-content-between align-items-center gap-2 small text-body-muted">
-          <span>© {new Date().getFullYear()} SUVVIHAR GLOBAL TOURS. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Suvihar Global Tours. All rights reserved.</span>
           <span className="text-teal-accent fst-italic font-display fs-6 fw-semibold">
             Your Journey, Our Expertise.
           </span>

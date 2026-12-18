@@ -37,6 +37,7 @@ export default function HomePage({
         currency={currency}
         onSearchSubmit={onSearchSubmit}
         onSelectDestination={onSelectDestination}
+        onViewThailandPackages={() => onNavigate('packages')}
       />
 
       {/* Trust Badges & Special Seasonal Travel Offers */}

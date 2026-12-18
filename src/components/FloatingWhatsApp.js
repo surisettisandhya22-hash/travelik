@@ -9,7 +9,7 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       className="floating-whatsapp-btn"
-      aria-label="Chat with SUVVIHAR GLOBAL TOURS on WhatsApp"
+      aria-label="Chat with Suvihar Global Tours on WhatsApp"
       title="Chat on WhatsApp"
     >
       <Icon name="whatsapp" size={26} />

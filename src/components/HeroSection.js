@@ -9,12 +9,17 @@ const HERO_SCENES = DESTINATIONS;
 const HEADLINE_WORDS = [
   { text: 'Welcome', italic: false },
   { text: 'to', italic: false },
-  { text: 'SUVVIHAR', italic: true },
+  { text: 'SUVIHAR', italic: true },
   { text: 'GLOBAL', italic: true },
-  { text: 'TOURS!', italic: true }
+  { text: 'Tours!', italic: true }
 ];
 
-export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelectDestination }) {
+export default function HeroSection({
+  currency = 'USD',
+  onSearchSubmit,
+  onSelectDestination,
+  onViewThailandPackages
+}) {
   const [sceneIdx, setSceneIdx] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [query, setQuery] = useState('');
@@ -199,10 +204,10 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
           <div className="col-lg-8">
             <div className="hero-tagline-bar mb-3">
               <Icon name="sparkles" size={14} />
-              <span>SUVVIHAR GLOBAL TOURS</span>
+              <span>Suvihar Global Tours</span>
             </div>
 
-            <h1 className="hero-title mb-3" aria-label="Welcome to SUVVIHAR GLOBAL TOURS!">
+            <h1 className="hero-title mb-3" aria-label="Welcome to SUVIHAR GLOBAL Tours!">
               {HEADLINE_WORDS.map((word, idx) => (
                 <span key={`${word.text}-${idx}`} className="word-mask-wrap me-2 me-md-3">
                   <span
@@ -226,10 +231,10 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
               </p>
               <p className="text-white mb-2" style={{ fontSize: '0.96rem', opacity: 0.9 }}>
                 Whether you&apos;re planning a solo adventure, a romantic getaway, or a group tour,
-                SUVVIHAR GLOBAL TOURS is here to help you plan your journey.
+                Suvihar Global Tours is here to help you plan your journey.
               </p>
               <p className="fw-bold mb-0" style={{ color: '#fde68a', fontSize: '1rem' }}>
-                Your Next Journey Begins with SUVVIHAR GLOBAL TOURS!
+                Your Next Journey Begins with Suvihar Global Tours!
               </p>
             </div>
 
@@ -250,12 +255,25 @@ export default function HeroSection({ currency = 'USD', onSearchSubmit, onSelect
 
             <div className="d-flex flex-wrap gap-3">
               <a
-                href="#globe"
+                href="#packages"
                 className="btn-brand magnetic-btn"
-                data-cursor="FLY"
+                data-cursor="THAILAND"
                 style={primaryMag.magneticStyle}
                 onMouseMove={primaryMag.onMouseMove}
                 onMouseLeave={primaryMag.onMouseLeave}
+                onClick={(e) => {
+                  if (onViewThailandPackages) {
+                    e.preventDefault();
+                    onViewThailandPackages();
+                  }
+                }}
+              >
+                Thailand Packages <Icon name="arrow-right" size={16} />
+              </a>
+              <a
+                href="#globe"
+                className="btn-hero-ghost"
+                data-cursor="FLY"
               >
                 Launch 3D Flight Globe <Icon name="globe" size={16} />
               </a>

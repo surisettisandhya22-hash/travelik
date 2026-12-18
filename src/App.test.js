@@ -39,11 +39,12 @@ beforeEach(() => {
 });
 
 describe('Image assets & format verification', () => {
-  test('uses only PNG/JPG/JPEG formats, client-approved destinations only (6 destinations x 5 = 30 gallery images existing on disk), and empty unconfirmed trip/offer/package lists', () => {
+  test('uses only PNG/JPG/JPEG formats, client-approved destinations only (6 destinations x 5 = 30 gallery images existing on disk), and approved Thailand packages only', () => {
     const allMedia = [
       ...DESTINATIONS.map((d) => d.image),
       ...EXPERIENCES.map((e) => e.image),
-      ...GALLERY_ITEMS.map((g) => g.image)
+      ...GALLERY_ITEMS.map((g) => g.image),
+      ...TOUR_PACKAGES.map((p) => p.image)
     ];
 
     allMedia.forEach((src) => {
@@ -62,13 +63,29 @@ describe('Image assets & format verification', () => {
     ]);
     expect(UPCOMING_TRIP.isConfirmed).toBe(false);
     expect(UPCOMING_TRIP.bookingClosingDate).toBeNull();
-    expect(['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal']).toContain(
-      UPCOMING_TRIP.destination
-    );
+    expect(UPCOMING_TRIP.demoCountdown).toEqual({
+      days: 27,
+      hours: 12,
+      minutes: 45,
+      seconds: 30
+    });
+    expect(UPCOMING_TRIP.destination).toBe('THAILAND');
     expect(UPCOMING_TRIP.tagline).toBe('Your next journey starts with Suvihar Global Tours');
     expect(SCHEDULED_TRIPS).toEqual([]);
     expect(SPECIAL_OFFERS).toEqual([]);
-    expect(TOUR_PACKAGES).toEqual([]);
+    expect(TOUR_PACKAGES).toHaveLength(3);
+    expect(TOUR_PACKAGES.map((p) => [p.name, p.priceDisplay, p.hotelCategory])).toEqual([
+      ['Classic Package', '₹15,999', '3-Star Hotel'],
+      ['Signature Package', '₹19,999', '3-Star Hotel'],
+      ['Elite Package', '₹24,999', '4-Star Hotel']
+    ]);
+    TOUR_PACKAGES.forEach((pkg) => {
+      expect(pkg.itinerary).toHaveLength(5);
+      expect(pkg.whatsappUrl.startsWith('https://wa.me/917013392123?text=')).toBe(true);
+      const decoded = decodeURIComponent(pkg.whatsappUrl.split('?text=')[1]);
+      expect(decoded).toContain(`Thailand ${pkg.name}`);
+      expect(decoded).toContain(pkg.priceDisplay);
+    });
     expect(FAQ_ITEMS.some((f) => /Manali/i.test(f.question + f.answer))).toBe(false);
 
     expect(GALLERY_ITEMS).toHaveLength(30);
@@ -197,10 +214,10 @@ describe('Automatic trip status & countdown transitions', () => {
     ).not.toBeInTheDocument();
   });
 
-  test('UpcomingTripsStrip renders unconfirmed placeholder safely, runs live 4-unit countdown when confirmed, and displays BOOKING CLOSED at zero', () => {
+  test('UpcomingTripsStrip renders THAILAND demo preview safely, falls back to -- without demoCountdown, runs live 4-unit countdown when confirmed, and displays BOOKING CLOSED at zero', () => {
     jest.useFakeTimers();
 
-    // 1. Default UPCOMING_TRIP renders explicit demo preview numbers (no fabricated closing date / no active timer)
+    // 1. Default UPCOMING_TRIP renders THAILAND with demo preview numbers (27 / 12 / 45 / 30, no active timer)
     const { container, rerender } = render(<UpcomingTripsStrip />);
     const placeholderBanner = container.querySelector('.upcoming-banner-inner');
     expect(container.querySelector('.upcoming-banner-wrapper')).toBeInTheDocument();
@@ -209,12 +226,12 @@ describe('Automatic trip status & countdown transitions', () => {
     expect(container.querySelector('marquee')).toBeNull();
     expect(within(placeholderBanner).getByText(/^UPCOMING TRIP$/i)).toBeInTheDocument();
     expect(
-      within(placeholderBanner).getByRole('heading', { name: new RegExp(UPCOMING_TRIP.destination, 'i') })
+      within(placeholderBanner).getByRole('heading', { name: /^THAILAND$/i })
     ).toBeInTheDocument();
     expect(
       within(placeholderBanner).getByText(/Your next journey starts with Suvihar Global Tours/i)
     ).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText(/DEMO PREVIEW/i)).toBeInTheDocument();
+    expect(within(placeholderBanner).getByText('DEMO PREVIEW • CLOSING DATE TBA')).toBeInTheDocument();
     expect(within(placeholderBanner).queryByRole('timer')).not.toBeInTheDocument();
     expect(within(placeholderBanner).getByText('27')).toBeInTheDocument();
     expect(within(placeholderBanner).getByText('12')).toBeInTheDocument();
@@ -225,20 +242,20 @@ describe('Automatic trip status & countdown transitions', () => {
     expect(within(placeholderBanner).getByText('MINUTES')).toBeInTheDocument();
     expect(within(placeholderBanner).getByText('SECONDS')).toBeInTheDocument();
 
-    // Unconfirmed trip without demoCountdown still falls back safely to '--'
+    // Unconfirmed trip without destination falls back cleanly to THAILAND with '--'
     rerender(
       <UpcomingTripsStrip
-        key="unconfirmed-no-demo"
+        key="unconfirmed-fallback"
         trip={{
           isConfirmed: false,
           badge: 'UPCOMING TRIP',
-          destination: 'Bali',
           bookingClosingDate: null,
           bookingClosingTime: null
         }}
       />
     );
     const fallbackBanner = container.querySelector('.upcoming-banner-inner');
+    expect(within(fallbackBanner).getByRole('heading', { name: /^THAILAND$/i })).toBeInTheDocument();
     expect(within(fallbackBanner).getByText(/CLOSING DATE TO BE ANNOUNCED/i)).toBeInTheDocument();
     expect(within(fallbackBanner).getAllByText('--')).toHaveLength(4);
 
@@ -301,21 +318,29 @@ describe('Automatic trip status & countdown transitions', () => {
   });
 });
 
-describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
-  test('renders SUVVIHAR GLOBAL TOURS logo & branding, Gallery dropdown (6 destinations), separate Gallery page & Trips categories', async () => {
+describe('Suvihar Global Tours Application & Gallery Navigation', () => {
+  test('renders Suvihar Global Tours logo & branding, Gallery dropdown (6 destinations), separate Gallery page & Trips categories', async () => {
     render(<App />);
 
-    expect(document.title).toMatch(/SUVVIHAR GLOBAL TOURS/i);
+    expect(document.title).toMatch(/Suvihar Global Tours/);
 
     const nav = screen.getByRole('navigation');
     expect(nav).toHaveClass('travelik-navbar');
     expect(nav).not.toHaveClass('fixed-top');
-    expect(within(nav).getByAltText(/SUVVIHAR GLOBAL TOURS logo/i)).toHaveAttribute(
+    expect(within(nav).getByAltText(/Suvihar Global Tours logo/)).toHaveAttribute(
       'src',
       expect.stringMatching(/\/images\/logo\/logo\.jpeg$/)
     );
-    expect(within(nav).getByText(/^SUVVIHAR$/i)).toBeInTheDocument();
-    expect(within(nav).getByText(/^GLOBAL TOURS$/i)).toBeInTheDocument();
+    expect(within(nav).getByText('SUVIHAR')).toBeInTheDocument();
+    expect(within(nav).getByText('GLOBAL Tours')).toBeInTheDocument();
+
+    const heroH1 = screen.getByRole('heading', { level: 1 });
+    expect(heroH1).toHaveAttribute('aria-label', 'Welcome to SUVIHAR GLOBAL Tours!');
+    expect(
+      Array.from(heroH1.querySelectorAll('.word-mask-inner'))
+        .map((el) => el.textContent)
+        .join(' ')
+    ).toBe('Welcome to SUVIHAR GLOBAL Tours!');
 
     // Home page displays Upcoming Trip Countdown Marquee placeholder & only the 6 client-approved destinations
     const upcomingRegion = screen.getByRole('region', { name: /Upcoming Trips/i });
@@ -508,13 +533,59 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
     expect(within(lightbox).getByText(/2 \/ 5/i)).toBeInTheDocument();
     fireEvent.click(within(lightbox).getByRole('button', { name: /Close lightbox/i }));
 
-    // Trips page renders the 6 client destinations without unconfirmed scheduled trips or demo packages
-    fireEvent.click(within(nav).getByRole('link', { name: /^Trips$/i }));
+    // Trips & Packages navigation link renders featured Thailand packages (Classic, Signature, Elite) + 6 client destinations
+    const tripsPkgNavLink = within(nav).getByRole('link', { name: /^Trips & Packages$/i });
+    expect(tripsPkgNavLink).toHaveAttribute('href', '#trips');
+    fireEvent.click(tripsPkgNavLink);
     expect(
       await screen.findByRole('heading', { level: 2, name: /Client Destinations/i }, { timeout: 4000 })
     ).toBeInTheDocument();
     expect(screen.queryByLabelText(/Upcoming Trips Schedule/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: /Multi-Stop Tour Packages/i })).not.toBeInTheDocument();
+    expect(tripsPkgNavLink).toHaveClass('active');
+    expect(within(nav).queryByRole('link', { name: /^Thailand Packages$/i })).not.toBeInTheDocument();
+
+    const packagesSection = screen.getByLabelText(/Thailand Travel Packages/i);
+    expect(packagesSection).toBeInTheDocument();
+    expect(within(packagesSection).getByRole('heading', { name: /Classic Package/i })).toBeInTheDocument();
+    expect(within(packagesSection).getByRole('heading', { name: /Signature Package/i })).toBeInTheDocument();
+    expect(within(packagesSection).getByRole('heading', { name: /Elite Package/i })).toBeInTheDocument();
+    expect(within(packagesSection).getByText('₹15,999')).toBeInTheDocument();
+    expect(within(packagesSection).getByText('₹19,999')).toBeInTheDocument();
+    expect(within(packagesSection).getByText('₹24,999')).toBeInTheDocument();
+    expect(within(packagesSection).getAllByText('3-Star Hotel')).toHaveLength(2);
+    expect(within(packagesSection).getByText('4-Star Hotel')).toBeInTheDocument();
+
+    // Package-specific WhatsApp links
+    const classicWa = within(packagesSection).getByRole('link', {
+      name: /Enquire about Thailand Classic Package on WhatsApp/i
+    });
+    expect(decodeURIComponent(classicWa.getAttribute('href'))).toContain(
+      'Hello Suvihar Global Tours! I am interested in the Thailand Classic Package priced at ₹15,999. Please share more details.'
+    );
+    const eliteWa = within(packagesSection).getByRole('link', {
+      name: /Enquire about Thailand Elite Package on WhatsApp/i
+    });
+    expect(decodeURIComponent(eliteWa.getAttribute('href'))).toContain(
+      'Hello Suvihar Global Tours! I am interested in the Thailand Elite Package priced at ₹24,999. Please share more details.'
+    );
+
+    // View Full Itinerary modal displays all 5 days & closes cleanly
+    const itineraryButtons = within(packagesSection).getAllByRole('button', {
+      name: /View Full Itinerary/i
+    });
+    expect(itineraryButtons).toHaveLength(3);
+    fireEvent.click(itineraryButtons[2]);
+    const pkgModal = screen.getByRole('dialog', {
+      name: /Thailand Elite Package Full Itinerary/i
+    });
+    expect(within(pkgModal).getByText('Day 1')).toBeInTheDocument();
+    expect(within(pkgModal).getByText('Day 5')).toBeInTheDocument();
+    expect(within(pkgModal).getByText('Evening cruise dinner')).toBeInTheDocument();
+    expect(within(pkgModal).getByText('Safari World')).toBeInTheDocument();
+    fireEvent.click(within(pkgModal).getByRole('button', { name: /Close itinerary modal/i }));
+    expect(
+      screen.queryByRole('dialog', { name: /Thailand Elite Package Full Itinerary/i })
+    ).not.toBeInTheDocument();
 
     // Footer & Contact page verify official clickable contact links
     const footer = screen.getByRole('contentinfo');
@@ -538,7 +609,7 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
     expect(footerMapsLink).toHaveAttribute('target', '_blank');
 
     expect(
-      screen.getByRole('link', { name: /Chat with SUVVIHAR GLOBAL TOURS on WhatsApp/i })
+      screen.getByRole('link', { name: /Chat with Suvihar Global Tours on WhatsApp/i })
     ).toHaveAttribute('href', WHATSAPP_URL);
 
     fireEvent.click(within(nav).getByRole('link', { name: /^Contact$/i }));
@@ -555,7 +626,7 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
     expect(getDirectionsLink).toHaveAttribute('href', 'https://maps.app.goo.gl/v1JvjsNUzmNi16cP6');
 
     const mapIframe = within(mainSection).getByTitle(
-      /SUVVIHAR GLOBAL TOURS Office Location on Google Maps/i
+      /Suvihar Global Tours Office Location on Google Maps/i
     );
     expect(mapIframe).toBeInTheDocument();
     expect(mapIframe.getAttribute('src')).toContain('output=embed');
@@ -618,11 +689,11 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
       expect(
         await screen.findByRole('heading', { level: 1, name: /About Us/i }, { timeout: 4000 })
       ).toBeInTheDocument();
-      expect(document.title).toBe('SUVVIHAR GLOBAL TOURS — About Our Global Expertise');
+      expect(document.title).toBe('Suvihar Global Tours — About Our Global Expertise');
       expect(screen.queryByText(/48\+ Countries|18k\+|99%/i)).not.toBeInTheDocument();
 
-      // 6. Trips page filter & empty-state experience
-      fireEvent.click(within(nav).getByRole('link', { name: /^Trips$/i }));
+      // 6. Trips & Packages page filter & empty-state experience
+      fireEvent.click(within(nav).getByRole('link', { name: /^Trips & Packages$/i }));
       const searchInput = await screen.findByLabelText(/Search Destination/i, {}, { timeout: 4000 });
       fireEvent.change(searchInput, { target: { value: 'NoSuchDestinationXYZ' } });
       expect(screen.getByText(/No destinations match your current filter/i)).toBeInTheDocument();
@@ -635,7 +706,7 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
       expect(
         await screen.findByLabelText(/Nepal Gallery Section/i, {}, { timeout: 4000 })
       ).toBeInTheDocument();
-      expect(document.title).toBe('SUVVIHAR GLOBAL TOURS — Nepal Travel Gallery');
+      expect(document.title).toBe('Suvihar Global Tours — Nepal Travel Gallery');
 
       // 8. Browser Back/Forward (popstate) synchronizes currentPage and galleryCategory
       act(() => {
@@ -654,7 +725,7 @@ describe('SUVVIHAR GLOBAL TOURS Application & Gallery Navigation', () => {
         await screen.findByLabelText(/Vietnam Gallery Section/i, {}, { timeout: 4000 })
       ).toBeInTheDocument();
       expect(screen.queryByLabelText(/Nepal Gallery Section/i)).not.toBeInTheDocument();
-      expect(document.title).toBe('SUVVIHAR GLOBAL TOURS — Vietnam Travel Gallery');
+      expect(document.title).toBe('Suvihar Global Tours — Vietnam Travel Gallery');
 
       expect(errorSpy).not.toHaveBeenCalled();
       expect(warnSpy).not.toHaveBeenCalled();

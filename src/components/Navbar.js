@@ -100,13 +100,13 @@ export default function Navbar({
           <span className="brand-logo-wrap">
             <img
               src={`${process.env.PUBLIC_URL}/images/logo/logo.jpeg`}
-              alt="SUVVIHAR GLOBAL TOURS logo"
+              alt="Suvihar Global Tours logo"
               className="brand-logo-nav"
             />
           </span>
           <div>
-            <div className="brand-wordmark">SUVVIHAR</div>
-            <div className="brand-sub">GLOBAL TOURS</div>
+            <div className="brand-wordmark">SUVIHAR</div>
+            <div className="brand-sub">GLOBAL Tours</div>
           </div>
         </a>
 
@@ -138,11 +138,13 @@ export default function Navbar({
 
             <li className="nav-item">
               <a
-                className={`nav-link travelik-nav-link ${activeNav === 'trips' ? 'active' : ''}`}
+                className={`nav-link travelik-nav-link ${
+                  activeNav === 'trips' || activeNav === 'packages' ? 'active' : ''
+                }`}
                 href="#trips"
                 onClick={(e) => handleNavClick(e, 'trips')}
               >
-                Trips
+                Trips &amp; Packages
               </a>
             </li>
 
