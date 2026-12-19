@@ -20,7 +20,7 @@ function CounterCard({ target, suffix, label, start }) {
   );
 }
 
-export default function AboutPage({ onOpenBooking, onNavigate }) {
+export default function AboutPage({ onOpenBooking, onNavigate, onSelectGalleryDestination }) {
   const [heroRef, heroVisible] = useScrollReveal();
   const [statsRef, statsVisible] = useScrollReveal();
   const [whyRef, whyVisible] = useScrollReveal();
@@ -207,7 +207,7 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
         </div>
       </section>
 
-      <FaqSection />
+      <FaqSection onSelectDestination={onSelectGalleryDestination} />
     </div>
   );
 }

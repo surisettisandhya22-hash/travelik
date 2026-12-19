@@ -6,7 +6,7 @@ import { Icon } from '../components/Icons';
 
 const TRIP_TYPES = ['Solo / Couple', 'Family Holiday', 'Group / Corporate'];
 
-export default function ContactPage() {
+export default function ContactPage({ onSelectGalleryDestination }) {
   const [heroRef, heroVisible] = useScrollReveal();
   const [formState, setFormState] = useState({
     fullName: '',
@@ -401,7 +401,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <FaqSection compact />
+      <FaqSection compact onSelectDestination={onSelectGalleryDestination} />
     </div>
   );
 }

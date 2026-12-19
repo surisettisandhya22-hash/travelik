@@ -947,4 +947,153 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
       warnSpy.mockRestore();
     }
   }, 40000);
+
+  test('Traveler Guide FAQ destination dropdown expands/collapses and navigates all 6 destinations to their local gallery images', async () => {
+    window.history.replaceState(null, '', '#home');
+    render(<App />);
+
+    const expectedRoutes = [
+      { name: 'Bali', slug: 'bali', folder: '/images/gallery/bali/' },
+      { name: 'Dubai', slug: 'dubai', folder: '/images/gallery/dubai/' },
+      { name: 'Sri Lanka', slug: 'srilanka', folder: '/images/gallery/srilanka/' },
+      { name: 'Thailand', slug: 'thailand', folder: '/images/gallery/thailand/' },
+      { name: 'Vietnam', slug: 'vietnam', folder: '/images/gallery/vietnam/' },
+      { name: 'Nepal', slug: 'nepal', folder: '/images/gallery/nepal/' }
+    ];
+
+    for (const dest of expectedRoutes) {
+      // Navigate back to Home so FAQ section is mounted
+      act(() => {
+        window.history.replaceState(null, '', '#home');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      });
+
+      const faqSection = await screen.findByText(/Which destinations can I explore with Suvihar Global Tours\?/i);
+      const faqContainer = faqSection.closest('#faq');
+      const triggerBtn = within(faqContainer).getByRole('button', {
+        name: /Which destinations can I explore with Suvihar Global Tours\?/i
+      });
+      expect(triggerBtn).toHaveAttribute('aria-expanded', 'true');
+
+      // Verify collapse and re-expand
+      fireEvent.click(triggerBtn);
+      expect(triggerBtn).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.click(triggerBtn);
+      expect(triggerBtn).toHaveAttribute('aria-expanded', 'true');
+
+      const destList = within(faqContainer).getByRole('list', { name: /Explore destinations/i });
+      const destLinks = within(destList).getAllByRole('link');
+      expect(destLinks.map((l) => l.textContent.trim())).toEqual(
+        expectedRoutes.map((r) => r.name)
+      );
+
+      const targetLink = within(destList).getByRole('link', { name: new RegExp(`^${dest.name}$`, 'i') });
+      expect(targetLink).toHaveAttribute('href', `#gallery/${dest.slug}`);
+      fireEvent.click(targetLink);
+
+      const gallerySection = await screen.findByLabelText(
+        new RegExp(`${dest.name} Gallery Section`, 'i'),
+        {},
+        { timeout: 4000 }
+      );
+      expect(window.location.hash).toBe(`#gallery/${dest.slug}`);
+      expect(document.title).toBe(`Suvihar Global Tours — ${dest.name} Travel Gallery`);
+
+      const imgs = gallerySection.querySelectorAll('img');
+      expect(imgs.length).toBe(5);
+      imgs.forEach((img) => {
+        expect(img.getAttribute('src')).toContain(dest.folder);
+      });
+    }
+  }, 40000);
+
+  test('Preloader and page-to-page navigation show 2s initial official logo loader and centered transition loader without duplicates', async () => {
+    jest.useFakeTimers();
+    const origMatchMedia = window.matchMedia;
+    window.matchMedia = jest.fn().mockImplementation((query) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: jest.fn(),
+      removeListener: jest.fn(),
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+      dispatchEvent: jest.fn()
+    }));
+
+    try {
+      window.history.replaceState(null, '', '#home');
+      render(<App />);
+
+      // 1. Initial 2-second brand logo loader with globe, airplane orbit, flight trail & progress bar
+      const initialLoader = screen.getByTestId('initial-brand-loader');
+      expect(initialLoader).toBeInTheDocument();
+      expect(initialLoader).not.toHaveClass('is-lifting');
+      expect(initialLoader.querySelector('.loader-globe-svg')).toBeInTheDocument();
+      expect(initialLoader.querySelector('.loader-flight-trail')).toBeInTheDocument();
+      expect(initialLoader.querySelector('.loader-flight-orbit-plane')).toBeInTheDocument();
+      expect(initialLoader.querySelector('.loader-progress-track')).toBeInTheDocument();
+      const initialLogo = within(initialLoader).getByAltText(/Suvihar Global Tours/i);
+      expect(initialLogo.getAttribute('src')).toContain('/images/logo/logo.jpeg');
+
+      act(() => {
+        jest.advanceTimersByTime(1550);
+      });
+      expect(initialLoader).toHaveClass('is-lifting');
+
+      act(() => {
+        jest.advanceTimersByTime(450);
+      });
+      expect(screen.queryByTestId('initial-brand-loader')).not.toBeInTheDocument();
+
+      // 2. Same-page navigation does not trigger unnecessary loader
+      const nav = screen.getByRole('navigation');
+      fireEvent.click(within(nav).getByRole('link', { name: /^Home$/i }));
+      const navLoader = screen.getByTestId('page-navigation-loader');
+      expect(navLoader).not.toHaveClass('is-active');
+
+      // 3. Home -> About navigation shows centered AnimatedLogoLoader then transitions cleanly
+      fireEvent.click(within(nav).getByRole('link', { name: /^About$/i }));
+      expect(navLoader).toHaveClass('is-active');
+      expect(navLoader.querySelector('.loader-globe-svg')).toBeInTheDocument();
+      expect(navLoader.querySelector('.loader-flight-orbit-plane')).toBeInTheDocument();
+      const navLogo = within(navLoader).getByAltText(/Suvihar Global Tours/i);
+      expect(navLogo.getAttribute('src')).toContain('/images/logo/logo.jpeg');
+
+      act(() => {
+        jest.advanceTimersByTime(360);
+      });
+      act(() => {
+        jest.advanceTimersByTime(220);
+      });
+      expect(navLoader).not.toHaveClass('is-active');
+      expect(
+        await screen.findByRole('heading', { level: 1, name: /About Us/i }, { timeout: 4000 })
+      ).toBeInTheDocument();
+
+      // 4. About -> Trips & Packages navigation shows loader then transitions cleanly
+      fireEvent.click(within(nav).getByRole('link', { name: /^Trips & Packages$/i }));
+      expect(navLoader).toHaveClass('is-active');
+      act(() => {
+        jest.advanceTimersByTime(580);
+      });
+      expect(navLoader).not.toHaveClass('is-active');
+      expect(
+        await screen.findByRole('heading', { level: 2, name: /Client Destinations/i }, { timeout: 4000 })
+      ).toBeInTheDocument();
+
+      // 5. Browser Back navigation (popstate) works immediately without getting blocked by loader
+      act(() => {
+        window.history.replaceState(null, '', '#about');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      });
+      expect(navLoader).not.toHaveClass('is-active');
+      expect(
+        await screen.findByRole('heading', { level: 1, name: /About Us/i }, { timeout: 4000 })
+      ).toBeInTheDocument();
+    } finally {
+      window.matchMedia = origMatchMedia;
+      jest.useRealTimers();
+    }
+  });
 });

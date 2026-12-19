@@ -85,7 +85,7 @@ export default function HomePage({
       <ExperiencesAboutSection onOpenBooking={onOpenBooking} compactAbout />
 
       {/* Frequently Asked Questions */}
-      <FaqSection compact />
+      <FaqSection compact onSelectDestination={onSelectGalleryDestination} />
     </div>
   );
 }

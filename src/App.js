@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Preloader from './components/Preloader';
+import AnimatedLogoLoader from './components/AnimatedLogoLoader';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -86,6 +87,7 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState(null);
   const toastTimerRef = useRef(null);
   const navTimerRef = useRef(null);
+  const navExitTimerRef = useRef(null);
 
   const [modalDestination, setModalDestination] = useState(null);
   const [bookingModalState, setBookingModalState] = useState({
@@ -120,6 +122,9 @@ export default function App() {
 
   useEffect(() => {
     const syncFromUrl = () => {
+      if (navTimerRef.current) clearTimeout(navTimerRef.current);
+      if (navExitTimerRef.current) clearTimeout(navExitTimerRef.current);
+      setPageVeil(false);
       const target = getHashTarget();
       setCurrentPage((prev) => (prev === target.page ? prev : target.page));
       setGalleryCategory((prev) =>
@@ -192,6 +197,7 @@ export default function App() {
     return () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
       if (navTimerRef.current) clearTimeout(navTimerRef.current);
+      if (navExitTimerRef.current) clearTimeout(navExitTimerRef.current);
     };
   }, []);
 
@@ -232,6 +238,7 @@ export default function App() {
       }
 
       if (navTimerRef.current) clearTimeout(navTimerRef.current);
+      if (navExitTimerRef.current) clearTimeout(navExitTimerRef.current);
       setPageVeil(true);
       navTimerRef.current = setTimeout(() => {
         setCurrentPage(nextPage);
@@ -241,8 +248,8 @@ export default function App() {
         if (shouldScrollTop) {
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
-        setTimeout(() => setPageVeil(false), 160);
-      }, 170);
+        navExitTimerRef.current = setTimeout(() => setPageVeil(false), 220);
+      }, 360);
     },
     [currentPage]
   );
@@ -346,13 +353,16 @@ export default function App() {
 
   return (
     <div className="travelik-app">
-      <Preloader />
+      <Preloader suppressed={pageVeil} />
       <CustomCursor />
 
       <div
         className={`page-transition-veil ${pageVeil ? 'is-active' : ''}`}
+        data-testid="page-navigation-loader"
         aria-hidden="true"
-      />
+      >
+        {pageVeil && <AnimatedLogoLoader compact />}
+      </div>
 
       <div
         className="scroll-progress-bar"
@@ -421,10 +431,16 @@ export default function App() {
           )}
 
           {currentPage === 'about' && (
-            <AboutPage onOpenBooking={handleOpenBooking} onNavigate={handleNavigate} />
+            <AboutPage
+              onOpenBooking={handleOpenBooking}
+              onNavigate={handleNavigate}
+              onSelectGalleryDestination={handleSelectGalleryDestination}
+            />
           )}
 
-          {currentPage === 'contact' && <ContactPage />}
+          {currentPage === 'contact' && (
+            <ContactPage onSelectGalleryDestination={handleSelectGalleryDestination} />
+          )}
         </Suspense>
       </main>
 

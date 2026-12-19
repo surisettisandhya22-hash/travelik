@@ -3,11 +3,20 @@ import { FAQ_ITEMS } from '../data/travelData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { Icon } from './Icons';
 
-export default function FaqSection({ compact = false }) {
+const FAQ_DESTINATIONS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
+
+export default function FaqSection({ compact = false, onSelectDestination }) {
   const [sectionRef, isVisible] = useScrollReveal();
   const [openId, setOpenId] = useState(FAQ_ITEMS[0].id);
 
   const items = compact ? FAQ_ITEMS.slice(0, 4) : FAQ_ITEMS;
+
+  const handleDestinationClick = (e, destName) => {
+    if (onSelectDestination) {
+      e.preventDefault();
+      onSelectDestination(destName);
+    }
+  };
 
   return (
     <section id="faq" className="section-band bg-surface-white">
@@ -33,6 +42,7 @@ export default function FaqSection({ compact = false }) {
             <div className="d-flex flex-column gap-3">
               {items.map((item) => {
                 const isOpen = openId === item.id;
+                const isDestinationFaq = item.id === 'faq1';
                 return (
                   <div
                     key={item.id}
@@ -42,6 +52,7 @@ export default function FaqSection({ compact = false }) {
                       type="button"
                       className="faq-trigger-btn"
                       aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${item.id}`}
                       onClick={() => setOpenId(isOpen ? null : item.id)}
                     >
                       <span className="fw-bold text-ink text-start">{item.question}</span>
@@ -49,11 +60,40 @@ export default function FaqSection({ compact = false }) {
                         <Icon name="chevron-down" size={18} />
                       </span>
                     </button>
-                    {isOpen && (
-                      <div className="faq-answer-body">
-                        <p className="small text-body-muted mb-0">{item.answer}</p>
+                    <div
+                      id={`faq-panel-${item.id}`}
+                      className={`faq-accordion-collapse ${isOpen ? 'is-open' : ''}`}
+                      aria-hidden={!isOpen}
+                    >
+                      <div className="faq-accordion-inner">
+                        <div className="faq-answer-body">
+                          <p className="small text-body-muted mb-0">{item.answer}</p>
+                          {isDestinationFaq && (
+                            <ul
+                              className="faq-destinations-grid mt-3 mb-0 list-unstyled"
+                              aria-label="Explore destinations"
+                            >
+                              {FAQ_DESTINATIONS.map((dest) => {
+                                const slug = dest.toLowerCase().replace(/\s+/g, '');
+                                return (
+                                  <li key={dest}>
+                                    <a
+                                      href={`#gallery/${slug}`}
+                                      className="faq-destination-link"
+                                      tabIndex={isOpen ? 0 : -1}
+                                      onClick={(e) => handleDestinationClick(e, dest)}
+                                    >
+                                      <span>{dest}</span>
+                                      <Icon name="arrow-right" size={14} className="text-teal-accent" />
+                                    </a>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
