@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
+import Footer from './components/Footer';
 import TripsStatusBoard from './components/TripsStatusBoard';
 import UpcomingTripsStrip from './components/UpcomingTripsStrip';
 import {
@@ -61,14 +62,12 @@ describe('Image assets & format verification', () => {
       'Vietnam',
       'Nepal'
     ]);
-    expect(UPCOMING_TRIP.isConfirmed).toBe(false);
-    expect(UPCOMING_TRIP.bookingClosingDate).toBeNull();
-    expect(UPCOMING_TRIP.demoCountdown).toEqual({
-      days: 27,
-      hours: 12,
-      minutes: 45,
-      seconds: 30
-    });
+    expect(UPCOMING_TRIP.isConfirmed).toBe(true);
+    expect(UPCOMING_TRIP.bookingClosingDate).toBe('2026-12-24');
+    expect(UPCOMING_TRIP.bookingClosingIso).toBe('2026-12-24T23:59:00+05:30');
+    expect(UPCOMING_TRIP.tripStartLabel).toBe('TRIPS START: 25 DECEMBER 2026');
+    expect(UPCOMING_TRIP.timeZone).toBe('Asia/Kolkata');
+    expect(UPCOMING_TRIP.demoCountdown).toBeUndefined();
     expect(UPCOMING_TRIP.destination).toBe('THAILAND');
     expect(UPCOMING_TRIP.tagline).toBe('Your next journey starts with Suvihar Global Tours');
     expect(SCHEDULED_TRIPS).toEqual([]);
@@ -214,33 +213,43 @@ describe('Automatic trip status & countdown transitions', () => {
     ).not.toBeInTheDocument();
   });
 
-  test('UpcomingTripsStrip renders THAILAND demo preview safely, falls back to -- without demoCountdown, runs live 4-unit countdown when confirmed, and displays BOOKING CLOSED at zero', () => {
+  test('UpcomingTripsStrip runs live THAILAND countdown to Dec 24 2026 11:59 PM IST, falls back to -- without closing date, and displays BOOKING CLOSED at zero', () => {
     jest.useFakeTimers();
 
-    // 1. Default UPCOMING_TRIP renders THAILAND with demo preview numbers (27 / 12 / 45 / 30, no active timer)
+    // 1. Default UPCOMING_TRIP renders THAILAND with live countdown to 2026-12-24T23:59:00+05:30 (no demo label)
+    jest.setSystemTime(new Date('2026-12-19T11:54:29+05:30'));
     const { container, rerender } = render(<UpcomingTripsStrip />);
-    const placeholderBanner = container.querySelector('.upcoming-banner-inner');
+    const liveBanner = container.querySelector('.upcoming-banner-inner');
     expect(container.querySelector('.upcoming-banner-wrapper')).toBeInTheDocument();
     expect(container.querySelector('.upcoming-title-marquee-track')).toBeInTheDocument();
     expect(container.querySelectorAll('.upcoming-title-marquee-item')).toHaveLength(4);
     expect(container.querySelector('marquee')).toBeNull();
-    expect(within(placeholderBanner).getByText(/^UPCOMING TRIP$/i)).toBeInTheDocument();
+    expect(within(liveBanner).getByText(/^UPCOMING TRIP$/i)).toBeInTheDocument();
+    expect(within(liveBanner).getByText(/^TRIPS START: 25 DECEMBER 2026$/i)).toBeInTheDocument();
     expect(
-      within(placeholderBanner).getByRole('heading', { name: /^THAILAND$/i })
+      within(liveBanner).getByRole('heading', { name: /^THAILAND$/i })
     ).toBeInTheDocument();
     expect(
-      within(placeholderBanner).getByText(/Your next journey starts with Suvihar Global Tours/i)
+      within(liveBanner).getByText(/Your next journey starts with Suvihar Global Tours/i)
     ).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText('DEMO PREVIEW • CLOSING DATE TBA')).toBeInTheDocument();
-    expect(within(placeholderBanner).queryByRole('timer')).not.toBeInTheDocument();
-    expect(within(placeholderBanner).getByText('27')).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText('12')).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText('45')).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText('30')).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText('DAYS')).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText('HOURS')).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText('MINUTES')).toBeInTheDocument();
-    expect(within(placeholderBanner).getByText('SECONDS')).toBeInTheDocument();
+    expect(within(liveBanner).queryByText(/DEMO PREVIEW/i)).not.toBeInTheDocument();
+    expect(within(liveBanner).getByText(/BOOKING CLOSES IN/i)).toBeInTheDocument();
+    const liveTimer = within(liveBanner).getByRole('timer', {
+      name: /Booking closing countdown for THAILAND/i
+    });
+    expect(within(liveTimer).getByText('05')).toBeInTheDocument();
+    expect(within(liveTimer).getByText('12')).toBeInTheDocument();
+    expect(within(liveTimer).getByText('04')).toBeInTheDocument();
+    expect(within(liveTimer).getByText('31')).toBeInTheDocument();
+    expect(within(liveTimer).getByText('DAYS')).toBeInTheDocument();
+    expect(within(liveTimer).getByText('HOURS')).toBeInTheDocument();
+    expect(within(liveTimer).getByText('MINUTES')).toBeInTheDocument();
+    expect(within(liveTimer).getByText('SECONDS')).toBeInTheDocument();
+
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
+    expect(within(liveTimer).getByText('30')).toBeInTheDocument();
 
     // Unconfirmed trip without destination falls back cleanly to THAILAND with '--'
     rerender(
@@ -315,6 +324,42 @@ describe('Automatic trip status & countdown transitions', () => {
     expect(getBookingStatus(customTrip, dec20Ms)).toBe('open');
     expect(WHATSAPP_URL.startsWith('https://wa.me/917013392123?text=')).toBe(true);
     expect(decodeURIComponent(WHATSAPP_URL.split('?text=')[1])).toBe(WHATSAPP_ENQUIRY_MESSAGE);
+  });
+
+  test('Footer Destination Local Times renders all six IANA timezones accurately and updates every second', () => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-19T04:00:59Z'));
+
+    const { unmount } = render(
+      <Footer
+        onNavigate={() => {}}
+        onSelectGalleryDestination={() => {}}
+        onOpenBooking={() => {}}
+      />
+    );
+
+    const footer = screen.getByRole('contentinfo');
+    expect(within(footer).getByLabelText('Dubai (Dubai) local time')).toHaveTextContent('Dubai08:00');
+    expect(within(footer).getByLabelText('Bali (Bali) local time')).toHaveTextContent('Bali12:00');
+    expect(within(footer).getByLabelText('Sri Lanka (Colombo) local time')).toHaveTextContent('Colombo09:30');
+    expect(within(footer).getByLabelText('Thailand (Bangkok) local time')).toHaveTextContent('Bangkok11:00');
+    expect(within(footer).getByLabelText('Vietnam (Hanoi) local time')).toHaveTextContent('Hanoi11:00');
+    expect(within(footer).getByLabelText('Nepal (Kathmandu) local time')).toHaveTextContent('Kathmandu09:45');
+    expect(within(footer).queryByText('--:--')).not.toBeInTheDocument();
+
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
+
+    expect(within(footer).getByLabelText('Dubai (Dubai) local time')).toHaveTextContent('Dubai08:01');
+    expect(within(footer).getByLabelText('Bali (Bali) local time')).toHaveTextContent('Bali12:01');
+    expect(within(footer).getByLabelText('Sri Lanka (Colombo) local time')).toHaveTextContent('Colombo09:31');
+    expect(within(footer).getByLabelText('Thailand (Bangkok) local time')).toHaveTextContent('Bangkok11:01');
+    expect(within(footer).getByLabelText('Vietnam (Hanoi) local time')).toHaveTextContent('Hanoi11:01');
+    expect(within(footer).getByLabelText('Nepal (Kathmandu) local time')).toHaveTextContent('Kathmandu09:46');
+
+    unmount();
+    expect(jest.getTimerCount()).toBe(0);
   });
 });
 
@@ -543,6 +588,8 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
     expect(screen.queryByLabelText(/Upcoming Trips Schedule/i)).not.toBeInTheDocument();
     expect(tripsPkgNavLink).toHaveClass('active');
     expect(within(nav).queryByRole('link', { name: /^Thailand Packages$/i })).not.toBeInTheDocument();
+    expect(within(nav).queryByLabelText(/Select currency/i)).not.toBeInTheDocument();
+    expect(within(nav).queryByText(/USD/i)).not.toBeInTheDocument();
 
     const packagesSection = screen.getByLabelText(/Thailand Travel Packages/i);
     expect(packagesSection).toBeInTheDocument();
@@ -587,8 +634,20 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
       screen.queryByRole('dialog', { name: /Thailand Elite Package Full Itinerary/i })
     ).not.toBeInTheDocument();
 
-    // Footer & Contact page verify official clickable contact links
+    // Footer & Contact page verify official clickable contact links and all 6 destination local times
     const footer = screen.getByRole('contentinfo');
+    [
+      { label: /Dubai \(Dubai\) local time/i, city: 'Dubai' },
+      { label: /Bali \(Bali\) local time/i, city: 'Bali' },
+      { label: /Sri Lanka \(Colombo\) local time/i, city: 'Colombo' },
+      { label: /Thailand \(Bangkok\) local time/i, city: 'Bangkok' },
+      { label: /Vietnam \(Hanoi\) local time/i, city: 'Hanoi' },
+      { label: /Nepal \(Kathmandu\) local time/i, city: 'Kathmandu' }
+    ].forEach(({ label, city }) => {
+      const clockCard = within(footer).getByLabelText(label);
+      expect(within(clockCard).getByText(city)).toBeInTheDocument();
+      expect(clockCard.textContent).toMatch(/\d{2}:\d{2}/);
+    });
     expect(within(footer).getByRole('link', { name: /\+91 70133 92123/i })).toHaveAttribute(
       'href',
       'tel:+917013392123'
@@ -673,9 +732,92 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
       fireEvent.keyDown(window, { key: 'Escape' });
       expect(screen.queryByRole('dialog', { name: /Thailand details/i })).not.toBeInTheDocument();
 
-      // 3. Window Portal mode switch
+      // 3. Window Portal mode switch & full 6-destination selector (including Sri Lanka – CMB, never truncated "Sri")
+      const windowSection = document.getElementById('window-portal');
+      expect(windowSection).toBeInTheDocument();
+      const windowButtons = Array.from(windowSection.querySelectorAll('.window-dest-btn'));
+      expect(windowButtons).toHaveLength(6);
+      [
+        { name: 'Bali', code: 'DPS' },
+        { name: 'Dubai', code: 'DXB' },
+        { name: 'Sri Lanka', code: 'CMB' },
+        { name: 'Thailand', code: 'BKK' },
+        { name: 'Vietnam', code: 'HAN' },
+        { name: 'Nepal', code: 'KTM' }
+      ].forEach(({ name, code }, idx) => {
+        expect(windowButtons[idx]).toHaveTextContent(name);
+        expect(windowButtons[idx]).toHaveTextContent(code);
+      });
+      fireEvent.click(within(windowSection).getByRole('button', { name: /Sri Lanka/i }));
+      const exploreSriLankaBtn = within(windowSection).getByRole('button', {
+        name: /Explore Sri Lanka/i
+      });
+      expect(exploreSriLankaBtn).toBeInTheDocument();
+      fireEvent.click(exploreSriLankaBtn);
+      expect(screen.getByRole('dialog', { name: /Sri Lanka details/i })).toBeInTheDocument();
+      fireEvent.keyDown(window, { key: 'Escape' });
+
       fireEvent.click(screen.getByRole('button', { name: /Scenic Train Window/i }));
       expect(screen.getByText(/SCENIC RAIL PASSAGE/i)).toBeInTheDocument();
+
+      // 3b. Interactive Globe / Launch Custom Flight Path
+      // Default route: India -> Bali (DPS); Default featured destination beacon: Thailand (BKK)
+      const globeSection = document.getElementById('globe');
+      expect(globeSection).toBeInTheDocument();
+      const fromHubSelect = within(globeSection).getByLabelText(/^From Hub$/i);
+      const toDestSelect = within(globeSection).getByLabelText(/^To Destination$/i);
+
+      expect(
+        Array.from(fromHubSelect.querySelectorAll('option')).map((o) => o.textContent.trim())
+      ).toEqual(['🇮🇳 India']);
+      expect(
+        Array.from(toDestSelect.querySelectorAll('option')).map((o) => o.textContent.trim())
+      ).toEqual([
+        '🇮🇩 Bali (DPS)',
+        '🇦🇪 Dubai (DXB)',
+        '🇱🇰 Sri Lanka (CMB)',
+        '🇹🇭 Thailand (BKK)',
+        '🇻🇳 Vietnam (HAN)',
+        '🇳🇵 Nepal (KTM)'
+      ]);
+      expect(toDestSelect.value).toBe('bali');
+
+      // Thailand is the default featured highlighted destination on the globe (independent of India -> Bali flight path)
+      expect(within(globeSection).getByText(/Featured • Thailand • BKK/i)).toBeInTheDocument();
+      expect(within(globeSection).getByText('Thailand, Thailand (BKK)')).toBeInTheDocument();
+      expect(within(globeSection).getByRole('button', { name: /Open Thailand Popup/i })).toBeInTheDocument();
+
+      // Default active flight path indicator displays India -> Bali (DPS)
+      expect(globeSection.querySelector('.globe-route-chip')).toHaveTextContent(/India\s*→\s*Bali \(DPS\)/i);
+
+      // Verify India departure flag + all 6 India-to-destination Enquire buttons (and no non-India curated routes)
+      expect(within(globeSection).getAllByRole('img', { name: /India flag/i }).length).toBeGreaterThan(0);
+      expect(globeSection.querySelectorAll('.route-select-item')).toHaveLength(6);
+      ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'].forEach((destName) => {
+        expect(
+          within(globeSection).getByText(new RegExp(`India → ${destName} • Custom Plan`))
+        ).toBeInTheDocument();
+        const enquireLink = within(globeSection).getByRole('link', {
+          name: new RegExp(`Enquire about India to ${destName} route on WhatsApp`, 'i')
+        });
+        expect(decodeURIComponent(enquireLink.getAttribute('href'))).toContain(
+          `India to ${destName}`
+        );
+      });
+      expect(within(globeSection).queryByText(/Dubai → Bali • Custom Plan/)).not.toBeInTheDocument();
+
+      // Selecting Sri Lanka updates the active flight route to India -> Sri Lanka (CMB) while keeping Thailand featured
+      fireEvent.change(toDestSelect, { target: { value: 'srilanka' } });
+      fireEvent.click(within(globeSection).getByRole('button', { name: /Fly custom route/i }));
+      const customEnquireLink = within(globeSection).getByRole('link', {
+        name: /Enquire about India to Sri Lanka flight route on WhatsApp/i
+      });
+      expect(decodeURIComponent(customEnquireLink.getAttribute('href'))).toContain('India to Sri Lanka');
+      expect(within(globeSection).getByText(/Featured • Thailand • BKK/i)).toBeInTheDocument();
+      expect(within(globeSection).getByText('Thailand, Thailand (BKK)')).toBeInTheDocument();
+
+      // Reset route to Bali
+      fireEvent.change(toDestSelect, { target: { value: 'bali' } });
 
       // 4. Booking Modal (opened via existing CTA) & Navbar has no "Plan Journey" button
       const nav = screen.getByRole('navigation');
@@ -684,20 +826,91 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
       expect(screen.getByRole('dialog', { name: /Concierge booking planner/i })).toBeInTheDocument();
       fireEvent.click(screen.getByRole('button', { name: /Close modal/i }));
 
-      // 5. About page + SEO title + zero removed destination claims
+      // 5. About page + 6 individual destination service cards + SEO title + zero removed destination claims
       fireEvent.click(within(nav).getByRole('link', { name: /^About$/i }));
       expect(
         await screen.findByRole('heading', { level: 1, name: /About Us/i }, { timeout: 4000 })
       ).toBeInTheDocument();
       expect(document.title).toBe('Suvihar Global Tours — About Our Global Expertise');
       expect(screen.queryByText(/48\+ Countries|18k\+|99%/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Custom Plans/i)).not.toBeInTheDocument();
+      const craftSection = screen.getByRole('region', {
+        name: /Signature Suvihar Global Tours Services/i
+      });
+      [
+        { badge: 'BALI', title: 'Bali Island & Rice Fields' },
+        { badge: 'DUBAI', title: 'Dubai City & Desert Experiences' },
+        { badge: 'SRI LANKA', title: 'Sri Lanka Beaches & Tea Gardens' },
+        { badge: 'THAILAND', title: 'Thailand Tropical Beaches & City Experiences' },
+        { badge: 'VIETNAM', title: 'Vietnam Landscapes & Culture' },
+        { badge: 'NEPAL', title: 'Nepal – Where Nature Meets Culture' }
+      ].forEach(({ badge, title }) => {
+        expect(within(craftSection).getByText(badge)).toBeInTheDocument();
+        expect(within(craftSection).getByRole('heading', { level: 3, name: title })).toBeInTheDocument();
+      });
+      expect(craftSection.querySelectorAll('.craft-service-card')).toHaveLength(6);
+      expect(craftSection.querySelectorAll('img.craft-service-bg')).toHaveLength(6);
+      const featuredCraftCard = craftSection.querySelector('.craft-service-card.is-featured');
+      expect(featuredCraftCard).toBeInTheDocument();
+      expect(within(featuredCraftCard).getByText('THAILAND')).toBeInTheDocument();
+      expect(within(featuredCraftCard).getByText(/FEATURED DESTINATION/i)).toBeInTheDocument();
 
-      // 6. Trips & Packages page filter & empty-state experience
+      // 6. Trips & Packages page dropdown filters (6 destinations, 28 Indian states + 8 UTs, 7 styles) & empty-state reset
       fireEvent.click(within(nav).getByRole('link', { name: /^Trips & Packages$/i }));
-      const searchInput = await screen.findByLabelText(/Search Destination/i, {}, { timeout: 4000 });
-      fireEvent.change(searchInput, { target: { value: 'NoSuchDestinationXYZ' } });
+      const destSelect = await screen.findByLabelText(/Search Destination/i, {}, { timeout: 4000 });
+      const regionSelect = screen.getByLabelText(/^Region$/i);
+      const styleSelect = screen.getByLabelText(/^Reference$/i);
+
+      expect(
+        Array.from(destSelect.querySelectorAll('option')).map((o) => o.textContent.trim())
+      ).toEqual(['All Destinations', 'Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal']);
+
+      const regionOptions = Array.from(regionSelect.querySelectorAll('option')).map((o) =>
+        o.textContent.trim()
+      );
+      expect(regionOptions[0]).toBe('All Regions');
+      expect(regionOptions[1]).toBe('Select Indian State / UT');
+      // 1 All Regions + 1 disabled placeholder + 28 states + 8 UTs = 38 options
+      expect(regionOptions).toHaveLength(38);
+      expect(regionOptions).toContain('Andhra Pradesh');
+      expect(regionOptions).toContain('West Bengal');
+      expect(regionOptions).toContain('Delhi');
+      expect(regionOptions).toContain('Puducherry');
+
+      expect(
+        Array.from(styleSelect.querySelectorAll('option')).map((o) => o.textContent.trim())
+      ).toEqual([
+        'All',
+        'Island Escape',
+        'City & Desert',
+        'Scenic & Culture',
+        'Beaches & City',
+        'Nature & Culture',
+        'Himalayan Heritage'
+      ]);
+
+      // Selecting Thailand filters to 1 destination + shows Thailand packages
+      fireEvent.change(destSelect, { target: { value: 'Thailand' } });
+      expect(screen.getByText(/Showing 1 curated destination$/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/Thailand Travel Packages/i)).toBeInTheDocument();
+
+      // Selecting All Destinations restores all 6
+      fireEvent.change(destSelect, { target: { value: 'All' } });
+      expect(screen.getByText(/Showing 6 curated destinations/i)).toBeInTheDocument();
+
+      // Selecting an Indian State displays empty state without inventing Indian packages
+      fireEvent.change(regionSelect, { target: { value: 'Andhra Pradesh' } });
       expect(screen.getByText(/No destinations match your current filter/i)).toBeInTheDocument();
+      expect(screen.queryByLabelText(/Thailand Travel Packages/i)).not.toBeInTheDocument();
+
       fireEvent.click(screen.getByRole('button', { name: /Show All Destinations/i }));
+      expect(screen.getByText(/Showing 6 curated destinations/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/Thailand Travel Packages/i)).toBeInTheDocument();
+
+      // Selecting a Style filters cleanly without breaking other filters
+      fireEvent.change(styleSelect, { target: { value: 'Island Escape' } });
+      expect(screen.getByText(/Showing 1 curated destination$/i)).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /^Reset$/i }));
       expect(screen.getByText(/Showing 6 curated destinations/i)).toBeInTheDocument();
 
       // 7. Footer destination link opens corresponding Gallery destination
@@ -733,5 +946,5 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
       errorSpy.mockRestore();
       warnSpy.mockRestore();
     }
-  }, 25000);
+  }, 40000);
 });

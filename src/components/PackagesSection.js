@@ -4,7 +4,11 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import SmartImage from './SmartImage';
 import { Icon } from './Icons';
 
-export default function PackagesSection() {
+export default function PackagesSection({
+  selectedDestination = 'All',
+  selectedRegion = 'All',
+  selectedStyle = 'All'
+}) {
   const [sectionRef, isVisible] = useScrollReveal();
   const [selectedPackage, setSelectedPackage] = useState(null);
   const closeBtnRef = useRef(null);
@@ -32,7 +36,13 @@ export default function PackagesSection() {
     };
   }, [selectedPackage]);
 
-  const packagesList = Array.isArray(TOUR_PACKAGES) ? TOUR_PACKAGES : [];
+  const basePackages = Array.isArray(TOUR_PACKAGES) ? TOUR_PACKAGES : [];
+  const packagesList = basePackages.filter((pkg) => {
+    const matchDest = selectedDestination === 'All' || pkg.destination === selectedDestination;
+    const matchRegion = selectedRegion === 'All' || pkg.region === selectedRegion;
+    const matchStyle = selectedStyle === 'All' || pkg.style === selectedStyle;
+    return matchDest && matchRegion && matchStyle;
+  });
   if (packagesList.length === 0) return null;
 
   return (

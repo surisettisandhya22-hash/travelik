@@ -173,9 +173,9 @@ export default function WindowPortalSection({
                       <button
                         type="button"
                         onClick={() => onChangeWindowId(dest.id)}
-                        className={`window-dest-btn ${active ? 'is-active' : ''}`}
+                        className={`window-dest-btn h-100 ${active ? 'is-active' : ''}`}
                       >
-                        <div className="d-flex align-items-center gap-2">
+                        <div className="d-flex align-items-center gap-2 w-100">
                           <SmartImage
                             src={dest.image}
                             alt={dest.name}
@@ -183,9 +183,9 @@ export default function WindowPortalSection({
                             height="34"
                             className="rounded-2 object-fit-cover flex-shrink-0"
                           />
-                          <div className="overflow-hidden">
-                            <div className="small fw-bold text-truncate text-ink">
-                              {dest.name.split(' ')[0]}
+                          <div className="min-w-0">
+                            <div className="small fw-bold text-ink lh-sm">
+                              {dest.name}
                             </div>
                             <div style={{ fontSize: '0.68rem' }} className="text-teal-accent fw-bold">
                               {dest.code}

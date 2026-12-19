@@ -75,20 +75,38 @@ export const CONTINENT_POLYGONS = [
   ]
 ];
 
-export const GLOBE_HUBS = [
-  { id: 'bali', name: 'Bali', city: 'Bali Island', country: 'Indonesia', lat: -8.41, lon: 115.19, region: 'Southeast Asia', code: 'DPS' },
-  { id: 'dubai', name: 'Dubai', city: 'Dubai', country: 'UAE', lat: 25.20, lon: 55.27, region: 'Middle East', code: 'DXB' },
-  { id: 'srilanka', name: 'Sri Lanka', city: 'Colombo & Hills', country: 'Sri Lanka', lat: 6.93, lon: 79.86, region: 'South Asia', code: 'CMB' },
-  { id: 'thailand', name: 'Thailand', city: 'Bangkok & Pattaya', country: 'Thailand', lat: 13.76, lon: 100.50, region: 'Southeast Asia', code: 'BKK' },
-  { id: 'vietnam', name: 'Vietnam', city: 'Vietnam', country: 'Vietnam', lat: 21.03, lon: 105.85, region: 'Southeast Asia', code: 'HAN' },
-  { id: 'nepal', name: 'Nepal', city: 'Himalayas', country: 'Nepal', lat: 27.72, lon: 85.32, region: 'South Asia', code: 'KTM' }
+export const INDIA_HUB = {
+  id: 'india',
+  name: 'India',
+  city: 'India',
+  country: 'India',
+  lat: 21.15,
+  lon: 79.09,
+  region: 'South Asia',
+  code: null,
+  flag: '🇮🇳',
+  countryCode: 'IN',
+  isOriginOnly: true
+};
+
+export const DESTINATION_HUBS = [
+  { id: 'bali', name: 'Bali', city: 'Bali Island', country: 'Indonesia', lat: -8.41, lon: 115.19, region: 'Southeast Asia', code: 'DPS', flag: '🇮🇩', countryCode: 'ID' },
+  { id: 'dubai', name: 'Dubai', city: 'Dubai', country: 'UAE', lat: 25.20, lon: 55.27, region: 'Middle East', code: 'DXB', flag: '🇦🇪', countryCode: 'AE' },
+  { id: 'srilanka', name: 'Sri Lanka', city: 'Colombo & Hills', country: 'Sri Lanka', lat: 6.93, lon: 79.86, region: 'South Asia', code: 'CMB', flag: '🇱🇰', countryCode: 'LK' },
+  { id: 'thailand', name: 'Thailand', city: 'Bangkok & Pattaya', country: 'Thailand', lat: 13.76, lon: 100.50, region: 'Southeast Asia', code: 'BKK', flag: '🇹🇭', countryCode: 'TH' },
+  { id: 'vietnam', name: 'Vietnam', city: 'Vietnam', country: 'Vietnam', lat: 21.03, lon: 105.85, region: 'Southeast Asia', code: 'HAN', flag: '🇻🇳', countryCode: 'VN' },
+  { id: 'nepal', name: 'Nepal', city: 'Himalayas', country: 'Nepal', lat: 27.72, lon: 85.32, region: 'South Asia', code: 'KTM', flag: '🇳🇵', countryCode: 'NP' }
 ];
 
+export const FROM_HUBS = [INDIA_HUB];
+
+export const GLOBE_HUBS = [INDIA_HUB, ...DESTINATION_HUBS];
+
 export const FLIGHT_ROUTES = [
-  { id: 'r0', from: 'dubai', to: 'bali', duration: 'Custom Plan', distance: 'Dubai → Bali', aircraft: 'Tailored Travel Route', price: 'Enquire' },
-  { id: 'r1', from: 'dubai', to: 'srilanka', duration: 'Custom Plan', distance: 'Dubai → Sri Lanka', aircraft: 'Tailored Travel Route', price: 'Enquire' },
-  { id: 'r2', from: 'srilanka', to: 'thailand', duration: 'Custom Plan', distance: 'Sri Lanka → Thailand', aircraft: 'Tailored Travel Route', price: 'Enquire' },
-  { id: 'r3', from: 'thailand', to: 'vietnam', duration: 'Custom Plan', distance: 'Thailand → Vietnam', aircraft: 'Tailored Travel Route', price: 'Enquire' },
-  { id: 'r4', from: 'vietnam', to: 'nepal', duration: 'Custom Plan', distance: 'Vietnam → Nepal', aircraft: 'Tailored Travel Route', price: 'Enquire' },
-  { id: 'r5', from: 'nepal', to: 'bali', duration: 'Custom Plan', distance: 'Nepal → Bali', aircraft: 'Tailored Travel Route', price: 'Enquire' }
+  { id: 'in-bali', from: 'india', to: 'bali', duration: 'Custom Plan', distance: 'India → Bali', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'in-dubai', from: 'india', to: 'dubai', duration: 'Custom Plan', distance: 'India → Dubai', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'in-srilanka', from: 'india', to: 'srilanka', duration: 'Custom Plan', distance: 'India → Sri Lanka', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'in-thailand', from: 'india', to: 'thailand', duration: 'Custom Plan', distance: 'India → Thailand', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'in-vietnam', from: 'india', to: 'vietnam', duration: 'Custom Plan', distance: 'India → Vietnam', aircraft: 'Tailored Travel Route', price: 'Enquire' },
+  { id: 'in-nepal', from: 'india', to: 'nepal', duration: 'Custom Plan', distance: 'India → Nepal', aircraft: 'Tailored Travel Route', price: 'Enquire' }
 ];

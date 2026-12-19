@@ -118,7 +118,7 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
       )}
 
       {/* Our Services */}
-      <section className="section-band bg-surface-soft">
+      <section className="section-band bg-surface-soft" aria-label="Signature Suvihar Global Tours Services">
         <div className="container">
           <div className="text-center mx-auto mb-4 pb-2" style={{ maxWidth: '640px' }}>
             <span className="eyebrow-pill mb-2">
@@ -134,27 +134,42 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
           </div>
 
           <div className="row g-4">
-            {EXPERIENCES.map((service) => (
-              <div key={service.id} className="col-md-6">
-                <div className="experience-card h-100">
-                  <div className="d-flex align-items-start gap-3">
-                    <div className="brand-mark flex-shrink-0">
-                      <Icon name={service.icon} size={20} />
-                    </div>
-                    <div>
-                      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-                        <span className="small text-teal-accent fw-bold text-uppercase">
-                          {service.subtitle}
+            {EXPERIENCES.map((service) => {
+              const isFeatured = service.id === 'exp-thailand';
+              return (
+                <div key={service.id} className="col-12 col-md-6 col-lg-4">
+                  <article className={`craft-service-card h-100 ${isFeatured ? 'is-featured' : ''}`}>
+                    <SmartImage
+                      src={service.image}
+                      alt={`${service.metric} — ${service.title}`}
+                      className="craft-service-bg"
+                    />
+                    <div className="craft-service-overlay" aria-hidden="true" />
+                    <div className="craft-service-content">
+                      <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <div className="d-flex flex-wrap align-items-center gap-2 min-w-0">
+                          <span className="craft-service-dest-badge">{service.metric}</span>
+                          {isFeatured && (
+                            <span className="craft-service-featured-badge">
+                              <Icon name="sparkles" size={11} /> FEATURED DESTINATION
+                            </span>
+                          )}
+                        </div>
+                        <span className="craft-service-icon" aria-hidden="true">
+                          <Icon name={service.icon} size={17} />
                         </span>
-                        <span className="route-stop-chip">{service.metric}</span>
                       </div>
-                      <h3 className="h4 font-display fw-bold text-ink mb-2">{service.title}</h3>
-                      <p className="small text-body-muted mb-0">{service.description}</p>
+
+                      <div className="mt-auto">
+                        <div className="craft-service-kicker">{service.subtitle}</div>
+                        <h3 className="craft-service-title">{service.title}</h3>
+                        <p className="craft-service-desc mb-0">{service.description}</p>
+                      </div>
                     </div>
-                  </div>
+                  </article>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

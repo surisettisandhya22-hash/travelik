@@ -6,7 +6,50 @@ import TripsStatusBoard from '../components/TripsStatusBoard';
 import SmartImage from '../components/SmartImage';
 import { Icon } from '../components/Icons';
 
-const REGIONS = ['All', 'Southeast Asia', 'South Asia', 'Middle East'];
+const DESTINATION_OPTIONS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
+
+const INDIAN_STATES = [
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chhattisgarh',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Odisha',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal'
+];
+
+const INDIAN_UNION_TERRITORIES = [
+  'Andaman and Nicobar Islands',
+  'Chandigarh',
+  'Dadra and Nagar Haveli and Daman and Diu',
+  'Delhi',
+  'Jammu and Kashmir',
+  'Ladakh',
+  'Lakshadweep',
+  'Puducherry'
+];
+
 const STYLES = [
   'All',
   'Island Escape',
@@ -16,6 +59,15 @@ const STYLES = [
   'Nature & Culture',
   'Himalayan Heritage'
 ];
+
+function resolveInitialDestination(searchFilter) {
+  const q = (searchFilter?.query || '').trim().toLowerCase();
+  if (!q) return 'All';
+  const exact = DESTINATION_OPTIONS.find((d) => d.toLowerCase() === q);
+  if (exact) return exact;
+  const partial = DESTINATION_OPTIONS.find((d) => d.toLowerCase().includes(q));
+  return partial || 'All';
+}
 
 export default function TripsPage({
   currency = 'USD',
@@ -27,21 +79,19 @@ export default function TripsPage({
   onBookTrip
 }) {
   const [headerRef, headerVisible] = useScrollReveal();
+  const [destinationFilter, setDestinationFilter] = useState(() =>
+    resolveInitialDestination(searchFilter)
+  );
   const [region, setRegion] = useState('All');
   const [style, setStyle] = useState(searchFilter?.travelStyle || 'All');
   const [sortBy, setSortBy] = useState('featured');
-  const [keyword, setKeyword] = useState(searchFilter?.query || '');
 
   const filteredTrips = useMemo(() => {
     const matches = DESTINATIONS.filter((dest) => {
-      const matchRegion = region === 'All' || dest.region === region;
+      const matchDestination = destinationFilter === 'All' || dest.name === destinationFilter;
+      const matchRegion = region === 'All' || dest.region === region || dest.state === region;
       const matchStyle = style === 'All' || dest.style === style;
-      const matchKey =
-        !keyword.trim() ||
-        dest.name.toLowerCase().includes(keyword.toLowerCase()) ||
-        dest.country.toLowerCase().includes(keyword.toLowerCase()) ||
-        dest.tagline.toLowerCase().includes(keyword.toLowerCase());
-      return matchRegion && matchStyle && matchKey;
+      return matchDestination && matchRegion && matchStyle;
     });
 
     if (sortBy === 'name-asc') {
@@ -50,10 +100,10 @@ export default function TripsPage({
     return [...matches].sort((a, b) =>
       a.id === 'thailand' ? -1 : b.id === 'thailand' ? 1 : 0
     );
-  }, [region, style, sortBy, keyword]);
+  }, [destinationFilter, region, style, sortBy]);
 
   const resetAll = () => {
-    setKeyword('');
+    setDestinationFilter('All');
     setRegion('All');
     setStyle('All');
     setSortBy('featured');
@@ -109,22 +159,27 @@ export default function TripsPage({
           {/* Search & Multi-Facet Filter Controls */}
           <div className="search-dock-white mt-4">
             <div className="row g-2 g-lg-3 align-items-center">
-              <div className="col-md-6 col-lg-5">
+              <div className="col-12 col-md-4">
                 <div className="search-field-box">
-                  <label htmlFor="tripsKeyword" className="search-field-label">
+                  <label htmlFor="tripsDestination" className="search-field-label">
                     <Icon name="search" size={12} /> Search Destination
                   </label>
-                  <input
-                    id="tripsKeyword"
-                    type="text"
-                    className="search-clean-input"
-                    placeholder="Bali, Dubai, Sri Lanka, Thailand, Vietnam, Nepal..."
-                    value={keyword}
-                    onChange={(e) => setKeyword(e.target.value)}
-                  />
+                  <select
+                    id="tripsDestination"
+                    className="search-clean-select"
+                    value={destinationFilter}
+                    onChange={(e) => setDestinationFilter(e.target.value)}
+                  >
+                    <option value="All">All Destinations</option>
+                    {DESTINATION_OPTIONS.map((dest) => (
+                      <option key={dest} value={dest}>
+                        {dest}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
-              <div className="col-6 col-md-3 col-lg-3">
+              <div className="col-12 col-sm-6 col-md-4">
                 <div className="search-field-box">
                   <label htmlFor="tripsRegion" className="search-field-label">
                     <Icon name="globe" size={12} /> Region
@@ -135,18 +190,31 @@ export default function TripsPage({
                     value={region}
                     onChange={(e) => setRegion(e.target.value)}
                   >
-                    {REGIONS.map((r) => (
-                      <option key={r} value={r}>
-                        {r}
-                      </option>
-                    ))}
+                    <option value="All">All Regions</option>
+                    <option value="" disabled>
+                      Select Indian State / UT
+                    </option>
+                    <optgroup label="Indian States (28)">
+                      {INDIAN_STATES.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Union Territories (8)">
+                      {INDIAN_UNION_TERRITORIES.map((ut) => (
+                        <option key={ut} value={ut}>
+                          {ut}
+                        </option>
+                      ))}
+                    </optgroup>
                   </select>
                 </div>
               </div>
-              <div className="col-6 col-md-3 col-lg-4">
+              <div className="col-12 col-sm-6 col-md-4">
                 <div className="search-field-box">
                   <label htmlFor="tripsStyle" className="search-field-label">
-                    <Icon name="compass" size={12} /> Style
+                    <Icon name="compass" size={12} /> Reference
                   </label>
                   <select
                     id="tripsStyle"
@@ -171,7 +239,11 @@ export default function TripsPage({
       <TripsStatusBoard currency={currency} onBookTrip={onBookTrip} />
 
       {/* Client-Approved Thailand Travel Packages */}
-      <PackagesSection />
+      <PackagesSection
+        selectedDestination={destinationFilter}
+        selectedRegion={region}
+        selectedStyle={style}
+      />
 
       {/* Available Destinations */}
       <section className="section-band bg-surface-white">
@@ -194,7 +266,7 @@ export default function TripsPage({
                 <option value="featured">Sort: Featured</option>
                 <option value="name-asc">Name: A to Z</option>
               </select>
-              {(keyword || region !== 'All' || style !== 'All') && (
+              {(destinationFilter !== 'All' || region !== 'All' || style !== 'All') && (
                 <button
                   type="button"
                   className="btn-outline-navy py-1 px-3 small"

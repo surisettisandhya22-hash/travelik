@@ -13,20 +13,15 @@ export const WHATSAPP_URL = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
 )}`;
 
 export const UPCOMING_TRIP = {
-  // Demo preview configuration shown until the client confirms the actual closing date/time.
-  // Do not treat demoCountdown as a real booking deadline.
-  isConfirmed: false,
+  isConfirmed: true,
   badge: 'UPCOMING TRIP',
   destination: 'THAILAND',
+  tripStartLabel: 'TRIPS START: 25 DECEMBER 2026',
   tagline: 'Your next journey starts with Suvihar Global Tours',
-  bookingClosingDate: null,
-  bookingClosingTime: null,
-  demoCountdown: {
-    days: 27,
-    hours: 12,
-    minutes: 45,
-    seconds: 30
-  },
+  bookingClosingDate: '2026-12-24',
+  bookingClosingTime: '23:59:00+05:30',
+  bookingClosingIso: '2026-12-24T23:59:00+05:30',
+  timeZone: 'Asia/Kolkata',
   whatsappUrl: WHATSAPP_URL
 };
 
@@ -293,9 +288,9 @@ export const EXPERIENCES = [
     subtitle: 'Hassle-Free Holidays',
     description:
       'Wake up in Bali with no alarm, no emails, just beautiful rice fields and a delicious breakfast while we handle your hotels, transfers, and travel arrangements.',
-    metric: 'Bali',
+    metric: 'BALI',
     icon: 'sun',
-    image: '/images/gallery/bali/img3.jpeg'
+    image: '/images/gallery/bali/img5.jpeg'
   },
   {
     id: 'exp-dubai',
@@ -303,9 +298,29 @@ export const EXPERIENCES = [
     subtitle: 'Comfortably Coordinated',
     description:
       'Enjoy stunning city views, beautiful beaches, desert experiences and unforgettable attractions with your accommodation, transfers and travel arrangements taken care of.',
-    metric: 'Dubai',
+    metric: 'DUBAI',
     icon: 'compass',
     image: '/images/gallery/dubai/img1.jpeg'
+  },
+  {
+    id: 'exp-srilanka',
+    title: 'Sri Lanka Beaches & Tea Gardens',
+    subtitle: 'Scenic Hills & Culture',
+    description:
+      'Discover the beauty of Sri Lanka with its beautiful beaches, green tea gardens, scenic hills and rich culture. At Suvihar Global Tours, we take care of your hotels, transfers and travel arrangements, so you can simply relax, explore and enjoy every moment of your Sri Lanka journey.',
+    metric: 'SRI LANKA',
+    icon: 'sparkles',
+    image: '/images/gallery/srilanka/img6.jpeg'
+  },
+  {
+    id: 'exp-thailand',
+    title: 'Thailand Tropical Beaches & City Experiences',
+    subtitle: 'Vibrant Experiences',
+    description:
+      'Experience the vibrant beauty of Thailand, a destination filled with tropical beaches, crystal-clear waters, golden temples and lively city experiences.',
+    metric: 'THAILAND',
+    icon: 'plane',
+    image: '/images/gallery/thailand/img4.jpeg'
   },
   {
     id: 'exp-vietnam',
@@ -313,19 +328,19 @@ export const EXPERIENCES = [
     subtitle: 'Relax & Explore',
     description:
       'Explore stunning islands, green mountains, peaceful rice fields, vibrant local markets and delicious food with 4-star hotel accommodation, transfers and travel arrangements.',
-    metric: 'Vietnam',
+    metric: 'VIETNAM',
     icon: 'globe',
-    image: '/images/gallery/vietnam/img4.jpeg'
+    image: '/images/gallery/vietnam/img6.jpeg'
   },
   {
     id: 'exp-nepal',
-    title: 'Sri Lanka, Thailand & Nepal',
-    subtitle: 'Tailored Travel Plans',
+    title: 'Nepal – Where Nature Meets Culture',
+    subtitle: 'Himalayan Landscapes',
     description:
-      'Whether planning a solo adventure, a family holiday, or a group tour, explore tropical beaches, scenic tea gardens, and majestic Himalayan mountains with ease.',
-    metric: 'Custom Plans',
-    icon: 'sparkles',
-    image: '/images/gallery/nepal/img2.jpeg'
+      'Nepal is a destination where majestic Himalayan mountains, peaceful lakes, ancient temples and rich traditions come together. Discover the charm of Nepal, a land of towering mountains, peaceful landscapes and timeless traditions.',
+    metric: 'NEPAL',
+    icon: 'shield',
+    image: '/images/gallery/nepal/img1.jpeg'
   }
 ];
 

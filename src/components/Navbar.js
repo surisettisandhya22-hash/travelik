@@ -7,8 +7,6 @@ export default function Navbar({
   activeNav,
   onNavigate,
   onSelectGalleryDestination,
-  currency,
-  onChangeCurrency,
   savedCount,
   onOpenSaved
 }) {
@@ -219,17 +217,7 @@ export default function Navbar({
             </li>
           </ul>
 
-          <div className="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
-            <select
-              aria-label="Select currency"
-              className="form-select form-select-sm currency-pill-select"
-              value={currency}
-              onChange={(e) => onChangeCurrency(e.target.value)}
-            >
-              <option value="USD">USD $</option>
-              <option value="INR">INR ₹</option>
-              <option value="EUR">EUR €</option>
-            </select>
+          <div className="d-flex align-items-center flex-shrink-0 mt-3 mt-lg-0">
             <button
               type="button"
               className="btn-outline-navy py-2 px-3"

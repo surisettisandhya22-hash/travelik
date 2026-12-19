@@ -14,6 +14,7 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
   const destinationName = isApproved ? rawDest : 'THAILAND';
   const tagline = safeTrip.tagline || 'Your next journey starts with Suvihar Global Tours';
   const badgeLabel = safeTrip.badge || 'UPCOMING TRIP';
+  const tripStartLabel = safeTrip.tripStartLabel || '';
 
   const [nowMs, setNowMs] = useState(() => Date.now());
 
@@ -25,11 +26,6 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
   );
   const hasConfirmedCountdown = Boolean(
     trip && hasClosingDateInput && Number.isFinite(closingMs)
-  );
-  const hasDemoCountdown = Boolean(
-    !hasConfirmedCountdown &&
-      safeTrip.demoCountdown &&
-      typeof safeTrip.demoCountdown === 'object'
   );
   const timeLeft = hasConfirmedCountdown
     ? getCountdownParts(closingMs, nowMs)
@@ -52,9 +48,6 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
   const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
   const formatUnitValue = (unitKey) => {
     if (hasConfirmedCountdown) return pad(timeLeft[unitKey]);
-    if (hasDemoCountdown && Number.isFinite(safeTrip.demoCountdown[unitKey])) {
-      return pad(safeTrip.demoCountdown[unitKey]);
-    }
     return '--';
   };
 
@@ -85,8 +78,6 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
     ? isOpen
       ? 'BOOKING CLOSES IN'
       : 'BOOKING CLOSED'
-    : hasDemoCountdown
-    ? 'DEMO PREVIEW • CLOSING DATE TBA'
     : 'CLOSING DATE TO BE ANNOUNCED';
 
   return (
@@ -159,10 +150,15 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
           <div className="row g-3 g-lg-4 align-items-center justify-content-between">
             {/* LEFT SIDE — UPCOMING DESTINATION */}
             <div className="col-12 col-lg-5 text-center text-lg-start">
-              <div className="mb-2 d-inline-flex align-items-center gap-2">
+              <div className="mb-2 d-inline-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-2">
                 <span className="upcoming-banner-badge">
                   <Icon name="plane" size={12} /> {badgeLabel}
                 </span>
+                {tripStartLabel && (
+                  <span className="upcoming-banner-dest d-inline-flex align-items-center gap-1">
+                    <Icon name="calendar" size={12} /> {tripStartLabel}
+                  </span>
+                )}
               </div>
 
               <div className="upcoming-title-marquee mb-1">
@@ -211,8 +207,6 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
                 aria-label={
                   isOpen
                     ? `Booking closing countdown for ${destinationName}`
-                    : hasDemoCountdown
-                    ? `Demo preview countdown for ${destinationName}`
                     : `Upcoming trip countdown for ${destinationName}`
                 }
               >

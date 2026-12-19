@@ -3,38 +3,55 @@ import { CONTACT_INFO, WHATSAPP_URL } from '../data/travelData';
 import { Icon } from './Icons';
 
 const HUB_CLOCKS = [
-  { city: 'Dubai', tz: 'Asia/Dubai' },
-  { city: 'Bali', tz: 'Asia/Makassar' },
-  { city: 'Bangkok', tz: 'Asia/Bangkok' },
-  { city: 'Kathmandu', tz: 'Asia/Kathmandu' }
+  { destination: 'Dubai', city: 'Dubai', tz: 'Asia/Dubai' },
+  { destination: 'Bali', city: 'Bali', tz: 'Asia/Makassar' },
+  { destination: 'Sri Lanka', city: 'Colombo', tz: 'Asia/Colombo' },
+  { destination: 'Thailand', city: 'Bangkok', tz: 'Asia/Bangkok' },
+  { destination: 'Vietnam', city: 'Hanoi', tz: 'Asia/Ho_Chi_Minh' },
+  { destination: 'Nepal', city: 'Kathmandu', tz: 'Asia/Kathmandu' }
 ];
 
 const FOOTER_DESTINATIONS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
 
+function formatLocalTimeHHMM(timeZone, now = new Date()) {
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  });
+  const parts = formatter.formatToParts(now);
+  const hourPart = parts.find((p) => p.type === 'hour')?.value;
+  const minutePart = parts.find((p) => p.type === 'minute')?.value;
+  if (hourPart && minutePart) {
+    return `${hourPart.padStart(2, '0')}:${minutePart.padStart(2, '0')}`;
+  }
+  return formatter.format(now);
+}
+
+function getAllHubTimes(now = new Date()) {
+  const next = {};
+  HUB_CLOCKS.forEach((h) => {
+    try {
+      next[h.city] = formatLocalTimeHHMM(h.tz, now);
+    } catch {
+      next[h.city] = '--:--';
+    }
+  });
+  return next;
+}
+
 export default function Footer({ onNavigate, onSelectGalleryDestination, onOpenBooking }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
-  const [times, setTimes] = useState({});
+  const [times, setTimes] = useState(() => getAllHubTimes());
 
   useEffect(() => {
     const update = () => {
-      const next = {};
-      HUB_CLOCKS.forEach((h) => {
-        try {
-          next[h.city] = new Intl.DateTimeFormat('en-US', {
-            timeZone: h.tz,
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false
-          }).format(new Date());
-        } catch {
-          next[h.city] = '--:--';
-        }
-      });
-      setTimes(next);
+      setTimes(getAllHubTimes());
     };
     update();
-    const timer = setInterval(update, 30000);
+    const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
   }, []);
 
@@ -208,10 +225,14 @@ export default function Footer({ onNavigate, onSelectGalleryDestination, onOpenB
             <div className="row g-2">
               {HUB_CLOCKS.map((hub) => (
                 <div key={hub.city} className="col-6">
-                  <div className="p-2 px-2 px-sm-3 rounded-3 bg-white border d-flex justify-content-between align-items-center gap-1">
+                  <div
+                    className="p-2 px-2 px-sm-3 rounded-3 bg-white border d-flex justify-content-between align-items-center gap-1"
+                    title={`${hub.destination} – ${hub.city}`}
+                    aria-label={`${hub.destination} (${hub.city}) local time`}
+                  >
                     <span className="small fw-medium text-ink text-truncate">{hub.city}</span>
                     <span className="small text-teal-accent fw-bold flex-shrink-0">
-                      {times[hub.city] || '12:00'}
+                      {times[hub.city] || formatLocalTimeHHMM(hub.tz)}
                     </span>
                   </div>
                 </div>

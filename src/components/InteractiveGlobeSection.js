@@ -1,9 +1,190 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CONTINENT_POLYGONS, FLIGHT_ROUTES, GLOBE_HUBS } from '../data/worldGeoData';
-import { DESTINATIONS } from '../data/travelData';
+import {
+  CONTINENT_POLYGONS,
+  DESTINATION_HUBS,
+  FLIGHT_ROUTES,
+  FROM_HUBS,
+  GLOBE_HUBS
+} from '../data/worldGeoData';
+import { DESTINATIONS, WHATSAPP_BASE_URL } from '../data/travelData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SmartImage from './SmartImage';
 import { Icon } from './Icons';
+
+function buildRouteWhatsAppUrl(fromName, toName) {
+  const message = `Hello Suvihar Global Tours! I'm interested in a travel plan from ${fromName} to ${toName}. Please share more details.`;
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
+}
+
+function CountryFlag({ countryCode, label, size = 18 }) {
+  const w = size;
+  const h = Math.round(size * (2 / 3));
+  const title = label ? `${label} flag` : undefined;
+
+  switch (countryCode) {
+    case 'IN':
+      return (
+        <svg width={w} height={h} viewBox="0 0 18 12" className="country-flag-svg" role="img" aria-label={title}>
+          <rect width="18" height="4" y="0" fill="#FF9933" />
+          <rect width="18" height="4" y="4" fill="#FFFFFF" />
+          <rect width="18" height="4" y="8" fill="#138808" />
+          <circle cx="9" cy="6" r="1.5" fill="none" stroke="#000080" strokeWidth="0.7" />
+          <circle cx="9" cy="6" r="0.45" fill="#000080" />
+        </svg>
+      );
+    case 'ID':
+      return (
+        <svg width={w} height={h} viewBox="0 0 18 12" className="country-flag-svg" role="img" aria-label={title}>
+          <rect width="18" height="6" y="0" fill="#CE1126" />
+          <rect width="18" height="6" y="6" fill="#FFFFFF" />
+        </svg>
+      );
+    case 'AE':
+      return (
+        <svg width={w} height={h} viewBox="0 0 18 12" className="country-flag-svg" role="img" aria-label={title}>
+          <rect width="18" height="4" y="0" fill="#00732F" />
+          <rect width="18" height="4" y="4" fill="#FFFFFF" />
+          <rect width="18" height="4" y="8" fill="#000000" />
+          <rect width="5" height="12" x="0" y="0" fill="#FF0000" />
+        </svg>
+      );
+    case 'LK':
+      return (
+        <svg width={w} height={h} viewBox="0 0 18 12" className="country-flag-svg" role="img" aria-label={title}>
+          <rect width="18" height="12" fill="#FFBE29" />
+          <rect width="2.4" height="9.6" x="1.2" y="1.2" fill="#00534E" />
+          <rect width="2.4" height="9.6" x="3.6" y="1.2" fill="#EB7400" />
+          <rect width="10" height="9.6" x="6.8" y="1.2" fill="#8D153A" />
+          <circle cx="11.8" cy="6" r="1.8" fill="#FFBE29" />
+        </svg>
+      );
+    case 'TH':
+      return (
+        <svg width={w} height={h} viewBox="0 0 18 12" className="country-flag-svg" role="img" aria-label={title}>
+          <rect width="18" height="2" y="0" fill="#A51931" />
+          <rect width="18" height="2" y="2" fill="#F4F5F8" />
+          <rect width="18" height="4" y="4" fill="#2D2A4A" />
+          <rect width="18" height="2" y="8" fill="#F4F5F8" />
+          <rect width="18" height="2" y="10" fill="#A51931" />
+        </svg>
+      );
+    case 'VN':
+      return (
+        <svg width={w} height={h} viewBox="0 0 18 12" className="country-flag-svg" role="img" aria-label={title}>
+          <rect width="18" height="12" fill="#DA251D" />
+          <polygon
+            points="9,2.5 9.9,5.1 12.6,5.1 10.4,6.7 11.2,9.3 9,7.7 6.8,9.3 7.6,6.7 5.4,5.1 8.1,5.1"
+            fill="#FFFF00"
+          />
+        </svg>
+      );
+    case 'NP':
+      return (
+        <svg width={w} height={h} viewBox="0 0 18 14" className="country-flag-svg country-flag-nepal" role="img" aria-label={title}>
+          <polygon
+            points="2,1 13,6 6.5,6 14.5,12.5 2,12.5"
+            fill="#DC143C"
+            stroke="#003893"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          <circle cx="5.5" cy="4.4" r="1.1" fill="#FFFFFF" />
+          <circle cx="5.8" cy="9.6" r="1.35" fill="#FFFFFF" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+function drawCanvasFlag(ctx, countryCode, x, y, w = 16, h = 11) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.lineWidth = 0.8;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+
+  if (countryCode === 'NP') {
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(w * 0.78, h * 0.46);
+    ctx.lineTo(w * 0.36, h * 0.46);
+    ctx.lineTo(w * 0.88, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fillStyle = '#DC143C';
+    ctx.fill();
+    ctx.strokeStyle = '#60A5FA';
+    ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(w * 0.25, h * 0.33, 1.2, 0, Math.PI * 2);
+    ctx.arc(w * 0.28, h * 0.76, 1.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    return;
+  }
+
+  ctx.beginPath();
+  ctx.rect(0, 0, w, h);
+  ctx.clip();
+
+  if (countryCode === 'IN') {
+    ctx.fillStyle = '#FF9933';
+    ctx.fillRect(0, 0, w, h / 3);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, h / 3, w, h / 3);
+    ctx.fillStyle = '#138808';
+    ctx.fillRect(0, (h * 2) / 3, w, h / 3);
+    ctx.fillStyle = '#000080';
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (countryCode === 'ID') {
+    ctx.fillStyle = '#CE1126';
+    ctx.fillRect(0, 0, w, h / 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, h / 2, w, h / 2);
+  } else if (countryCode === 'AE') {
+    ctx.fillStyle = '#00732F';
+    ctx.fillRect(0, 0, w, h / 3);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, h / 3, w, h / 3);
+    ctx.fillStyle = '#111827';
+    ctx.fillRect(0, (h * 2) / 3, w, h / 3);
+    ctx.fillStyle = '#FF0000';
+    ctx.fillRect(0, 0, w * 0.28, h);
+  } else if (countryCode === 'LK') {
+    ctx.fillStyle = '#FFBE29';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#00534E';
+    ctx.fillRect(1, 1, w * 0.14, h - 2);
+    ctx.fillStyle = '#EB7400';
+    ctx.fillRect(1 + w * 0.14, 1, w * 0.14, h - 2);
+    ctx.fillStyle = '#8D153A';
+    ctx.fillRect(w * 0.36, 1, w * 0.64 - 1, h - 2);
+    ctx.fillStyle = '#FFBE29';
+    ctx.beginPath();
+    ctx.arc(w * 0.66, h / 2, 1.6, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (countryCode === 'TH') {
+    ctx.fillStyle = '#A51931';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#F4F5F8';
+    ctx.fillRect(0, h * 0.17, w, h * 0.66);
+    ctx.fillStyle = '#2D2A4A';
+    ctx.fillRect(0, h * 0.33, w, h * 0.34);
+  } else if (countryCode === 'VN') {
+    ctx.fillStyle = '#DA251D';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#FFFF00';
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.strokeRect(0, 0, w, h);
+  ctx.restore();
+}
 
 const DEG2RAD = Math.PI / 180;
 
@@ -80,17 +261,17 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
   const canvasRef = useRef(null);
   const inViewRef = useRef(true);
 
-  const [selectedRouteId, setSelectedRouteId] = useState('r0');
-  const [customFrom, setCustomFrom] = useState('dubai');
+  const [selectedRouteId, setSelectedRouteId] = useState('in-bali');
+  const [customFrom, setCustomFrom] = useState('india');
   const [customTo, setCustomTo] = useState('bali');
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
-  const [activeHubId, setActiveHubId] = useState('bali');
+  const [activeHubId, setActiveHubId] = useState('thailand');
   const [showHubPopup, setShowHubPopup] = useState(true);
 
   const stateRef = useRef({
-    yaw: -1.9,
-    pitch: 0.12,
+    yaw: -1.66,
+    pitch: 0.16,
     targetYaw: null,
     targetPitch: null,
     velYaw: 0,
@@ -100,9 +281,9 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
     lastY: 0,
     dragDistance: 0,
     autoRotate: true,
-    activeRouteFrom: 'dubai',
+    activeRouteFrom: 'india',
     activeRouteTo: 'bali',
-    activeHubId: 'bali',
+    activeHubId: 'thailand',
     projectedHubs: []
   });
 
@@ -155,13 +336,9 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
     stateRef.current.targetPitch = Math.max(-0.9, Math.min(0.9, lat * DEG2RAD * 0.8));
   };
 
-  const handleSelectPresetRoute = (route) => {
-    setIsCustomMode(false);
-    setSelectedRouteId(route.id);
-    setActiveHubId(route.to);
-    setShowHubPopup(true);
-    const destHub = GLOBE_HUBS.find((h) => h.id === route.to);
-    const srcHub = GLOBE_HUBS.find((h) => h.id === route.from);
+  const focusRouteArc = (fromId, toId) => {
+    const srcHub = GLOBE_HUBS.find((h) => h.id === fromId);
+    const destHub = GLOBE_HUBS.find((h) => h.id === toId);
     if (destHub && srcHub) {
       const midLat = (destHub.lat + srcHub.lat) / 2;
       let midLon = (destHub.lon + srcHub.lon) / 2;
@@ -169,6 +346,32 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
         midLon += 180;
       }
       focusOnLatLon(midLat, midLon);
+    } else if (destHub) {
+      focusOnLatLon(destHub.lat, destHub.lon);
+    }
+  };
+
+  const handleSelectPresetRoute = (route) => {
+    setIsCustomMode(false);
+    setSelectedRouteId(route.id);
+    setCustomFrom(route.from);
+    setCustomTo(route.to);
+    focusRouteArc(route.from, route.to);
+  };
+
+  const handleChangeFromHub = (nextFrom) => {
+    setCustomFrom(nextFrom);
+    if (nextFrom !== customTo) {
+      setIsCustomMode(true);
+      focusRouteArc(nextFrom, customTo);
+    }
+  };
+
+  const handleChangeToDestination = (nextTo) => {
+    setCustomTo(nextTo);
+    if (customFrom !== nextTo) {
+      setIsCustomMode(true);
+      focusRouteArc(customFrom, nextTo);
     }
   };
 
@@ -176,10 +379,7 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
     e.preventDefault();
     if (customFrom === customTo) return;
     setIsCustomMode(true);
-    setActiveHubId(customTo);
-    setShowHubPopup(true);
-    const destHub = GLOBE_HUBS.find((h) => h.id === customTo);
-    if (destHub) focusOnLatLon(destHub.lat, destHub.lon);
+    focusRouteArc(customFrom, customTo);
   };
 
   useEffect(() => {
@@ -420,31 +620,14 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // 6. Flight Routes & Animated Airplanes
-      const allRoutesToDraw = [
-        ...FLIGHT_ROUTES.map((r) => ({
-          ...r,
-          isPrimary: r.from === s.activeRouteFrom && r.to === s.activeRouteTo
-        }))
-      ];
-      if (!allRoutesToDraw.some((r) => r.isPrimary)) {
-        allRoutesToDraw.push({
-          id: 'custom-active',
-          from: s.activeRouteFrom,
-          to: s.activeRouteTo,
-          isPrimary: true
-        });
-      }
-
-      allRoutesToDraw.forEach((route, idx) => {
-        const src = GLOBE_HUBS.find((h) => h.id === route.from);
-        const dst = GLOBE_HUBS.find((h) => h.id === route.to);
-        if (!src || !dst) return;
-
-        const vA = latLonToVec(src.lat, src.lon);
-        const vB = latLonToVec(dst.lat, dst.lon);
-        const arcPeak = route.isPrimary ? 0.17 : 0.085;
-        const segments = 48;
+      // 6. Active Flight Route & Single Animated Airplane (with origin flag attached)
+      const activeSrc = GLOBE_HUBS.find((h) => h.id === s.activeRouteFrom);
+      const activeDst = GLOBE_HUBS.find((h) => h.id === s.activeRouteTo);
+      if (activeSrc && activeDst) {
+        const vA = latLonToVec(activeSrc.lat, activeSrc.lon);
+        const vB = latLonToVec(activeDst.lat, activeDst.lon);
+        const arcPeak = 0.18;
+        const segments = 52;
 
         ctx.beginPath();
         let drawing = false;
@@ -472,83 +655,80 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
           }
         }
 
-        if (route.isPrimary) {
-          ctx.strokeStyle = 'rgba(253, 186, 116, 0.95)';
-          ctx.lineWidth = 2.4;
-          ctx.setLineDash([6, 4]);
-          ctx.lineDashOffset = -(time * 0.025);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        } else {
-          ctx.strokeStyle = 'rgba(125, 211, 252, 0.25)';
-          ctx.lineWidth = 1.1;
-          ctx.stroke();
-        }
+        ctx.strokeStyle = 'rgba(253, 186, 116, 0.96)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([6, 4]);
+        ctx.lineDashOffset = -(time * 0.025);
+        ctx.stroke();
+        ctx.setLineDash([]);
 
-        if (route.isPrimary || idx % 3 === 0) {
-          const speed = route.isPrimary ? 0.00018 : 0.00011;
-          const tPlane = (time * speed + idx * 0.27) % 1;
-          const tAhead = Math.min(1, tPlane + 0.02);
+        // Glowing contrail wake behind the single active airplane
+        const tPlane = (time * 0.00018) % 1;
+        const tAhead = Math.min(1, tPlane + 0.02);
 
-          if (route.isPrimary) {
-            ctx.beginPath();
-            let wakeDraw = false;
-            const wakeStart = Math.max(0, tPlane - 0.18);
-            for (let k = 0; k <= 12; k++) {
-              const tw = wakeStart + ((tPlane - wakeStart) * k) / 12;
-              const bw = slerpVec(vA, vB, tw);
-              const lw = 1 + Math.sin(Math.PI * tw) * arcPeak;
-              const rw = rotatePoint({ x: bw.x * lw, y: bw.y * lw, z: bw.z * lw }, s.yaw, s.pitch);
-              if (rw.z > 0) {
-                const wx = cx + rw.x * R;
-                const wy = cy - rw.y * R;
-                if (!wakeDraw) {
-                  ctx.moveTo(wx, wy);
-                  wakeDraw = true;
-                } else {
-                  ctx.lineTo(wx, wy);
-                }
-              }
+        ctx.beginPath();
+        let wakeDraw = false;
+        const wakeStart = Math.max(0, tPlane - 0.18);
+        for (let k = 0; k <= 12; k++) {
+          const tw = wakeStart + ((tPlane - wakeStart) * k) / 12;
+          const bw = slerpVec(vA, vB, tw);
+          const lw = 1 + Math.sin(Math.PI * tw) * arcPeak;
+          const rw = rotatePoint({ x: bw.x * lw, y: bw.y * lw, z: bw.z * lw }, s.yaw, s.pitch);
+          if (rw.z > 0) {
+            const wx = cx + rw.x * R;
+            const wy = cy - rw.y * R;
+            if (!wakeDraw) {
+              ctx.moveTo(wx, wy);
+              wakeDraw = true;
+            } else {
+              ctx.lineTo(wx, wy);
             }
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-            ctx.lineWidth = 3;
-            ctx.stroke();
-          }
-
-          const bNow = slerpVec(vA, vB, tPlane);
-          const lNow = 1 + Math.sin(Math.PI * tPlane) * arcPeak;
-          const pNow = rotatePoint(
-            { x: bNow.x * lNow, y: bNow.y * lNow, z: bNow.z * lNow },
-            s.yaw,
-            s.pitch
-          );
-
-          const bNext = slerpVec(vA, vB, tAhead);
-          const lNext = 1 + Math.sin(Math.PI * tAhead) * arcPeak;
-          const pNext = rotatePoint(
-            { x: bNext.x * lNext, y: bNext.y * lNext, z: bNext.z * lNext },
-            s.yaw,
-            s.pitch
-          );
-
-          if (pNow.z > 0.02) {
-            const sx = cx + pNow.x * R;
-            const sy = cy - pNow.y * R;
-            const nx = cx + pNext.x * R;
-            const ny = cy - pNext.y * R;
-            const angle = Math.atan2(ny - sy, nx - sx);
-            drawPlaneIcon(
-              sx,
-              sy,
-              angle,
-              route.isPrimary ? 1.15 : 0.72,
-              route.isPrimary ? '#fdba74' : '#7dd3fc'
-            );
           }
         }
-      });
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
 
-      // 7. Destination Markers
+        const bNow = slerpVec(vA, vB, tPlane);
+        const lNow = 1 + Math.sin(Math.PI * tPlane) * arcPeak;
+        const pNow = rotatePoint(
+          { x: bNow.x * lNow, y: bNow.y * lNow, z: bNow.z * lNow },
+          s.yaw,
+          s.pitch
+        );
+
+        const bNext = slerpVec(vA, vB, tAhead);
+        const lNext = 1 + Math.sin(Math.PI * tAhead) * arcPeak;
+        const pNext = rotatePoint(
+          { x: bNext.x * lNext, y: bNext.y * lNext, z: bNext.z * lNext },
+          s.yaw,
+          s.pitch
+        );
+
+        if (pNow.z > 0.02) {
+          const sx = cx + pNow.x * R;
+          const sy = cy - pNow.y * R;
+          const nx = cx + pNext.x * R;
+          const ny = cy - pNext.y * R;
+          const angle = Math.atan2(ny - sy, nx - sx);
+          drawPlaneIcon(sx, sy, angle, 1.24, '#fdba74');
+
+          // Attach origin Indian flag directly to the moving airplane marker
+          const planeFlagW = 16;
+          const planeFlagH = 11;
+          const planeFlagX = sx - planeFlagW / 2;
+          const planeFlagY = sy - 25;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy - 6);
+          ctx.lineTo(sx, planeFlagY + planeFlagH);
+          ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          drawCanvasFlag(ctx, activeSrc.countryCode, planeFlagX, planeFlagY, planeFlagW, planeFlagH);
+        }
+      }
+
+      // 7. Destination & Origin Markers (Thailand always visibly featured)
       const projectedList = [];
       GLOBE_HUBS.forEach((hub, index) => {
         const rot = rotatePoint(latLonToVec(hub.lat, hub.lon), s.yaw, s.pitch);
@@ -556,32 +736,52 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
 
         const sx = cx + rot.x * R;
         const sy = cy - rot.y * R;
+        const isFeaturedThailand = hub.id === 'thailand';
         const isSelected =
-          hub.id === s.activeHubId || hub.id === s.activeRouteFrom || hub.id === s.activeRouteTo;
+          hub.id === s.activeHubId ||
+          hub.id === s.activeRouteFrom ||
+          hub.id === s.activeRouteTo ||
+          isFeaturedThailand;
         projectedList.push({ id: hub.id, sx, sy });
 
         const pulse = (time * 0.0018 + index * 0.4) % 1;
         ctx.beginPath();
-        ctx.arc(sx, sy, 4 + pulse * (isSelected ? 15 : 9), 0, Math.PI * 2);
-        ctx.strokeStyle = isSelected
+        ctx.arc(sx, sy, 4 + pulse * (isFeaturedThailand ? 17 : isSelected ? 15 : 9), 0, Math.PI * 2);
+        ctx.strokeStyle = isFeaturedThailand
+          ? `rgba(251, 191, 36, ${(1 - pulse) * 0.92})`
+          : isSelected
           ? `rgba(253, 186, 116, ${(1 - pulse) * 0.85})`
           : `rgba(125, 211, 252, ${(1 - pulse) * 0.5})`;
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = isFeaturedThailand ? 1.8 : 1.4;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(sx, sy, isSelected ? 5.4 : 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = isSelected ? '#fb923c' : '#7dd3fc';
+        ctx.arc(sx, sy, isFeaturedThailand ? 6 : isSelected ? 5.2 : 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = isFeaturedThailand ? '#fbbf24' : isSelected ? '#fb923c' : '#7dd3fc';
         ctx.fill();
         ctx.strokeStyle = '#061226';
         ctx.lineWidth = 1.4;
         ctx.stroke();
 
+        const labelText = isFeaturedThailand ? 'Thailand (BKK)' : hub.name;
         ctx.font = isSelected
           ? '600 12px "Plus Jakarta Sans", sans-serif'
           : '500 11px "Plus Jakarta Sans", sans-serif';
-        ctx.fillStyle = isSelected ? '#ffffff' : 'rgba(224, 242, 254, 0.88)';
-        ctx.fillText(hub.name, sx + 9, sy + 4);
+        ctx.fillStyle = isFeaturedThailand
+          ? '#fde68a'
+          : isSelected
+          ? '#ffffff'
+          : 'rgba(224, 242, 254, 0.88)';
+        const flagW = 16;
+        const flagH = 11;
+        if (hub.id === 'india' || hub.id === 'dubai') {
+          const textW = ctx.measureText(labelText).width;
+          drawCanvasFlag(ctx, hub.countryCode, sx - 10 - textW - flagW - 4, sy - flagH / 2 - 1, flagW, flagH);
+          ctx.fillText(labelText, sx - 10 - textW, sy + 4);
+        } else {
+          drawCanvasFlag(ctx, hub.countryCode, sx + 9, sy - flagH / 2 - 1, flagW, flagH);
+          ctx.fillText(labelText, sx + 9 + flagW + 5, sy + 4);
+        }
       });
       s.projectedHubs = projectedList;
 
@@ -686,9 +886,15 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                   <span className="text-warning">
                     <Icon name="plane" size={14} />
                   </span>
-                  <span>
-                    <strong>{fromHub.code}</strong> → <strong>{toHub.code}</strong> •{' '}
-                    {activeRoute.duration}
+                  <span className="d-inline-flex align-items-center gap-1 flex-wrap">
+                    <CountryFlag countryCode={fromHub.countryCode} label={fromHub.name} size={16} />
+                    <strong>
+                      {fromHub.code ? `${fromHub.name} (${fromHub.code})` : fromHub.name}
+                    </strong>
+                    <span>→</span>
+                    <CountryFlag countryCode={toHub.countryCode} label={toHub.name} size={16} />
+                    <strong>{toHub.code ? `${toHub.name} (${toHub.code})` : toHub.name}</strong>
+                    <span>• {activeRoute.duration}</span>
                   </span>
                 </div>
                 <div className="globe-route-chip text-white text-opacity-75">
@@ -728,8 +934,16 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                       className="rounded-3 object-fit-cover flex-shrink-0"
                     />
                     <div className="overflow-hidden flex-grow-1">
-                      <div className="small text-teal-accent fw-bold" style={{ fontSize: '0.68rem' }}>
-                        {matchingDestination.country} • {matchingDestination.code}
+                      <div className="small text-teal-accent fw-bold d-flex align-items-center gap-1" style={{ fontSize: '0.68rem' }}>
+                        <CountryFlag
+                          countryCode={focusedHub.countryCode}
+                          label={matchingDestination.name}
+                          size={14}
+                        />
+                        <span>
+                          {matchingDestination.id === 'thailand' ? 'Featured • ' : ''}
+                          {matchingDestination.country} • {matchingDestination.code}
+                        </span>
                       </div>
                       <div className="fw-bold text-ink text-truncate">
                         {matchingDestination.name}
@@ -757,11 +971,16 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                   <span className="text-warning small text-uppercase fw-semibold d-block">
                     Focused Beacon
                   </span>
-                  <span className="fw-semibold">
-                    {focusedHub.name}, {focusedHub.country} ({focusedHub.code})
+                  <span className="fw-semibold d-inline-flex align-items-center gap-2">
+                    <CountryFlag countryCode={focusedHub.countryCode} label={focusedHub.name} size={18} />
+                    <span>
+                      {focusedHub.code
+                        ? `${focusedHub.name}, ${focusedHub.country} (${focusedHub.code})`
+                        : focusedHub.name}
+                    </span>
                   </span>
                 </div>
-                {matchingDestination && (
+                {matchingDestination ? (
                   <button
                     type="button"
                     className="btn-brand py-1 px-3 small"
@@ -769,6 +988,15 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                   >
                     Open {focusedHub.name} Popup <Icon name="arrow-right" size={14} />
                   </button>
+                ) : (
+                  <a
+                    href={buildRouteWhatsAppUrl(fromHub.name, toHub.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-whatsapp py-1 px-3 small"
+                  >
+                    <Icon name="whatsapp" size={14} /> Enquire Route
+                  </a>
                 )}
               </div>
             </div>
@@ -785,29 +1013,35 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
               </div>
               <div className="row g-2 align-items-end">
                 <div className="col-12 col-sm-5">
-                  <label className="form-label small text-body-muted mb-1">From Hub</label>
+                  <label htmlFor="globeFromHub" className="form-label small text-body-muted mb-1">
+                    From Hub
+                  </label>
                   <select
+                    id="globeFromHub"
                     className="form-select form-select-sm"
                     value={customFrom}
-                    onChange={(e) => setCustomFrom(e.target.value)}
+                    onChange={(e) => handleChangeFromHub(e.target.value)}
                   >
-                    {GLOBE_HUBS.map((h) => (
+                    {FROM_HUBS.map((h) => (
                       <option key={h.id} value={h.id}>
-                        {h.name} ({h.code})
+                        {h.code ? `${h.flag} ${h.name} (${h.code})` : `${h.flag} ${h.name}`}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="col-12 col-sm-5">
-                  <label className="form-label small text-body-muted mb-1">To Destination</label>
+                  <label htmlFor="globeToDest" className="form-label small text-body-muted mb-1">
+                    To Destination
+                  </label>
                   <select
+                    id="globeToDest"
                     className="form-select form-select-sm"
                     value={customTo}
-                    onChange={(e) => setCustomTo(e.target.value)}
+                    onChange={(e) => handleChangeToDestination(e.target.value)}
                   >
-                    {GLOBE_HUBS.map((h) => (
+                    {DESTINATION_HUBS.map((h) => (
                       <option key={h.id} value={h.id}>
-                        {h.name} ({h.code})
+                        {`${h.flag} ${h.name} (${h.code})`}
                       </option>
                     ))}
                   </select>
@@ -823,6 +1057,26 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                   </button>
                 </div>
               </div>
+              <div className="mt-3 pt-2 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                <span className="d-inline-flex align-items-center gap-2 fw-semibold text-ink">
+                  <CountryFlag countryCode={fromHub.countryCode} label={fromHub.name} size={18} />
+                  <span>{fromHub.name}</span>
+                  <span className="text-coral-accent">→</span>
+                  <CountryFlag countryCode={toHub.countryCode} label={toHub.name} size={18} />
+                  <span>
+                    {toHub.name} ({toHub.code})
+                  </span>
+                </span>
+                <a
+                  href={buildRouteWhatsAppUrl(fromHub.name, toHub.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp py-1 px-3 small"
+                  aria-label={`Enquire about ${fromHub.name} to ${toHub.name} flight route on WhatsApp`}
+                >
+                  <Icon name="whatsapp" size={14} /> Enquire
+                </a>
+              </div>
             </form>
 
             <div className="globe-control-card flex-grow-1 d-flex flex-column justify-content-between">
@@ -832,40 +1086,64 @@ export default function InteractiveGlobeSection({ currency = 'USD', onSelectDest
                   <span className="small text-teal-accent fw-semibold">{activeRoute.aircraft}</span>
                 </div>
 
-                <div className="d-flex flex-column gap-2">
-                  {FLIGHT_ROUTES.slice(0, 5).map((route) => {
+                <div className="corridors-scroll-list d-flex flex-column gap-2">
+                  {FLIGHT_ROUTES.map((route) => {
                     const src = GLOBE_HUBS.find((h) => h.id === route.from);
                     const dst = GLOBE_HUBS.find((h) => h.id === route.to);
                     const isActive = !isCustomMode && selectedRouteId === route.id;
                     return (
-                      <button
+                      <div
                         key={route.id}
-                        type="button"
                         className={`route-select-item ${isActive ? 'is-active' : ''}`}
-                        onClick={() => handleSelectPresetRoute(route)}
                       >
-                        <div className="d-flex justify-content-between align-items-center">
-                          <span className="fw-bold">
-                            {src?.name} <span className="text-coral-accent mx-1">→</span>{' '}
-                            {dst?.name}
-                          </span>
-                          <span className="route-stop-chip">{route.price}</span>
+                        <div className="d-flex justify-content-between align-items-center gap-2">
+                          <button
+                            type="button"
+                            className="route-select-trigger text-start flex-grow-1"
+                            onClick={() => handleSelectPresetRoute(route)}
+                          >
+                            <span className="fw-bold d-inline-flex align-items-center flex-wrap gap-1">
+                              <CountryFlag countryCode={src?.countryCode} label={src?.name} size={16} />
+                              <span>{src?.name}</span>
+                              <span className="text-coral-accent mx-1">→</span>
+                              <CountryFlag countryCode={dst?.countryCode} label={dst?.name} size={16} />
+                              <span>
+                                {dst?.name}
+                                {dst?.code ? ` (${dst.code})` : ''}
+                              </span>
+                            </span>
+                            <div className="small text-body-muted mt-1 d-flex flex-wrap justify-content-between gap-2">
+                              <span>{route.aircraft}</span>
+                              <span>
+                                {route.distance} • {route.duration}
+                              </span>
+                            </div>
+                          </button>
+                          <a
+                            href={buildRouteWhatsAppUrl(src?.name || 'India', dst?.name || '')}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="route-enquire-btn flex-shrink-0"
+                            aria-label={`Enquire about ${src?.name} to ${dst?.name} route on WhatsApp`}
+                          >
+                            Enquire
+                          </a>
                         </div>
-                        <div className="small text-body-muted mt-1 d-flex justify-content-between">
-                          <span>{route.aircraft}</span>
-                          <span>
-                            {route.distance} • {route.duration}
-                          </span>
-                        </div>
-                      </button>
+                      </div>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="mt-3 pt-2 border-top d-flex justify-content-between align-items-center small text-body-muted">
+              <div className="mt-3 pt-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2 small text-body-muted">
                 <span>Great-circle animated paths</span>
-                <span className="text-teal-accent fw-bold">{activeRoute.distance}</span>
+                <span className="text-teal-accent fw-bold d-inline-flex align-items-center gap-1">
+                  <CountryFlag countryCode={fromHub.countryCode} size={15} />
+                  <span>{fromHub.name}</span>
+                  <span>→</span>
+                  <CountryFlag countryCode={toHub.countryCode} size={15} />
+                  <span>{toHub.name}</span>
+                </span>
               </div>
             </div>
           </div>
