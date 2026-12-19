@@ -69,13 +69,14 @@ describe('Image assets & format verification', () => {
     expect(UPCOMING_TRIP.timeZone).toBe('Asia/Kolkata');
     expect(UPCOMING_TRIP.demoCountdown).toBeUndefined();
     expect(UPCOMING_TRIP.destination).toBe('THAILAND');
+    expect(UPCOMING_TRIP.marqueeDestinations).toEqual(['THAILAND', 'BANGKOK', 'PATTAYA']);
     expect(UPCOMING_TRIP.tagline).toBe('Your next journey starts with Suvihar Global Tours');
     expect(SCHEDULED_TRIPS).toEqual([]);
     expect(SPECIAL_OFFERS).toEqual([]);
     expect(TOUR_PACKAGES).toHaveLength(3);
     expect(TOUR_PACKAGES.map((p) => [p.name, p.priceDisplay, p.hotelCategory])).toEqual([
       ['Classic Package', '₹15,999', '3-Star Hotel'],
-      ['Signature Package', '₹19,999', '3-Star Hotel'],
+      ['Signature Package', '₹19,999', '4-Star Hotel'],
       ['Elite Package', '₹24,999', '4-Star Hotel']
     ]);
     TOUR_PACKAGES.forEach((pkg) => {
@@ -222,13 +223,17 @@ describe('Automatic trip status & countdown transitions', () => {
     const liveBanner = container.querySelector('.upcoming-banner-inner');
     expect(container.querySelector('.upcoming-banner-wrapper')).toBeInTheDocument();
     expect(container.querySelector('.upcoming-title-marquee-track')).toBeInTheDocument();
-    expect(container.querySelectorAll('.upcoming-title-marquee-item')).toHaveLength(4);
+    expect(container.querySelectorAll('.upcoming-title-marquee-group')).toHaveLength(2);
     expect(container.querySelector('marquee')).toBeNull();
     expect(within(liveBanner).getByText(/^UPCOMING TRIP$/i)).toBeInTheDocument();
     expect(within(liveBanner).getByText(/^TRIPS START: 25 DECEMBER 2026$/i)).toBeInTheDocument();
-    expect(
-      within(liveBanner).getByRole('heading', { name: /^THAILAND$/i })
-    ).toBeInTheDocument();
+    const marqueeHeading = within(liveBanner).getByRole('heading', {
+      name: /THAILAND\s*BANGKOK\s*PATTAYA/i
+    });
+    expect(marqueeHeading).toBeInTheDocument();
+    expect(within(marqueeHeading).getByText('THAILAND')).toBeInTheDocument();
+    expect(within(marqueeHeading).getByText('BANGKOK')).toBeInTheDocument();
+    expect(within(marqueeHeading).getByText('PATTAYA')).toBeInTheDocument();
     expect(
       within(liveBanner).getByText(/Your next journey starts with Suvihar Global Tours/i)
     ).toBeInTheDocument();
@@ -599,8 +604,8 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
     expect(within(packagesSection).getByText('₹15,999')).toBeInTheDocument();
     expect(within(packagesSection).getByText('₹19,999')).toBeInTheDocument();
     expect(within(packagesSection).getByText('₹24,999')).toBeInTheDocument();
-    expect(within(packagesSection).getAllByText('3-Star Hotel')).toHaveLength(2);
-    expect(within(packagesSection).getByText('4-Star Hotel')).toBeInTheDocument();
+    expect(within(packagesSection).getByText('3-Star Hotel')).toBeInTheDocument();
+    expect(within(packagesSection).getAllByText('4-Star Hotel')).toHaveLength(2);
 
     // Package-specific WhatsApp links
     const classicWa = within(packagesSection).getByRole('link', {
@@ -609,6 +614,12 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
     expect(decodeURIComponent(classicWa.getAttribute('href'))).toContain(
       'Hello Suvihar Global Tours! I am interested in the Thailand Classic Package priced at ₹15,999. Please share more details.'
     );
+    const signatureWa = within(packagesSection).getByRole('link', {
+      name: /Enquire about Thailand Signature Package on WhatsApp/i
+    });
+    expect(decodeURIComponent(signatureWa.getAttribute('href'))).toContain(
+      'Hello Suvihar Global Tours! I am interested in the Thailand Signature Package priced at ₹19,999. Please share more details.'
+    );
     const eliteWa = within(packagesSection).getByRole('link', {
       name: /Enquire about Thailand Elite Package on WhatsApp/i
     });
@@ -616,11 +627,20 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
       'Hello Suvihar Global Tours! I am interested in the Thailand Elite Package priced at ₹24,999. Please share more details.'
     );
 
-    // View Full Itinerary modal displays all 5 days & closes cleanly
+    // View Full Itinerary modal displays all 5 days for Signature & Elite and closes cleanly
     const itineraryButtons = within(packagesSection).getAllByRole('button', {
       name: /View Full Itinerary/i
     });
     expect(itineraryButtons).toHaveLength(3);
+    fireEvent.click(itineraryButtons[1]);
+    const sigModal = screen.getByRole('dialog', {
+      name: /Thailand Signature Package Full Itinerary/i
+    });
+    expect(within(sigModal).getByText('Airport pickup to hotel')).toBeInTheDocument();
+    expect(within(sigModal).getByText('Art in Paradise with lunch')).toBeInTheDocument();
+    expect(within(sigModal).getByText('Own shopping')).toBeInTheDocument();
+    fireEvent.click(within(sigModal).getByRole('button', { name: /Close itinerary modal/i }));
+
     fireEvent.click(itineraryButtons[2]);
     const pkgModal = screen.getByRole('dialog', {
       name: /Thailand Elite Package Full Itinerary/i
@@ -628,6 +648,7 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
     expect(within(pkgModal).getByText('Day 1')).toBeInTheDocument();
     expect(within(pkgModal).getByText('Day 5')).toBeInTheDocument();
     expect(within(pkgModal).getByText('Evening cruise dinner')).toBeInTheDocument();
+    expect(within(pkgModal).getByText('Own shopping')).toBeInTheDocument();
     expect(within(pkgModal).getByText('Safari World')).toBeInTheDocument();
     fireEvent.click(within(pkgModal).getByRole('button', { name: /Close itinerary modal/i }));
     expect(

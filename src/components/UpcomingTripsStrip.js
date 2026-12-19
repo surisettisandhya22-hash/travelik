@@ -15,6 +15,10 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
   const tagline = safeTrip.tagline || 'Your next journey starts with Suvihar Global Tours';
   const badgeLabel = safeTrip.badge || 'UPCOMING TRIP';
   const tripStartLabel = safeTrip.tripStartLabel || '';
+  const marqueeItems =
+    Array.isArray(safeTrip.marqueeDestinations) && safeTrip.marqueeDestinations.length > 0
+      ? safeTrip.marqueeDestinations
+      : [destinationName];
 
   const [nowMs, setNowMs] = useState(() => Date.now());
 
@@ -163,26 +167,22 @@ export default function UpcomingTripsStrip({ trip = UPCOMING_TRIP }) {
 
               <div className="upcoming-title-marquee mb-1">
                 <div className="upcoming-title-marquee-track">
-                  <h2 className="upcoming-banner-title upcoming-title-marquee-item m-0">
-                    {destinationName}
+                  <h2 className="upcoming-banner-title upcoming-title-marquee-group m-0">
+                    {marqueeItems.map((item) => (
+                      <span key={item} className="upcoming-title-marquee-item">
+                        {item}
+                      </span>
+                    ))}
                   </h2>
                   <span
-                    className="upcoming-banner-title upcoming-title-marquee-item"
+                    className="upcoming-banner-title upcoming-title-marquee-group upcoming-title-marquee-clone"
                     aria-hidden="true"
                   >
-                    {destinationName}
-                  </span>
-                  <span
-                    className="upcoming-banner-title upcoming-title-marquee-item"
-                    aria-hidden="true"
-                  >
-                    {destinationName}
-                  </span>
-                  <span
-                    className="upcoming-banner-title upcoming-title-marquee-item"
-                    aria-hidden="true"
-                  >
-                    {destinationName}
+                    {marqueeItems.map((item) => (
+                      <span key={`clone-${item}`} className="upcoming-title-marquee-item">
+                        {item}
+                      </span>
+                    ))}
                   </span>
                 </div>
               </div>

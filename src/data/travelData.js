@@ -16,6 +16,7 @@ export const UPCOMING_TRIP = {
   isConfirmed: true,
   badge: 'UPCOMING TRIP',
   destination: 'THAILAND',
+  marqueeDestinations: ['THAILAND', 'BANGKOK', 'PATTAYA'],
   tripStartLabel: 'TRIPS START: 25 DECEMBER 2026',
   tagline: 'Your next journey starts with Suvihar Global Tours',
   bookingClosingDate: '2026-12-24',
@@ -218,26 +219,31 @@ export const TOUR_PACKAGES = [
     name: 'Signature Package',
     title: 'Signature Package',
     priceDisplay: '₹19,999',
-    hotelCategory: '3-Star Hotel',
+    hotelCategory: '4-Star Hotel',
     duration: '5 Days',
     image: '/images/gallery/thailand/img4.jpeg',
     whatsappUrl: buildPackageWhatsAppUrl('Signature Package', '₹19,999'),
     itinerary: [
       {
         day: 'Day 1',
-        activities: ['Alcazar Show']
+        activities: [
+          'Airport pickup to hotel',
+          'Afternoon lunch',
+          'Evening Alcazar Show',
+          'Night dinner'
+        ]
       },
       {
         day: 'Day 2',
-        activities: ['Coral Island', 'Art in Paradise']
+        activities: ['Coral Island', 'Art in Paradise with lunch', 'Evening dinner']
       },
       {
         day: 'Day 3',
-        activities: ['Nong Nooch Garden', 'Floating Market', 'Tiger Park']
+        activities: ['Nong Nooch Garden', 'Floating Market', 'Tiger Park', 'Lunch and dinner']
       },
       {
         day: 'Day 4',
-        activities: ['Golden Buddha Temple']
+        activities: ['Golden Buddha Temple', 'Lunch and dinner', 'Own shopping']
       },
       {
         day: 'Day 5',
@@ -259,19 +265,24 @@ export const TOUR_PACKAGES = [
     itinerary: [
       {
         day: 'Day 1',
-        activities: ['Alcazar Show']
+        activities: [
+          'Airport pickup to hotel',
+          'Afternoon lunch',
+          'Evening Alcazar Show',
+          'Night dinner'
+        ]
       },
       {
         day: 'Day 2',
-        activities: ['Coral Island', 'Art in Paradise']
+        activities: ['Coral Island', 'Art in Paradise with lunch', 'Evening dinner']
       },
       {
         day: 'Day 3',
-        activities: ['Nong Nooch Garden', 'Floating Market', 'Tiger Park']
+        activities: ['Nong Nooch Garden', 'Floating Market', 'Tiger Park', 'Lunch and dinner']
       },
       {
         day: 'Day 4',
-        activities: ['Golden Buddha Temple', 'Evening cruise dinner']
+        activities: ['Golden Buddha Temple', 'Evening cruise dinner', 'Own shopping']
       },
       {
         day: 'Day 5',

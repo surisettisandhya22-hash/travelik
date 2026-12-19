@@ -1035,6 +1035,7 @@ body {
   width: 100%;
   max-width: 100%;
   overflow: hidden;
+  container-type: inline-size;
   padding: 0.12rem 0;
   mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
@@ -1045,10 +1046,13 @@ body {
   align-items: baseline;
   width: max-content;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   animation: tripTitleMarquee 11s linear infinite;
 }
 
-.upcoming-title-marquee:hover .upcoming-title-marquee-track {
+.upcoming-title-marquee:hover .upcoming-title-marquee-track,
+.upcoming-title-marquee:focus-within .upcoming-title-marquee-track {
   animation-play-state: paused;
 }
 
@@ -1061,9 +1065,18 @@ body {
   letter-spacing: 0.01em;
 }
 
+.upcoming-title-marquee-group {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: space-around;
+  flex-shrink: 0;
+  min-width: 100cqi;
+  gap: 3.5rem;
+  padding-right: 3.5rem;
+}
+
 .upcoming-title-marquee-item {
   flex-shrink: 0;
-  padding-right: 3.5rem;
   white-space: nowrap;
   text-shadow: 0 0 18px rgba(251, 146, 60, 0.42), 0 2px 12px rgba(56, 189, 248, 0.28);
 }
@@ -1260,12 +1273,27 @@ body {
     -webkit-mask-image: none;
   }
 
-  span.upcoming-title-marquee-item {
+  .upcoming-title-marquee-track {
+    width: 100%;
+  }
+
+  .upcoming-title-marquee-clone {
     display: none;
   }
 
-  .upcoming-title-marquee-item {
+  .upcoming-title-marquee-group {
+    min-width: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
     padding-right: 0;
+  }
+
+  @media (min-width: 992px) {
+    .text-lg-start .upcoming-title-marquee-group {
+      justify-content: flex-start;
+    }
   }
 
   .upcoming-orbit-plane-wrap {
@@ -1291,7 +1319,8 @@ body {
     font-size: clamp(1.48rem, 6.5vw, 1.95rem);
   }
 
-  .upcoming-title-marquee-item {
+  .upcoming-title-marquee-group {
+    gap: 2.25rem;
     padding-right: 2.25rem;
   }
 
