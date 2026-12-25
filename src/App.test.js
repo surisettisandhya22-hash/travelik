@@ -855,6 +855,19 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
       expect(document.title).toBe('Suvihar Global Tours — About Our Global Expertise');
       expect(screen.queryByText(/48\+ Countries|18k\+|99%/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/Custom Plans/i)).not.toBeInTheDocument();
+      const founderSection = screen.getByRole('region', { name: /Meet Our Founder/i });
+      expect(
+        within(founderSection).getByRole('heading', { level: 2, name: /Meet Our Founder/i })
+      ).toBeInTheDocument();
+      expect(
+        within(founderSection).getByRole('heading', { level: 3, name: /Sumanth Sade/i })
+      ).toBeInTheDocument();
+      expect(within(founderSection).getByText(/S Markitech Global/i)).toBeInTheDocument();
+      expect(
+        within(founderSection).getByText(
+          /Our dream is to make the world feel closer to every Telugu traveller\./i
+        )
+      ).toBeInTheDocument();
       const craftSection = screen.getByRole('region', {
         name: /Signature Suvihar Global Tours Services/i
       });
@@ -996,7 +1009,24 @@ describe('Suvihar Global Tours Application & Gallery Navigation', () => {
       });
       expect(triggerBtn).toHaveAttribute('aria-expanded', 'true');
 
-      // Verify collapse and re-expand
+      // Expand "Why Choose Suvihar Global Tours?" FAQ item and verify exact content
+      const whyChooseBtn = within(faqContainer).getByRole('button', {
+        name: /Why Choose Suvihar Global Tours\?/i
+      });
+      fireEvent.click(whyChooseBtn);
+      expect(whyChooseBtn).toHaveAttribute('aria-expanded', 'true');
+      expect(
+        within(faqContainer).getByText(
+          /We make your trip easy and comfortable with Telugu-speaking and local Thai guides, tasty Indian food, comfortable 4-star hotels, and lunch and dinner included throughout your trip\./i
+        )
+      ).toBeInTheDocument();
+      expect(
+        within(faqContainer).getByText(/Enjoy your trip\. We'll take care of the rest!/i)
+      ).toBeInTheDocument();
+
+      // Re-open faq1 and verify collapse/expand
+      fireEvent.click(triggerBtn);
+      expect(triggerBtn).toHaveAttribute('aria-expanded', 'true');
       fireEvent.click(triggerBtn);
       expect(triggerBtn).toHaveAttribute('aria-expanded', 'false');
       fireEvent.click(triggerBtn);

@@ -533,7 +533,29 @@ export const FAQ_ITEMS = [
     question: 'Where is the Suvihar Global Tours office located?',
     answer:
       'Our office is located at D.No. 5-261/12, SS Naidu Green City, Near SP Office, Mukteswaram Road, Amalapuram, Dr. B.R. Ambedkar Konaseema District, Andhra Pradesh – 533221.'
+  },
+  {
+    id: 'faq6',
+    question: 'Why Choose Suvihar Global Tours?',
+    answer:
+      'We make your trip easy and comfortable with Telugu-speaking and local Thai guides, tasty Indian food, comfortable 4-star hotels, and lunch and dinner included throughout your trip.',
+    closingLine: "Enjoy your trip. We'll take care of the rest!"
   }
 ];
 
 export const TESTIMONIALS = [];
+
+export const FOUNDER_PROFILE = {
+  eyebrow: 'Meet Our Founder',
+  name: 'Sumanth Sade',
+  role: 'Founder – Suvihar Global Tours',
+  image: '/images/logo/founder.jpeg',
+  imageAlt: 'Sumanth Sade, Founder of Suvihar Global Tours',
+  paragraphs: [
+    "Sumanth Sade is an M.Tech graduate and the founder of Suvihar Global Tours. He introduced Amalapuram's first digital marketing company, S Markitech Global, bringing digital marketing services to the local and global business community.",
+    'With a passion for exploration and a vision to make travel more accessible, he founded Suvihar Global Tours to turn travel dreams into unforgettable experiences. Through Suvihar, he is transforming his love for exploring the world into opportunities for others to discover new destinations.',
+    'He understands the needs and expectations of Telugu travellers and wants every traveller to feel comfortable, confident, and cared for wherever their journey takes them.',
+    'His vision is simple: to make every journey exciting, stress-free, and memorable. Because exploring the world should feel exciting, not complicated.'
+  ],
+  quote: 'Our dream is to make the world feel closer to every Telugu traveller.'
+};

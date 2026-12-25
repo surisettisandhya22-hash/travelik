@@ -5,11 +5,11 @@ import { Icon } from './Icons';
 
 const FAQ_DESTINATIONS = ['Bali', 'Dubai', 'Sri Lanka', 'Thailand', 'Vietnam', 'Nepal'];
 
-export default function FaqSection({ compact = false, onSelectDestination }) {
+export default function FaqSection({ onSelectDestination }) {
   const [sectionRef, isVisible] = useScrollReveal();
   const [openId, setOpenId] = useState(FAQ_ITEMS[0].id);
 
-  const items = compact ? FAQ_ITEMS.slice(0, 4) : FAQ_ITEMS;
+  const items = FAQ_ITEMS;
 
   const handleDestinationClick = (e, destName) => {
     if (onSelectDestination) {
@@ -68,6 +68,9 @@ export default function FaqSection({ compact = false, onSelectDestination }) {
                       <div className="faq-accordion-inner">
                         <div className="faq-answer-body">
                           <p className="small text-body-muted mb-0">{item.answer}</p>
+                          {item.closingLine && (
+                            <p className="small fw-bold text-ink mt-2 mb-0">{item.closingLine}</p>
+                          )}
                           {isDestinationFaq && (
                             <ul
                               className="faq-destinations-grid mt-3 mb-0 list-unstyled"

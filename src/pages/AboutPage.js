@@ -1,5 +1,5 @@
 import React from 'react';
-import { EXPERIENCES, STATS, WHY_CHOOSE_US } from '../data/travelData';
+import { EXPERIENCES, FOUNDER_PROFILE, STATS, WHY_CHOOSE_US } from '../data/travelData';
 import { useAnimatedCounter, useScrollReveal } from '../hooks/useScrollReveal';
 import FaqSection from '../components/FaqSection';
 import SmartImage from '../components/SmartImage';
@@ -22,6 +22,7 @@ function CounterCard({ target, suffix, label, start }) {
 
 export default function AboutPage({ onOpenBooking, onNavigate, onSelectGalleryDestination }) {
   const [heroRef, heroVisible] = useScrollReveal();
+  const [founderRef, founderVisible] = useScrollReveal();
   const [statsRef, statsVisible] = useScrollReveal();
   const [whyRef, whyVisible] = useScrollReveal();
 
@@ -116,6 +117,65 @@ export default function AboutPage({ onOpenBooking, onNavigate, onSelectGalleryDe
           </div>
         </section>
       )}
+
+      {/* Meet Our Founder */}
+      <section className="section-band bg-surface-white" aria-label="Meet Our Founder">
+        <div className="container">
+          <div
+            ref={founderRef}
+            className={`row g-4 g-lg-5 align-items-center reveal-block ${
+              founderVisible ? 'is-visible' : ''
+            }`}
+          >
+            <div className="col-lg-5">
+              <div className="founder-photo-card">
+                <SmartImage
+                  src={FOUNDER_PROFILE.image}
+                  alt={FOUNDER_PROFILE.imageAlt}
+                  className="founder-photo-img"
+                />
+                <div className="founder-photo-caption">
+                  <span className="eyebrow-pill eyebrow-pill-hero mb-1 align-self-start">
+                    {FOUNDER_PROFILE.role}
+                  </span>
+                  <div className="h4 font-display fw-bold text-white mb-0">
+                    {FOUNDER_PROFILE.name}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="col-lg-7">
+              <span className="eyebrow-pill founder-eyebrow mb-2">
+                <Icon name="award" size={13} /> Leadership &amp; Vision
+              </span>
+              <h2 className="section-heading mb-2">
+                Meet Our <em>Founder</em>
+              </h2>
+              <h3 className="h4 font-display fw-bold text-ink mb-1">
+                {FOUNDER_PROFILE.name}
+              </h3>
+              <p className="fw-semibold text-teal-accent mb-3">{FOUNDER_PROFILE.role}</p>
+
+              <p className="text-body-muted mb-3">
+                Sumanth Sade is an M.Tech graduate and the founder of Suvihar Global Tours. He
+                introduced Amalapuram&apos;s first digital marketing company,{' '}
+                <strong className="text-ink">S Markitech Global</strong>, bringing digital marketing
+                services to the local and global business community.
+              </p>
+              {FOUNDER_PROFILE.paragraphs.slice(1).map((paragraph, idx) => (
+                <p key={idx} className="text-body-muted mb-3">
+                  {paragraph}
+                </p>
+              ))}
+
+              <blockquote className="founder-quote-box mb-0">
+                <p className="mb-0 fw-bold text-ink">{FOUNDER_PROFILE.quote}</p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Our Services */}
       <section className="section-band bg-surface-soft" aria-label="Signature Suvihar Global Tours Services">
